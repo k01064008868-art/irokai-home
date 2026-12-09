@@ -8,7 +8,7 @@
 <body>
   <iframe id="f" src="./" title="mobile"></iframe>
   <script>
-    if (location.hash) document.getElementById('f').src = './' + location.hash;
+    document.getElementById('f').src = './?p=' + Date.now() + (location.hash || '');
   </script>
 </body>
 </html>
