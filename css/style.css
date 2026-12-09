@@ -638,6 +638,12 @@ ul { list-style: none; }
 .foot-top:hover { color: #fff; }
 
 /* ---------- 11. 반응형 ---------- */
+/* 좁은 화면: 내비게이션 항목 4개만 (나머지는 본문 흐름으로) */
+@media (max-width: 699px) {
+  .nav a[href="#motion"], .nav a[href="#channels"] { display: none; }
+  .nav a { padding: 7px 9px; font-size: 13px; }
+}
+
 @media (min-width: 700px) {
   .wrap { width: min(100% - 64px, var(--maxw)); }
   .head-inner { height: 70px; }
