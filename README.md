@@ -46,11 +46,22 @@ favicon.svg
 - 폰트 서브셋은 `chars.txt`(페이지에 쓰인 글자)로 만듭니다. **글자를 새로 추가하면 서브셋도 다시 만들어야** 그 글자가 지정 폰트로 나옵니다(없으면 시스템 폰트로 자동 대체).
 
 ```bash
-pyftsubset /workspace/.fonts/NotoSansKR-VF.ttf --text-file=chars.txt --flavor=woff2 \
-  --output-file=assets/fonts/NotoSansKR-subset.woff2 \
-  --layout-features='kern,liga,calt,ccmp,locl,mark,mkmk' --no-hinting
-```
+# 1) 굵기별 고정 인스턴스 (원본 VF의 기본값이 Thin(100)이라 그대로 쓰면 얇게 나옵니다)
+python3 - <<'PY'
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+for w in (400, 500, 700):
+    f = TTFont("/workspace/.fonts/NotoSansKR-VF.ttf")
+    instantiateVariableFont(f, {"wght": w}, updateFontNames=True).save(f"/tmp/NotoSansKR-{w}.ttf")
+PY
 
+# 2) 페이지에 쓰인 글자만 서브셋
+for w in 400 500 700; do
+  pyftsubset /tmp/NotoSansKR-$w.ttf --text-file=chars.txt --flavor=woff2 \
+    --output-file=assets/fonts/NotoSansKR-$w.woff2 \
+    --layout-features='kern,liga,calt,ccmp,locl,mark,mkmk' --no-hinting
+done
+```
 ## 배포
 
 `main` 브랜치 루트를 GitHub Pages로 배포합니다. `git push` 후 1분 안에 반영됩니다.
