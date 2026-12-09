@@ -2,10 +2,13 @@
 <html lang="ko">
 <head><meta charset="utf-8"><title>mobile preview</title>
 <style>
-  body { margin:0; background:#222; display:flex; gap:12px; padding:8px; font:12px sans-serif; color:#ccc;}
-  iframe { width:390px; height:780px; border:0; background:#fff; }
+  body { margin:0; background:#333; padding:6px; }
+  iframe { width:390px; height:3000px; border:0; background:#fff; display:block; }
 </style></head>
 <body>
-  <iframe src="./" title="mobile"></iframe>
+  <iframe id="f" src="./" title="mobile"></iframe>
+  <script>
+    if (location.hash) document.getElementById('f').src = './' + location.hash;
+  </script>
 </body>
 </html>

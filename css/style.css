@@ -110,7 +110,7 @@ ul { list-style: none; }
   height: 62px;
 }
 
-.brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; flex: 0 0 auto; }
 .brand-mark {
   display: grid;
   place-items: center;
@@ -121,7 +121,7 @@ ul { list-style: none; }
   flex: 0 0 auto;
 }
 .brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-txt b { font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; }
+.brand-txt b { font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
 .brand-txt i {
   font-style: normal;
   font-size: 10.5px;
@@ -133,7 +133,8 @@ ul { list-style: none; }
 .nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -178,7 +179,7 @@ ul { list-style: none; }
   display: inline-block;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: .14em;
+  letter-spacing: .1em;
   color: var(--maple);
   margin-bottom: 18px;
 }
@@ -187,6 +188,7 @@ ul { list-style: none; }
   letter-spacing: -.055em;
   line-height: 1;
   margin-bottom: 18px;
+  text-wrap: balance;
 }
 .lead {
   font-size: clamp(21px, 5.6vw, 30px);
@@ -334,6 +336,7 @@ ul { list-style: none; }
   font-size: clamp(26px, 7vw, 40px);
   letter-spacing: -.045em;
   line-height: 1.28;
+  text-wrap: balance;
 }
 .sec-head h2 em {
   font-style: normal;
@@ -659,7 +662,7 @@ ul { list-style: none; }
   .channels a { grid-template-columns: 9em 1fr auto; align-items: center; }
   .ch-desc { grid-column: 2; grid-row: 1; }
   .ch-handle { grid-column: 2; grid-row: 2; }
-  .ch-arrow { grid-row: 1 / span 2; }
+  .ch-arrow { grid-column: 3; grid-row: 1 / span 2; }
   .contact-inner { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 40px; }
   .contact-inner h2, .contact-inner .contact-lead, .contact-inner .sec-num { grid-column: 1; }
   .contact-actions { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin-top: 0; flex-direction: column; align-items: stretch; }
