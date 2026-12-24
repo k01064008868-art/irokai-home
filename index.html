@@ -331,6 +331,7 @@ a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
   close.addEventListener('click',shut);
   modal.addEventListener('click',function(e){ if(e.target===modal) shut(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !modal.hidden) shut(); });
+  window.addEventListener('message',function(e){ if(e.data && e.data.type==='closeLetter') shut(); });
 })();
 </script>
 </body></html>
