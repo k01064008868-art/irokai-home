@@ -1550,7 +1550,7 @@ function renderChat(scrollToBottom){
       else if(act==='retry'){ retryEntry(e.id); }
     };
   });
-  if(scrollToBottom || nearBottom){ requestAnimationFrame(()=>{ chat.scrollTop = chat.scrollHeight; }); }
+  if(scrollToBottom || nearBottom){ requestAnimationFrame(()=>{ chat.scrollTop = state.entries.length===0 ? 0 : chat.scrollHeight; }); }
 }
 
 function renderBottom(){
