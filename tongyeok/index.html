@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#6a4fc7">
+<title>동시통역 · 한국어 ⇄ 中文</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#f5f2fb; --bg2:#ece6f8; --card:#ffffff; --card2:#faf8ff; --text:#1b1730; --muted:#676080;
+  --line:#e2dbf2; --ko:#2f5fd0; --ko-d:#24479e; --ko-soft:#e6ecff; --ko-ink:#1f3f96;
+  --zh:#d9691a; --zh-d:#b4530d; --zh-soft:#ffeedd; --zh-ink:#9c4406;
+  --brand:#6a4fc7; --brand-soft:#efeaff; --danger:#c62828; --danger-soft:#fdecec; --ok:#188a5b;
+  --radius:22px; --shadow:0 6px 22px rgba(60,40,120,.10);
+  --bar-h: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#100e1a; --bg2:#17142a; --card:#1c1930; --card2:#232040; --text:#f3effc; --muted:#a9a2c4;
+    --line:#2f2b4b; --ko:#6f92ff; --ko-d:#4d6ed6; --ko-soft:#1f2a55; --ko-ink:#b9c9ff;
+    --zh:#ff9a52; --zh-d:#d97a35; --zh-soft:#43270f; --zh-ink:#ffc79e;
+    --brand:#a48bff; --brand-soft:#2a2350; --danger:#ff6b6b; --danger-soft:#4a1c1c; --ok:#4fd39a;
+    --shadow:0 6px 22px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Noto Sans SC","Malgun Gothic","PingFang SC","Microsoft YaHei",sans-serif;
+  background:linear-gradient(180deg,var(--bg2),var(--bg) 240px);
+  color:var(--text); font-size:18px; line-height:1.45;
+  height:100dvh; display:flex; flex-direction:column; overflow:hidden;
+  overscroll-behavior:none;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit}
+.hidden{display:none !important}
+
+/* ---------- language chooser ---------- */
+#langScreen{
+  position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,var(--bg2),var(--bg) 60%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px;overflow-y:auto;
+}
+.chooser-card{width:100%;max-width:420px;background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:24px 20px 20px;text-align:center;border:1px solid var(--line)}
+.logo{font-size:48px;line-height:1}
+.chooser-card h1{margin:6px 0 2px;font-size:27px;letter-spacing:-.02em}
+.chooser-card .sub{color:var(--muted);font-size:16px;margin:0 0 2px}
+.chooser-card .invited{margin:10px 0 0;padding:10px 12px;background:var(--brand-soft);color:var(--brand);border-radius:14px;font-weight:700;font-size:15px}
+.lang-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 4px}
+.lang-btn{padding:20px 10px;border-radius:20px;font-size:21px;font-weight:800;border:2px solid var(--line);background:var(--card2);color:var(--text);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .08s}
+.lang-btn:active{transform:scale(.97)}
+.lang-btn .flag{font-size:28px}
+.lang-btn.ko{border-color:var(--ko);background:var(--ko-soft);color:var(--ko-ink)}
+.lang-btn.zh{border-color:var(--zh);background:var(--zh-soft);color:var(--zh-ink)}
+.lang-btn small{font-size:13px;font-weight:600;opacity:.8}
+.join-row{display:flex;gap:8px;margin-top:14px}
+.join-row input{flex:1;min-width:0;font-size:18px;padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--text);text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.join-row input::placeholder{letter-spacing:0;text-transform:none;font-weight:500;font-size:14px}
+.join-row button{padding:0 16px;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;font-size:16px}
+.join-note{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+
+/* ---------- header / tabs ---------- */
+header{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px 4px;
+  padding-top:max(8px, env(safe-area-inset-top));
+}
+header h1{font-size:18px;margin:0;flex:1;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:40px;height:40px;border-radius:13px;font-size:20px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--text);flex:0 0 auto}
+.icon-btn:active{transform:scale(.95)}
+#tabs{
+  flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 12px 6px;padding:4px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+}
+#tabs button{padding:9px 2px;border-radius:12px;font-size:14px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+#tabs button .tico{font-size:18px}
+#tabs button.on{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(106,79,199,.35)}
+#tabs button.on.zhactive{background:var(--zh);box-shadow:0 2px 8px rgba(217,105,26,.35)}
+
+#strip{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;margin:0 12px 6px;padding:7px 10px 7px 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:14px;color:var(--muted);min-height:42px;
+}
+#strip .dot{width:9px;height:9px;border-radius:50%;background:#c0bad8;flex:0 0 auto}
+#strip .dot.ok{background:var(--ok);box-shadow:0 0 0 3px rgba(24,138,91,.18)}
+#strip .dot.wait{background:#e0a020;animation:blink 1.2s infinite}
+#strip .dot.err{background:var(--danger)}
+@keyframes blink{50%{opacity:.35}}
+#strip .strip-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);font-weight:600}
+#strip .strip-text b{color:var(--brand);letter-spacing:.08em}
+.strip-btn{padding:7px 11px;border-radius:11px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:13px;flex:0 0 auto}
+
+/* ---------- companion controls ---------- */
+#compPanel{
+  flex:0 0 auto;margin:0 12px 6px;padding:9px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+  font-size:13px;display:flex;flex-direction:column;gap:7px;
+}
+.cp-row{display:flex;align-items:center;gap:8px;min-height:30px}
+.cp-lbl{font-weight:800;color:var(--muted);white-space:nowrap;font-size:13px}
+#sinkSel{flex:1;min-width:0;font-size:13px;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-weight:600}
+.cp-unsupported{color:var(--muted);font-size:12px;line-height:1.35}
+.nav-switch{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--text);cursor:pointer;user-select:none}
+.nav-switch input{position:absolute;opacity:0;width:0;height:0}
+.nav-slider{position:relative;width:44px;height:26px;background:#c9c3dc;border-radius:999px;transition:.18s;flex:0 0 auto}
+.nav-slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.nav-switch input:checked + .nav-slider{background:var(--brand)}
+.nav-switch input:checked + .nav-slider:before{transform:translateX(18px)}
+.cp-tip{font-size:12px;color:var(--muted);line-height:1.4;background:var(--brand-soft);border-radius:10px;padding:6px 9px}
+
+/* ---------- chat ---------- */
+main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px}
+.invite{background:var(--card);border:2px dashed var(--brand);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.invite h3{margin:0 0 4px;font-size:17px;color:var(--brand)}
+.invite p{margin:0;font-size:14px;color:var(--muted)}
+.big-code{margin:12px 0 10px;text-align:center;font-size:40px;font-weight:900;letter-spacing:.22em;padding:6px 0 6px .22em;color:var(--text);background:var(--brand-soft);border-radius:16px;font-variant-numeric:tabular-nums}
+.invite-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.invite-btns button{padding:12px 8px;border-radius:14px;font-weight:800;font-size:15px;background:var(--brand);color:#fff}
+.invite-btns button.light{background:var(--brand-soft);color:var(--brand)}
+.linkbox{margin-top:10px;font-size:12px;color:var(--muted);word-break:break-all;background:var(--bg);border-radius:10px;padding:7px 9px;border:1px solid var(--line);user-select:all}
+.friend-line{margin-top:12px;background:var(--card2);border-radius:14px;padding:10px 12px;border:1px solid var(--line)}
+.friend-line div{font-size:15px;font-weight:700;line-height:1.5}
+.friend-line .zh{color:var(--zh-ink);margin-top:4px}
+.friend-line .ko{color:var(--ko-ink)}
+
+.empty{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.empty h3{margin:0 0 10px;font-size:17px;color:var(--brand)}
+.empty ol{margin:0;padding-left:22px;font-size:16px;color:var(--text)}
+.empty li{margin:6px 0}
+.empty .tip{margin-top:10px;font-size:14px;color:var(--muted)}
+
+.entry{
+  background:var(--card);border-radius:var(--radius);padding:13px 15px 10px;border:1px solid var(--line);
+  border-left-width:6px;box-shadow:0 2px 10px rgba(60,40,120,.05);animation:pop .16s ease-out;
+}
+@keyframes pop{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
+.entry.from-ko{border-left-color:var(--ko)}
+.entry.from-zh{border-left-color:var(--zh)}
+.entry .meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.badge{font-weight:800;font-size:12.5px;padding:2px 9px;border-radius:999px}
+.badge.ko{background:var(--ko-soft);color:var(--ko-ink)}
+.badge.zh{background:var(--zh-soft);color:var(--zh-ink)}
+.entry .orig{font-size:19px;color:var(--muted);word-break:break-word}
+.entry .trans{font-size:23px;font-weight:800;margin-top:4px;word-break:break-word;line-height:1.35}
+.entry.from-ko .trans{color:var(--ko-ink)}
+.entry.from-zh .trans{color:var(--zh-ink)}
+.entry.latest{padding:17px 17px 12px;border-width:2px;border-left-width:8px;box-shadow:var(--shadow)}
+.entry.latest .orig{font-size:22px;color:var(--text);opacity:.72}
+.entry.latest .trans{font-size:30px;letter-spacing:-.01em}
+.entry .actions{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+.entry .actions button{padding:7px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--text)}
+.entry .actions button:active{transform:scale(.96)}
+.entry .status-pending{color:var(--muted);font-style:italic;font-weight:600;font-size:18px}
+.entry .status-error{color:var(--danger);font-weight:700;font-size:16px;margin-top:4px}
+.entry .mini-err{font-size:13px;color:var(--danger);margin-top:4px}
+
+/* ---------- photo ---------- */
+#photoView{flex:1 1 auto;overflow-y:auto;padding:4px 12px 16px;display:flex;flex-direction:column;gap:12px}
+.photo-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.photo-card h3{margin:0 0 6px;font-size:18px;color:var(--brand)}
+.photo-card p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.photo-btn{display:block;text-align:center;padding:18px 10px;border-radius:18px;background:linear-gradient(160deg,var(--brand),#4f38a5);color:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(60,40,120,.25)}
+.photo-btn:active{transform:scale(.98)}
+#photoPreview{max-width:100%;max-height:240px;border-radius:14px;display:block;margin:0 auto 4px;border:1px solid var(--line)}
+.photo-status{font-size:15px;font-weight:700;color:var(--brand);text-align:center;padding:6px 0}
+.photo-status.err{color:var(--danger)}
+.photo-block{margin-top:10px}
+.photo-block .plbl{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.photo-block .ptext{font-size:19px;font-weight:600;white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+.photo-block .ptrans{font-size:25px;font-weight:800;color:var(--ko-ink);white-space:pre-wrap;word-break:break-word;background:var(--ko-soft);border-radius:12px;padding:12px;line-height:1.4}
+.photo-block .ptrans.zh{color:var(--zh-ink);background:var(--zh-soft)}
+.photo-actions{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
+.photo-actions button{padding:8px 13px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:700}
+
+/* ---------- live / keyboard / bottom ---------- */
+#livePanel{
+  flex:0 0 auto;margin:0 12px 6px;padding:10px 14px;border-radius:18px;background:var(--card);border:2px solid var(--brand);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;
+}
+.live-head{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--brand);font-size:15px}
+.wave{display:inline-flex;gap:3px;align-items:center;height:18px}
+.wave i{display:block;width:4px;height:6px;border-radius:2px;background:var(--brand);animation:wave 1s infinite ease-in-out}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}
+@keyframes wave{0%,100%{height:6px}50%{height:18px}}
+.live-text{font-size:22px;font-weight:700;min-height:28px;word-break:break-word}
+.live-sub{font-size:13px;color:var(--muted)}
+
+#keyboardPanel{flex:0 0 auto;margin:0 12px 6px;padding:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+#textForm{display:flex;gap:8px}
+#textInput{flex:1;min-width:0;font-size:19px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--text)}
+#textInput:focus{outline:none;border-color:var(--brand)}
+#textSend{padding:0 18px;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;font-size:17px;flex:0 0 auto}
+#kbSeg{display:flex;gap:6px;margin-bottom:8px}
+#kbSeg.hidden{display:none}
+.seg{display:inline-flex;background:var(--bg);border-radius:13px;padding:4px;gap:4px;border:1px solid var(--line)}
+.seg button{padding:8px 14px;border-radius:10px;font-size:15px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.seg button.on.ko{background:var(--ko);color:#fff}
+.seg button.on.zh{background:var(--zh);color:#fff}
+
+#bottomBar{
+  flex:0 0 auto;display:grid;gap:8px;padding:8px 12px calc(10px + var(--bar-h));
+  background:linear-gradient(180deg,transparent,var(--bg) 30%);
+}
+#bottomBar.link{grid-template-columns:1fr 60px}
+#bottomBar.inperson{grid-template-columns:1fr 1fr 54px}
+#bottomBar.companion{grid-template-columns:1fr 1fr}
+.speak-btn{
+  min-height:72px;border-radius:20px;font-size:21px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 6px 16px rgba(60,40,120,.22);transition:transform .07s, box-shadow .2s;padding:8px 8px;line-height:1.15;text-align:center;
+}
+.speak-btn:active{transform:scale(.97)}
+.speak-btn.ko{background:linear-gradient(160deg,var(--ko),var(--ko-d))}
+.speak-btn.zh{background:linear-gradient(160deg,var(--zh),var(--zh-d))}
+.speak-btn.listening{animation:pulse 1.15s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(106,79,199,.55)}70%{box-shadow:0 0 0 16px rgba(106,79,199,0)}100%{box-shadow:0 0 0 0 rgba(106,79,199,0)}}
+.speak-btn.companion{min-height:88px;flex-direction:column;gap:2px;padding:8px 6px}
+.speak-btn .sb-main{font-size:21px;font-weight:900}
+.speak-btn .sb-sub{font-size:13px;font-weight:700;opacity:.92}
+.kb-btn{min-height:72px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:24px;display:flex;align-items:center;justify-content:center;color:var(--text);box-shadow:0 4px 12px rgba(60,40,120,.10)}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(15,10,35,.5);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+.sheet{width:100%;max-width:520px;max-height:86dvh;overflow-y:auto;background:var(--card);border-radius:26px 26px 0 0;padding:18px 18px calc(20px + var(--bar-h));box-shadow:0 -8px 40px rgba(0,0,0,.25);animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sheet-head h2{margin:0;font-size:20px}
+.sheet-head button{font-size:16px;font-weight:800;color:var(--brand);padding:8px 10px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:none}
+.set-label{font-size:17px;font-weight:700}
+.set-sub{font-size:13px;color:var(--muted);margin-top:2px;font-weight:400}
+.switch{position:relative;width:56px;height:32px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#c9c3dc;border-radius:999px;transition:.18s}
+.switch span:before{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.18s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.switch input:checked + span{background:var(--brand)}
+.switch input:checked + span:before{transform:translateX(24px)}
+.seg-wrap{margin-top:6px}
+.seg-wrap .seg{width:100%;flex-direction:row}
+.seg-wrap .seg button{flex:1;padding:10px 4px;font-size:15px}
+
+#toast{
+  position:fixed;left:50%;bottom:calc(126px + var(--bar-h));transform:translateX(-50%) translateY(10px);z-index:90;
+  background:rgba(25,20,45,.94);color:#fff;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:700;max-width:88vw;text-align:center;
+  opacity:0;pointer-events:none;transition:.2s;box-shadow:0 6px 20px rgba(0,0,0,.3);line-height:1.35;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{background:#8e1b1b}
+@media (min-width:640px){
+  main, #photoView, #strip, #compPanel, #livePanel, #keyboardPanel, #bottomBar, #tabs{max-width:640px;width:100%;margin-left:auto;margin-right:auto}
+  header{max-width:640px;width:100%;margin:0 auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== language chooser ===== -->
+<div id="langScreen">
+  <div class="chooser-card">
+    <div class="logo">🎙️</div>
+    <h1 id="chTitle">동시통역</h1>
+    <p class="sub" id="chSub"></p>
+    <p class="sub" id="chSub2" style="font-size:15px"></p>
+    <div class="invited hidden" id="chInvited"></div>
+    <div class="lang-btns">
+      <button class="lang-btn ko" id="pickKo"><span class="flag">🇰🇷</span>한국어<small>Korean</small></button>
+      <button class="lang-btn zh" id="pickZh"><span class="flag">🇨🇳</span>中文<small>Chinese</small></button>
+    </div>
+    <div class="join-row">
+      <input id="joinCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button id="joinBtn"></button>
+    </div>
+    <div class="join-note" id="joinNote"></div>
+  </div>
+</div>
+
+<!-- ===== main app ===== -->
+<header>
+  <h1 id="hTitle"></h1>
+  <button class="icon-btn" id="btnSettings">⚙️</button>
+  <button class="icon-btn" id="btnClear">🗑️</button>
+</header>
+
+<nav id="tabs">
+  <button data-mode="companion"><span class="tico">🎧</span><span class="tlbl"></span></button>
+  <button data-mode="link"><span class="tico">🔗</span><span class="tlbl"></span></button>
+  <button data-mode="inperson"><span class="tico">👥</span><span class="tlbl"></span></button>
+  <button data-mode="photo"><span class="tico">📷</span><span class="tlbl"></span></button>
+</nav>
+
+<div id="strip">
+  <span class="dot" id="stripDot"></span>
+  <span class="strip-text" id="stripText"></span>
+  <button class="strip-btn" id="stripInvite"></button>
+</div>
+
+<div id="compPanel">
+  <div class="cp-row" id="sinkRow">
+    <span class="cp-lbl" id="sinkLbl"></span>
+    <select id="sinkSel"></select>
+  </div>
+  <div class="cp-unsupported hidden" id="sinkUnsupported"></div>
+  <div class="cp-row">
+    <label class="nav-switch"><input type="checkbox" id="navToggle"><span class="nav-slider"></span><span id="navLbl"></span></label>
+  </div>
+  <div class="cp-tip" id="mapTip"></div>
+</div>
+
+<main id="chat"></main>
+
+<section id="photoView" class="hidden">
+  <div class="photo-card">
+    <h3 id="photoTitle"></h3>
+    <p id="photoHint"></p>
+    <div class="seg" id="photoDir" style="margin-bottom:10px;width:100%">
+      <button data-dir="mine" style="flex:1"></button>
+      <button data-dir="other" style="flex:1"></button>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden">
+    <label for="photoInput" class="photo-btn" id="photoPickLbl"></label>
+  </div>
+  <div class="photo-card hidden" id="photoResult">
+    <img id="photoPreview" alt="">
+    <div id="photoStatus" class="photo-status"></div>
+    <div id="photoOut"></div>
+  </div>
+</section>
+
+<div id="livePanel" class="hidden">
+  <div class="live-head"><span class="wave"><i></i><i></i><i></i><i></i></span><span id="liveHead"></span></div>
+  <div class="live-text" id="liveText"></div>
+  <div class="live-sub" id="liveSub"></div>
+</div>
+
+<div id="keyboardPanel" class="hidden">
+  <div id="kbSeg">
+    <div class="seg" id="kbSegInner">
+      <button data-lang="ko" class="ko"></button>
+      <button data-lang="zh" class="zh"></button>
+    </div>
+  </div>
+  <form id="textForm" autocomplete="off">
+    <input id="textInput" type="text" enterkeyhint="send">
+    <button id="textSend" type="submit"></button>
+  </form>
+</div>
+
+<div id="bottomBar" class="link"></div>
+
+<audio id="ttsAudio" playsinline preload="auto"></audio>
+
+<!-- ===== settings sheet ===== -->
+<div class="overlay hidden" id="settingsOverlay">
+  <div class="sheet" id="settingsSheet">
+    <div class="sheet-head"><h2 id="setTitle"></h2><button id="setClose"></button></div>
+    <div class="set-row">
+      <div><div class="set-label" id="setAutoL"></div><div class="set-sub" id="setAutoS"></div></div>
+      <label class="switch"><input type="checkbox" id="setAuto"><span></span></label>
+    </div>
+    <div class="set-row" style="display:block">
+      <div class="set-label" id="setZhL"></div>
+      <div class="seg-wrap"><div class="seg" id="segZh">
+        <button data-zh="zh-CN"></button>
+        <button data-zh="yue"></button>
+      </div></div>
+    </div>
+    <div class="set-row" style="display:block">
+      <div class="set-label" id="setRateL"></div>
+      <div class="seg-wrap"><div class="seg" id="segRate">
+        <button data-rate="0.8">0.8x</button>
+        <button data-rate="1">1.0x</button>
+        <button data-rate="1.25">1.25x</button>
+      </div></div>
+    </div>
+    <div class="set-row" style="display:block">
+      <div class="set-label" id="setMyLangL"></div>
+      <div class="seg-wrap"><div class="seg" id="segMyLang">
+        <button data-lang="ko">한국어</button>
+        <button data-lang="zh">中文</button>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== invite sheet ===== -->
+<div class="overlay hidden" id="inviteOverlay">
+  <div class="sheet" id="inviteSheet">
+    <div class="sheet-head"><h2 id="invTitle2"></h2><button id="invClose"></button></div>
+    <div id="inviteBody"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   i18n
+============================================================ */
+const I18N = {
+  ko: {
+    htmlLang:'ko', docTitle:'동시통역 · 한국어 ⇄ 中文', hTitle:'동시통역 · 한국어 ⇄ 中文',
+    chTitle:'동시통역', chSub:'사용할 언어를 골라 주세요', chSub2:'내가 말하는 언어예요. 상대 언어는 자동으로 정해져요.',
+    chJoinPh:'초대 코드 입력 (선택)', chJoinBtn:'참여',
+    joinInvalid:'6자리 초대 코드를 입력해 주세요.',
+    tabCompanion:'동행', tabLink:'2인 연결', tabInperson:'대면', tabPhoto:'사진',
+    speakKo:'한국어 말하기', speakZh:'中文 말하기',
+    compKoMain:'🇰🇷 한국말 듣기', compKoSub:'→ 이어폰으로 중국어 🎧',
+    compZhMain:'🇨🇳 中文 듣기', compZhSub:'→ 스피커로 한국어 🔊',
+    navLabel:'🧭 내비 안내 듣기',
+    sinkLabel:'🔊 소리 나갈 곳',
+    sinkAuto:'자동 (한국말→이어폰 / 중국말→스피커)',
+    sinkUnsupported:'※ 이 브라우저는 출력 장치 선택이 지원되지 않아요. 이어폰을 연결하면 이어폰으로 들려요.',
+    mapTip:'💡 구글 지도는 안드로이드 13 이상에서 앱 언어를 中文으로 설정하면 내비 안내까지 중국어로 나와요.',
+    compEmptyTitle:'🎧 이어폰 통역 사용법',
+    ce1:'이어폰을 꽂고 아래 [한국말 듣기]를 누르세요',
+    ce2:'주변 한국 사람이 하는 말을 받아서, 중국어로 번역해 이어폰으로 읽어 줘요',
+    ce3:'친구가 중국어로 말할 때는 [中文 듣기]를 누르면 폰 스피커로 한국어를 크게 읽어 줘요',
+    ce4:'내비 안내를 들으려면 🧭 내비 안내 듣기를 켜세요',
+    compTip:'와이파이나 데이터가 필요해요. 마이크 권한을 물으면 허용을 눌러 주세요. 이어폰을 꽂으면 중국어 소리가 이어폰으로 가요.',
+    compLiveKo:'한국말 듣는 중… (→ 중국어)',
+    compLiveZh:'中文 듣는 중… (→ 한국어)',
+    compLiveNav:'🧭 내비 안내 듣는 중… (→ 중국어)',
+    compSub:'다시 누르면 멈춰요',
+    kbBtn:'⌨️', kbBtnTitle:'키보드로 입력',
+    connecting:'서버 연결 중…', waiting:'연결 대기 중…', connected:'연결됨 (2명)',
+    roomPrefix:'방 코드 ', inviteBtn:'초대',
+    inpersonStrip:'대면 모드 · 이 폰 하나로 번갈아 말해요',
+    inviteTitle:'친구에게 이 링크를 보내세요', inviteHint:'링크를 누르면 자동으로 같은 방에 들어와요. 코드를 직접 넣어도 돼요.',
+    shareBtn:'📤 링크 보내기', copyLinkBtn:'🔗 링크 복사',
+    friendLineKo:'링크 열고 이 코드 넣으면 바로 통역돼요', friendLineZh:'打开链接，输入这个代码就能直接翻译。',
+    settingsTitle:'설정', close:'닫기',
+    setAuto:'자동으로 읽어주기', setAutoSub:'번역문을 소리로 읽어 줘요 (동행 모드·대면 모드·받은 말)',
+    setZhL_link_ko:'친구의 중국어', setZhL_link_zh:'내 중국어', setZhL_inperson:'중국어',
+    segMandarin:'보통화 普通话', segCantonese:'광동어 廣東話',
+    setRateL:'말하기 속도', setMyLangL:'내 언어 바꾸기',
+    listening:'듣는 중…', listeningSub:'다시 누르면 멈춰요', translating:'번역 중…',
+    transFail:'번역하지 못했어요. 인터넷 연결을 확인해 주세요.', retry:'다시 시도',
+    sendFail:'전송하지 못했어요. 인터넷 연결을 확인해 주세요.', notSent:'전송 실패',
+    listenAgain:'🔊 다시 듣기', copy:'📋 복사', copied:'복사했어요', copyFail:'복사하지 못했어요',
+    newChatTitle:'새 대화', clearConfirm:'대화 기록을 모두 지울까요?', cleared:'지웠어요',
+    you:'나', peer:'친구', ts_ko:'한국어', ts_zh:'中文', cantoneseShort:'광동어',
+    emptyTitleLink:'이렇게 쓰세요', emptyTitleInperson:'대면 모드 사용법',
+    e1l:'위에 있는 방 코드와 링크를 친구에게 보내요 (카카오톡·위챗 등)', e2l:'친구가 링크를 열면 “연결됨 (2명)”으로 바뀌어요', e3l:'내가 한국어로 말하면 친구 폰에서 중국어로 보이고 읽어 줘요. 친구가 중국어로 말하면 내 폰에서 한국어로 보이고 읽어 줘요.',
+    e1i:'한국어 말하기 🎤 를 누르고 말해요', e2i:'친구는 中文 말하기 🎤 를 누르고 말해요', e3i:'번역문이 큰 글씨로 나오고 상대 언어 음성으로 읽어 줘요.',
+    tipLink:'와이파이나 데이터가 연결되어 있어야 해요. 마이크 권한을 물으면 허용을 눌러 주세요.',
+    tipInperson:'와이파이나 데이터가 연결되어 있어야 해요. 마이크를 못 쓰면 ⌨️ 로 타자 입력해요.',
+    errNoSpeech:'말씀이 들리지 않았어요. 다시 눌러 말해 주세요.',
+    errDenied:'마이크 권한이 필요해요. 주소창 옆 자물쇠(또는 설정)에서 마이크를 허용해 주세요. 입력창에 직접 써서 번역할 수도 있어요.',
+    errDeniedComp:'마이크 권한이 필요해요. 주소창 옆 자물쇠(또는 설정)에서 마이크를 허용해 주세요.',
+    errAudio:'마이크를 찾을 수 없어요. 마이크가 연결되어 있는지 확인해 주세요.',
+    errNet:'음성 인식 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.',
+    errLang:'이 언어는 음성 인식이 지원되지 않아요. 설정에서 보통화로 바꿔 보세요.',
+    errGeneric:'음성 인식 중 문제가 생겼어요. 다시 시도해 주세요.',
+    errBrowser:'이 브라우저에서는 음성 인식을 쓸 수 없어요. 크롬(Chrome)에서 열어 주세요. 입력창에 직접 입력할 수도 있어요.',
+    errTTS:'이 기기에서는 읽어주기가 지원되지 않아요.',
+    cantoneseFallback:'광동어 음성 인식이 지원되지 않아 보통화로 듣습니다.',
+    peerJoined:'친구가 연결됐어요 (2명)',
+    relaySwitched:'연결 서버를 자동으로 바꿨어요. 친구에게 새 링크를 다시 보내 주세요.',
+    kbPh:'여기에 써서 보내기', sendBtn:'보내기',
+    photoTitle:'📷 사진 번역 (메뉴판·간판)', photoHint:'사진 속 글자를 읽어서 내 언어로 번역해 줘요. 처음에는 글자 인식 모델을 받느라 조금 걸려요.',
+    photoPick:'📷 사진 찍기 / 고르기', photoReading:'글자를 읽는 중…', photoTranslating:'번역하는 중…',
+    photoOrig:'사진 속 글자', photoTrans:'번역', photoSame:'이미 내 언어로 되어 있어요.',
+    photoFail:'사진을 읽지 못했어요. 글자가 잘 보이는 밝은 사진으로 다시 해 보세요.',
+    photoNoText:'글자를 찾지 못했어요. 글자가 크게 보이게 다시 찍어 보세요.',
+    photoLoadFail:'사진 번역 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',
+    photoAnalyzing:'사진을 준비하는 중…',
+    photoDirMine:'내 언어로 번역', photoDirOther:'상대 언어로 번역'
+  },
+  zh: {
+    htmlLang:'zh-CN', docTitle:'同声传译 · 中文 ⇄ 한국어', hTitle:'同声传译 · 中文 ⇄ 한국어',
+    chTitle:'同声传译', chSub:'请选择你使用的语言', chSub2:'这是你说话的语言，对方的语言会自动设定。',
+    chJoinPh:'输入邀请码（可选）', chJoinBtn:'加入',
+    joinInvalid:'请输入6位邀请码。',
+    tabCompanion:'同行', tabLink:'双人', tabInperson:'同屏', tabPhoto:'拍照',
+    speakKo:'说韩语', speakZh:'说中文',
+    compKoMain:'🇰🇷 听韩语', compKoSub:'→ 耳机中文 🎧',
+    compZhMain:'🇨🇳 说中文', compZhSub:'→ 外放韩语 🔊',
+    navLabel:'🧭 听导航语音',
+    sinkLabel:'🔊 声音输出',
+    sinkAuto:'自动（韩语→耳机 / 中文→外放）',
+    sinkUnsupported:'※ 此浏览器不支持选择输出设备。连接耳机后会从耳机播放。',
+    mapTip:'💡 Google 地图在 Android 13 以上把应用语言设为中文，导航语音也会用中文播报。',
+    compEmptyTitle:'🎧 耳机翻译使用方法',
+    ce1:'戴上耳机，按下面的 [听韩语]',
+    ce2:'自动收听周围韩国人说的话，翻译成中文后从耳机读出来',
+    ce3:'对方说中文时按 [说中文]，手机会用扬声器大声读出韩语',
+    ce4:'想听导航语音时，打开 🧭 听导航语音',
+    compTip:'需要 Wi-Fi 或流量。弹出麦克风权限时请点“允许”。连接耳机后中文会从耳机播放。',
+    compLiveKo:'正在听韩语… (→ 中文)',
+    compLiveZh:'正在听中文… (→ 韩语)',
+    compLiveNav:'🧭 正在听导航语音… (→ 中文)',
+    compSub:'再按一次停止',
+    kbBtn:'⌨️', kbBtnTitle:'键盘输入',
+    connecting:'正在连接服务器…', waiting:'等待对方加入…', connected:'已连接（2人）',
+    roomPrefix:'房间代码 ', inviteBtn:'邀请',
+    inpersonStrip:'同屏模式 · 一部手机轮流说',
+    inviteTitle:'把这个链接发给对方', inviteHint:'对方打开链接会自动进入同一个房间，也可以手动输入代码。',
+    shareBtn:'📤 分享链接', copyLinkBtn:'🔗 复制链接',
+    friendLineKo:'링크 열고 이 코드 넣으면 바로 통역돼요', friendLineZh:'打开链接，输入这个代码就能直接翻译。',
+    settingsTitle:'设置', close:'关闭',
+    setAuto:'自动朗读', setAutoSub:'把翻译读出来（同行模式、同屏模式、收到的消息）',
+    setZhL_link_ko:'我的中文', setZhL_link_zh:'对方学习的中文', setZhL_inperson:'中文',
+    segMandarin:'普通话', segCantonese:'粤语 廣東話',
+    setRateL:'语速', setMyLangL:'更换我的语言',
+    listening:'正在听…', listeningSub:'再按一次停止', translating:'翻译中…',
+    transFail:'翻译失败，请检查网络连接。', retry:'重试',
+    sendFail:'发送失败，请检查网络连接。', notSent:'发送失败',
+    listenAgain:'🔊 再听一遍', copy:'📋 复制', copied:'已复制', copyFail:'复制失败',
+    newChatTitle:'新对话', clearConfirm:'要清除全部对话记录吗？', cleared:'已清除',
+    you:'我', peer:'对方', ts_ko:'韩语', ts_zh:'中文', cantoneseShort:'粤语',
+    emptyTitleLink:'使用方法', emptyTitleInperson:'同屏模式使用方法',
+    e1l:'把上面的房间代码和链接发给对方（KakaoTalk、微信等）', e2l:'对方打开链接后，会显示“已连接（2人）”', e3l:'我用韩语说话，对方手机会显示中文并读出来；对方说中文，我的手机会显示韩语并读出来。',
+    e1i:'按“说韩语 🎤”然后说话', e2i:'对方按“说中文 🎤”然后说话', e3i:'翻译会以大字显示，并用对方的语言读出来。',
+    tipLink:'需要连接 Wi-Fi 或流量。弹出麦克风权限时请点“允许”。',
+    tipInperson:'需要连接 Wi-Fi 或流量。不能用麦克风时，用 ⌨️ 打字。',
+    errNoSpeech:'没有听清，请再按一次说话。',
+    errDenied:'需要麦克风权限。请在地址栏旁边允许麦克风，也可以先用下面的输入框打字翻译。',
+    errDeniedComp:'需要麦克风权限。请在地址栏旁边允许麦克风。',
+    errAudio:'找不到麦克风，请检查麦克风连接。',
+    errNet:'无法连接语音识别服务，请检查网络。',
+    errLang:'这个语言暂不支持语音识别。请在设置里换成普通话。',
+    errGeneric:'语音识别出了问题，请再试一次。',
+    errBrowser:'此浏览器不支持语音识别，请用 Chrome 打开。也可以在下面输入框打字。',
+    errTTS:'此设备不支持朗读。',
+    cantoneseFallback:'粤语语音识别不可用，改用普通话收听。',
+    peerJoined:'对方已加入（2人）',
+    relaySwitched:'已自动切换连接服务器。请把新链接重新发给对方。',
+    kbPh:'在这里输入并发送', sendBtn:'发送',
+    photoTitle:'📷 拍照翻译（菜单·招牌）', photoHint:'识别照片里的文字并翻译成你的语言。第一次需要下载识别模型，会稍慢一些。',
+    photoPick:'📷 拍照 / 选择图片', photoReading:'正在识别文字…', photoTranslating:'正在翻译…',
+    photoOrig:'照片中的文字', photoTrans:'翻译', photoSame:'已经是我的语言了。',
+    photoFail:'无法识别照片。请换一张文字清晰、明亮的照片再试。',
+    photoNoText:'没有找到文字。请把文字拍大一点再试。',
+    photoLoadFail:'无法加载拍照翻译工具，请检查网络连接。',
+    photoAnalyzing:'正在准备照片…',
+    photoDirMine:'译成我的语言', photoDirOther:'译成对方的语言'
+  }
+};
+
+/* ============================================================
+   state
+============================================================ */
+const LS = {
+  lang:'tongyeok.lang.v1', mode:'tongyeok.mode.v1', settings:'tongyeok.settings.v1',
+  hist:'tongyeok.hist.v2', sink:'tongyeok.sink.v1'
+};
+const CODE_ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function randomCode(n){ let s=''; const a=new Uint32Array(n); crypto.getRandomValues(a); for(let i=0;i<n;i++) s+=CODE_ALPHA[a[i]%CODE_ALPHA.length]; return s; }
+function randomId(){ let s=''; const a=new Uint32Array(8); crypto.getRandomValues(a); for(let i=0;i<8;i++) s+=a[i].toString(36).padStart(2,'0'); return s; }
+function sanitizeRoom(c){ return String(c||'').toUpperCase().replace(/[^A-Z2-9]/g,'').replace(/[01ILO]/g,'').slice(0,6); }
+function parseJSON(s, d){ try{ const v=JSON.parse(s); return v==null?d:v; }catch(e){ return d; } }
+
+const NTFY_SERVERS = ['https://ntfy.envs.net', 'https://ntfy.adminforge.de', 'https://ntfy.sh'];
+const params = new URLSearchParams(location.search);
+let paramRoom = sanitizeRoom(params.get('room'));
+const paramLang = (params.get('lang')==='ko'||params.get('lang')==='zh') ? params.get('lang') : null;
+const paramHostLang = (params.get('lu')==='ko'||params.get('lu')==='zh') ? params.get('lu') : null;
+const paramSrvRaw = params.get('s');
+const paramSrv = (paramSrvRaw!==null && /^[0-2]$/.test(paramSrvRaw)) ? Number(paramSrvRaw) : null;
+
+const state = {
+  role: null,
+  room: null,
+  mode: 'companion',
+  settings: Object.assign({autoSpeak:true, zh:'zh-CN', rate:1}, parseJSON(localStorage.getItem(LS.settings), {})),
+  entries: [],
+  seenIds: new Set(),
+  listening: null,
+  interim: '',
+  kbLang: 'ko',
+  peerSeen: 0,
+  peerUid: null,
+  relayConnected: false,
+  uid: sessionStorage.getItem('tongyeok.uid') || (()=>{ const u=randomId(); sessionStorage.setItem('tongyeok.uid',u); return u; })(),
+  srvIdx: 0,
+  srvChosen: false
+};
+if(state.settings.zh!=='yue') state.settings.zh='zh-CN';
+state.settings.rate = [0.8,1,1.25].includes(Number(state.settings.rate)) ? Number(state.settings.rate) : 1;
+
+function t(k){ const l=I18N[state.role]||I18N.ko; const v=(k in l)?l[k]:I18N.ko[k]; return v??k; }
+function L(lang,k){ const l=I18N[lang]||I18N.ko; const v=(k in l)?l[k]:I18N.ko[k]; return v??k; }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer=null;
+function toast(msg, isErr){
+  const el=$('toast'); el.textContent=msg; el.classList.toggle('err', !!isErr); el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'), isErr?5000:2600);
+}
+function saveSettings(){ localStorage.setItem(LS.settings, JSON.stringify(state.settings)); }
+function saveHistory(){
+  try{ localStorage.setItem(LS.hist, JSON.stringify(state.entries.slice(-80))); }catch(e){}
+}
+function loadHistory(){
+  const arr = parseJSON(localStorage.getItem(LS.hist), []);
+  if(Array.isArray(arr)){
+    state.entries = arr.filter(e=>e && typeof e.text==='string' && (e.from==='ko'||e.from==='zh')).map(e=>({
+      id:String(e.id||randomId()), from:e.from, text:e.text, trans:e.trans||'', ts:e.ts||Date.now(),
+      status: (e.trans && e.status!=='error') ? 'ok' : 'error', sent: e.sent!==false
+    }));
+    state.entries.forEach(e=>state.seenIds.add(e.id));
+  }
+}
+
+/* ============================================================
+   translation
+============================================================ */
+const transCache = new Map();
+async function fetchWithTimeout(url, opts, ms){
+  const ctl = new AbortController();
+  const to = setTimeout(()=>ctl.abort(), ms||8000);
+  try{ return await fetch(url, Object.assign({signal:ctl.signal}, opts||{})); }
+  finally{ clearTimeout(to); }
+}
+function zhCode(){ return state.settings.zh==='yue' ? 'yue' : 'zh-CN'; }
+function transLangOf(fromRole){ // language the translation will be in
+  if(fromRole==='ko') return state.settings.zh==='yue' ? 'zh-HK' : 'zh-CN';
+  return 'ko';
+}
+async function googleTranslate(text, sl, tl){
+  const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl='+encodeURIComponent(sl)+'&tl='+encodeURIComponent(tl)+'&q='+encodeURIComponent(text);
+  const r = await fetchWithTimeout(u, {cache:'no-store'}, 8000);
+  if(!r.ok) throw new Error('gtx '+r.status);
+  const data = await r.json();
+  const out = (data && data[0] || []).map(seg => seg && seg[0] ? seg[0] : '').join('').trim();
+  if(!out) throw new Error('gtx empty');
+  return out;
+}
+async function myMemoryTranslate(text, sl, tl){
+  const u = 'https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(sl+'|'+tl);
+  const r = await fetchWithTimeout(u, {cache:'no-store'}, 8000);
+  if(!r.ok) throw new Error('mm '+r.status);
+  const data = await r.json();
+  const out = (data && data.responseData && data.responseData.translatedText || '').trim();
+  if(!out || /MYMEMORY WARNING/i.test(out) || (data.responseStatus && Number(data.responseStatus)!==200)) throw new Error('mm bad');
+  return out;
+}
+async function translatePair(text, sl, tl, mmSl, mmTl){
+  try{ return {text: await googleTranslate(text, sl, tl), via:'google'}; }
+  catch(e1){ return {text: await myMemoryTranslate(text, mmSl||sl, mmTl||tl), via:'mymemory'}; }
+}
+async function translateText(text, fromRole){
+  const sl = fromRole==='ko' ? 'ko' : zhCode();
+  const tl = fromRole==='ko' ? zhCode() : 'ko';
+  const mmSl = fromRole==='ko' ? 'ko' : (zhCode()==='yue'?'zh-TW':'zh-CN');
+  const mmTl = fromRole==='ko' ? (zhCode()==='yue'?'zh-TW':'zh-CN') : 'ko';
+  const key = sl+'|'+tl+'|'+text;
+  if(transCache.has(key)) return transCache.get(key);
+  const res = await translatePair(text, sl, tl, mmSl, mmTl);
+  if(transCache.size>300) transCache.clear();
+  transCache.set(key, res);
+  return res;
+}
+
+/* ============================================================
+   TTS engine — audio (Google TTS, supports setSinkId) → speechSynthesis fallback
+============================================================ */
+const synth = window.speechSynthesis || null;
+let voices = [];
+let ttsUnlocked = false;
+function loadVoices(){ if(!synth) return; try{ voices = synth.getVoices() || []; }catch(e){ voices=[]; } }
+if(synth){
+  loadVoices();
+  if(typeof synth.addEventListener==='function') synth.addEventListener('voiceschanged', loadVoices);
+  else synth.onvoiceschanged = loadVoices;
+}
+function pickVoice(lang){
+  if(!voices.length) loadVoices();
+  const target = lang.toLowerCase();
+  const pref = target.split('-')[0];
+  let best=null, bestScore=-1;
+  for(const v of voices){
+    const vl = String(v.lang||'').toLowerCase().replace('_','-');
+    let score=-1;
+    if(vl===target) score=5;
+    else if(target==='zh-hk' && (vl==='yue'||vl.startsWith('yue-')||vl==='zh-hk')) score=5;
+    else if(target==='zh-cn' && (vl==='zh-cn'||vl.startsWith('zh-hans'))) score=4;
+    else if(vl.startsWith(pref)) score=2;
+    if(score>bestScore){ bestScore=score; best=v; }
+  }
+  return bestScore>0 ? best : null;
+}
+function synthLangOf(lang){ return lang==='ko'?'ko-KR':(lang==='zh-HK'?'zh-HK':'zh-CN'); }
+function unlockTTS(){
+  if(ttsUnlocked) return;
+  ttsUnlocked = true;
+  try{ if(synth){ const u = new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='ko-KR'; synth.speak(u); } }catch(e){}
+  try{ const a=$('ttsAudio'); if(a){ a.muted=true; const p=a.play(); if(p&&p.then) p.then(()=>{ a.pause(); a.muted=false; }).catch(()=>{ a.muted=false; }); else { a.pause(); a.muted=false; } } }catch(e){}
+}
+
+/* --- output device routing --- */
+let sinkList = [];
+let sinkEarphoneId = '', sinkSpeakerId = '';
+let userSink = localStorage.getItem(LS.sink) || '';
+function isPrivateLabel(l){ return /이어폰|헤드폰|헤드셋|earphone|headphone|headset|耳机|耳機|블루투스|bluetooth|유선|airpods|buds/i.test(l||''); }
+async function refreshSinks(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices){ sinkList=[]; renderSinkUI(); return; }
+  try{
+    const devs = await navigator.mediaDevices.enumerateDevices();
+    sinkList = devs.filter(d=>d.kind==='audiooutput');
+  }catch(e){ sinkList=[]; }
+  const priv = sinkList.find(d=>d.deviceId!=='default' && isPrivateLabel(d.label));
+  const spk = sinkList.find(d=>d.deviceId!=='default' && !isPrivateLabel(d.label) && /스피커|speaker|phone|기기|听筒|扬声器/i.test(d.label||''));
+  sinkEarphoneId = priv ? priv.deviceId : '';
+  sinkSpeakerId = spk ? spk.deviceId : '';
+  if(userSink && !sinkList.some(d=>d.deviceId===userSink)){ userSink=''; try{localStorage.removeItem(LS.sink);}catch(e){} }
+  renderSinkUI();
+}
+function sinkForRoute(route){
+  if(userSink) return userSink;
+  if(route==='earphone') return sinkEarphoneId || '';
+  if(route==='speaker') return sinkSpeakerId || '';
+  return '';
+}
+function isPrivateOutput(){
+  if(userSink){ const d = sinkList.find(x=>x.deviceId===userSink); return !!d && isPrivateLabel(d.label); }
+  return !!sinkEarphoneId;
+}
+
+/* --- queue --- */
+const tts = { queue:[], playing:false, audio:null, audioBroken:false };
+function clearTts(){
+  tts.queue.length = 0;
+  try{ if(tts.audio){ tts.audio.pause(); tts.audio.removeAttribute('src'); } }catch(e){}
+  try{ if(synth) synth.cancel(); }catch(e){}
+}
+function enqueueSpeech(text, lang, route){
+  text = String(text||'').trim();
+  if(!text) return;
+  if(!tts.audio) tts.audio = $('ttsAudio');
+  tts.queue.push({text, lang: lang||'ko', route: route||'auto'});
+  if(tts.queue.length>3) tts.queue.splice(0, tts.queue.length-3);
+  if(!tts.playing) runTtsQueue();
+}
+async function runTtsQueue(){
+  if(tts.playing) return;
+  tts.playing = true;
+  try{
+    while(tts.queue.length){
+      const item = tts.queue.shift();
+      await speakItem(item);
+    }
+  } finally {
+    tts.playing = false;
+    onTtsIdle();
+  }
+}
+async function speakItem(item){
+  const chunks = splitForTts(item.text);
+  for(const ch of chunks){
+    let ok = false;
+    if(!tts.audioBroken){
+      ok = await playAudioTts(ch, item.lang, item.route);
+      if(!ok) tts.audioBroken = true; // remember, but still try synthesis for this chunk
+    }
+    if(!ok){
+      const s = await speakSynth(ch, item.lang);
+      if(!s) break;
+    }
+  }
+}
+function ttsTl(lang){ return lang==='ko' ? 'ko' : (lang==='zh-HK' ? 'zh-HK' : 'zh-CN'); }
+function playAudioTts(text, lang, route){
+  return new Promise(resolve=>{
+    const audio = tts.audio || (tts.audio = $('ttsAudio'));
+    if(!audio) return resolve(false);
+    let done = false;
+    const finish = (ok)=>{
+      if(done) return; done = true;
+      clearTimeout(to); audio.onended = null; audio.onerror = null; audio.ontimeupdate = null;
+      resolve(ok);
+    };
+    const to = setTimeout(()=>finish(false), Math.max(6000, text.length*380));
+    audio.onended = ()=>finish(true);
+    audio.onerror = ()=>finish(false);
+    audio.playbackRate = state.settings.rate;
+    try{ audio.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+ttsTl(lang)+'&q='+encodeURIComponent(text)+'&textlen='+text.length; }catch(e){ return finish(false); }
+    (async ()=>{
+      try{
+        const want = sinkForRoute(route);
+        if(typeof audio.setSinkId === 'function'){
+          if(audio.__sink !== want){ try{ await audio.setSinkId(want || ''); audio.__sink = want; }catch(e1){ try{ await audio.setSinkId(want || 'default'); audio.__sink = want; }catch(e2){} } }
+        }
+        await audio.play();
+      }catch(e){ finish(false); }
+    })();
+  });
+}
+function speakSynth(text, lang){
+  return new Promise(resolve=>{
+    if(!synth) return resolve(false);
+    try{
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = synthLangOf(lang);
+      const v = pickVoice(u.lang);
+      if(v) u.voice = v;
+      u.rate = state.settings.rate;
+      u.volume = 1;
+      let done=false;
+      const finish=(ok)=>{ if(done) return; done=true; clearTimeout(to); resolve(ok); };
+      const to = setTimeout(()=>finish(false), Math.max(6000, text.length*400));
+      u.onend = ()=>finish(true);
+      u.onerror = ()=>finish(false);
+      synth.speak(u);
+      if(synth.paused) synth.resume();
+    }catch(e){ resolve(false); }
+  });
+}
+function splitForTts(text){
+  text = String(text).replace(/\s+/g,' ').trim();
+  if(text.length <= 170) return [text];
+  const segs = text.match(/[^。！？!?\.\n]+[。！？!?\.\n]*/g) || [text];
+  const out=[]; let cur='';
+  const pushHard=(s)=>{ while(s.length>170){ out.push(s.slice(0,170)); s=s.slice(170); } return s; };
+  for(let seg of segs){
+    seg = pushHard(seg);
+    if((cur+seg).length > 170){ if(cur.trim()) out.push(cur.trim()); cur = seg; }
+    else cur += seg;
+  }
+  if(cur.trim()) out.push(cur.trim());
+  return out.length?out:[text.slice(0,170)];
+}
+function onTtsIdle(){ resumeCompAfterTts(); }
+
+/* ============================================================
+   relay (ntfy.sh) — for 2-person room mode
+============================================================ */
+/* ntfy.sh blocks publishing from other websites, so the room uses public ntfy-compatible servers
+   that allow browser publishing (ntfy.envs.net / ntfy.adminforge.de), chosen per room at creation. */
+function ntfBase(){ return NTFY_SERVERS[state.srvIdx] || NTFY_SERVERS[0]; }
+const relay = { es:null, pollTimer:null, sseRetryTimer:null, heartbeat:null, presenceTimer:null, pollBusy:false, errCount:0, started:false, lastHelloReply:0, seq:0 };
+function topicName(room){ return 'jini-tongyeok-'+String(room).toLowerCase(); }
+function inviteLink(){
+  const base = location.origin + location.pathname;
+  return base + '?room=' + state.room + (state.role ? '&lu=' + state.role : '') + (state.srvIdx > 0 ? '&s=' + state.srvIdx : '');
+}
+async function probeServer(i){
+  const ctl = new AbortController();
+  const to = setTimeout(()=>ctl.abort(), 3500);
+  try{
+    const r = await fetch(NTFY_SERVERS[i] + '/jini-probe-' + randomId() + '/json?poll=1&since=1m', {cache:'no-store', signal: ctl.signal});
+    return r.ok;
+  }catch(e){ return false; }
+  finally{ clearTimeout(to); }
+}
+async function chooseRelayServer(){
+  for(let i=0;i<NTFY_SERVERS.length;i++){ if(await probeServer(i)) return i; }
+  return 0;
+}
+function publish(payload, cb){
+  if(!state.room) return cb && cb(null);
+  const body = JSON.stringify(payload);
+  fetch(ntfBase() + '/' + topicName(state.room), {method:'POST', body, headers:{'Content-Type':'application/json'}})
+    .then(r=>{ if(!r.ok) throw new Error('ntfy '+r.status); cb && cb(null); })
+    .catch(e=>{ cb && cb(e); });
+}
+function publishWithRetry(payload, cb){
+  publish(payload, (err)=>{
+    if(!err) return cb && cb(null);
+    setTimeout(()=>{ publish(payload, (err2)=>{ if(err2 && state.mode==='link' && state.room) relayFailover(); cb && cb(err2); }); }, 1500);
+  });
+}
+let lastFailover = 0;
+async function relayFailover(){
+  if(state.mode!=='link' || !state.room) return;
+  if(Date.now() - lastFailover < 25000) return;
+  lastFailover = Date.now();
+  for(let k=1;k<NTFY_SERVERS.length;k++){
+    const i = (state.srvIdx + k) % NTFY_SERVERS.length;
+    if(await probeServer(i)){
+      const changed = i !== state.srvIdx;
+      stopRelay(); stopPolling();
+      state.srvIdx = i;
+      updateUrlRoom(); renderStrip();
+      startRelay();
+      if(changed) toast(t('relaySwitched'), true);
+      return;
+    }
+  }
+}
+function sendHello(){
+  if(!state.room || state.mode!=='link' || !state.role) return;
+  publish({v:1, type:'hello', uid:state.uid, from:state.role, ts:Date.now()});
+}
+function handleNtfyData(raw){
+  let outer; try{ outer = JSON.parse(raw); }catch(e){ return; }
+  if(!outer || outer.event !== 'message' || typeof outer.message !== 'string') return;
+  let p; try{ p = JSON.parse(outer.message); }catch(e){ return; }
+  if(!p || p.v !== 1) return;
+  if(p.uid === state.uid) return;
+  if(p.type === 'hello'){
+    const isNewPeer = !state.peerUid || state.peerUid !== p.uid;
+    state.peerUid = p.uid; state.peerSeen = Date.now();
+    if(isNewPeer){ toast(t('peerJoined')); }
+    if(Date.now() - relay.lastHelloReply > 4000){ relay.lastHelloReply = Date.now(); sendHello(); }
+    renderStrip();
+    return;
+  }
+  if(p.type === 'msg'){
+    const wasOnline = peerOnline();
+    state.peerUid = p.uid; state.peerSeen = Date.now();
+    if(state.seenIds.has(p.id)) { renderStrip(); return; }
+    addReceived(p);
+    if(!wasOnline) renderStrip();
+  }
+}
+function fetchPollOnce(){
+  if(!state.room || relay.pollBusy || state.mode!=='link') return;
+  relay.pollBusy = true;
+  fetchWithTimeout(ntfBase() + '/' + topicName(state.room) + '/json?poll=1&since=30m', {cache:'no-store'}, 7000)
+    .then(r=>{ if(!r.ok) throw new Error('poll '+r.status); return r.text(); })
+    .then(txt=>{
+      relay.pollBusy = false; state.relayConnected = true; relay.errCount = 0;
+      txt.split('\n').forEach(line=>{ if(line.trim()) handleNtfyData(line); });
+      renderStrip();
+    })
+    .catch(e=>{ relay.pollBusy = false; state.relayConnected = false; renderStrip(); if(state.mode==='link' && state.room) setTimeout(relayFailover, 1200); });
+}
+function startPolling(){
+  if(relay.pollTimer) clearInterval(relay.pollTimer);
+  fetchPollOnce();
+  relay.pollTimer = setInterval(fetchPollOnce, 2000);
+}
+function stopPolling(){ if(relay.pollTimer){ clearInterval(relay.pollTimer); relay.pollTimer=null; } }
+function closeSSE(){ if(relay.es){ try{ relay.es.close(); }catch(e){} relay.es = null; } }
+function openSSE(){
+  if(!('EventSource' in window) || !state.room){ startPolling(); return; }
+  closeSSE();
+  const es = new EventSource(ntfBase() + '/' + topicName(state.room) + '/sse?since=30m');
+  relay.es = es;
+  es.onopen = ()=>{ relay.errCount = 0; state.relayConnected = true; stopPolling(); renderStrip(); sendHello(); };
+  es.onmessage = (ev)=>{ state.relayConnected = true; handleNtfyData(ev.data); };
+  es.onerror = ()=>{
+    if(relay.es !== es) return;
+    state.relayConnected = false; renderStrip();
+    relay.errCount++;
+    if(relay.errCount >= 2){
+      closeSSE(); startPolling();
+      if(relay.sseRetryTimer) clearTimeout(relay.sseRetryTimer);
+      relay.sseRetryTimer = setTimeout(()=>{ if(state.room && state.mode==='link'){ stopPolling(); openSSE(); } }, 60000);
+    }
+  };
+}
+function startRelay(){
+  if(!state.room || state.mode!=='link' || relay.started) return;
+  if(!state.role) return;
+  relay.started = true; state.relayConnected = false;
+  fetchPollOnce(); openSSE(); sendHello();
+  if(relay.heartbeat) clearInterval(relay.heartbeat);
+  relay.heartbeat = setInterval(()=>{
+    if(state.room && state.mode==='link' && !document.hidden) sendHello();
+    renderStrip();
+  }, 15000);
+  if(relay.presenceTimer) clearInterval(relay.presenceTimer);
+  relay.presenceTimer = setInterval(()=>{ if(state.mode==='link') renderStrip(); }, 1500);
+}
+function stopRelay(){
+  relay.started = false; closeSSE(); stopPolling();
+  if(relay.heartbeat){ clearInterval(relay.heartbeat); relay.heartbeat=null; }
+  if(relay.sseRetryTimer){ clearTimeout(relay.sseRetryTimer); relay.sseRetryTimer=null; }
+  state.relayConnected = false;
+}
+function peerOnline(){ return state.peerSeen && (Date.now()-state.peerSeen < 42000); }
+function connectionStatus(){
+  if(!state.relayConnected) return 'connecting';
+  return peerOnline() ? 'connected' : 'waiting';
+}
+
+/* ============================================================
+   entries (used by all modes)
+============================================================ */
+function addReceived(p){
+  state.seenIds.add(p.id);
+  const e = {id:p.id, from:p.from==='zh'?'zh':'ko', text:String(p.text||''), trans:String(p.trans||''), ts:p.ts||Date.now(), status:'ok', sent:true, received:true};
+  state.entries.push(e); trimEntries(); saveHistory(); renderChat(true);
+  if(state.mode==='link' && state.settings.autoSpeak && e.from !== state.role && e.trans){
+    enqueueSpeech(e.trans, transLangOf(e.from), 'auto');
+  }
+}
+function trimEntries(){ if(state.entries.length>80) state.entries = state.entries.slice(-80); }
+function newEntryId(){ let id; do{ id = Date.now().toString(36)+'-'+randomId(); }while(state.seenIds.has(id)); state.seenIds.add(id); return id; }
+
+async function submitText(from, text){
+  text = String(text||'').trim();
+  if(!text) return;
+  if(state.listening) stopListening(false);
+  const id = newEntryId();
+  const entry = {id, from, text, trans:'', ts:Date.now(), status:'pending', sent:true};
+  state.entries.push(entry); trimEntries(); saveHistory(); renderChat(true);
+  let result;
+  try{ result = await translateText(text, from); }
+  catch(err){ entry.status='error'; saveHistory(); renderChat(false); toast(t('transFail'), true); return; }
+  entry.trans = result.text; entry.status='ok';
+  saveHistory(); renderChat(false);
+  if(state.mode==='link'){
+    const payload = {v:1, type:'msg', id, uid:state.uid, from, text, trans:entry.trans, ts:entry.ts};
+    publishWithRetry(payload, (err)=>{
+      if(err){ entry.sent=false; saveHistory(); renderChat(false); toast(t('sendFail'), true); }
+    });
+  } else if(state.settings.autoSpeak){
+    enqueueSpeech(entry.trans, transLangOf(from), 'auto');
+  }
+}
+function retryEntry(id){
+  const e = state.entries.find(x=>x.id===id); if(!e) return;
+  if(e.status==='error'){
+    e.status='pending'; e.trans=''; renderChat(false);
+    translateText(e.text, e.from).then(res=>{
+      e.trans=res.text; e.status='ok'; saveHistory(); renderChat(false);
+      if(state.mode==='link'){ publishWithRetry({v:1,type:'msg',id:e.id,uid:state.uid,from:e.from,text:e.text,trans:e.trans,ts:e.ts},(err)=>{ if(err){ e.sent=false; saveHistory(); renderChat(false); toast(t('sendFail'), true); } }); }
+      else if(state.mode!=='companion' && state.settings.autoSpeak){ enqueueSpeech(e.trans, transLangOf(e.from), 'auto'); }
+    }).catch(()=>{ e.status='error'; renderChat(false); toast(t('transFail'), true); });
+  } else if(e.status==='ok' && e.sent===false && state.mode==='link'){
+    publishWithRetry({v:1,type:'msg',id:e.id,uid:state.uid,from:e.from,text:e.text,trans:e.trans,ts:e.ts},(err)=>{ if(!err){ e.sent=true; saveHistory(); renderChat(false); } else toast(t('sendFail'), true); });
+  }
+}
+
+/* ============================================================
+   one-shot recognition (link / inperson modes)
+============================================================ */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let rec = null, recDir = null, recFinal = '', recInterim = '', recError = null, recStopping = false, recLangTriedFallback = false, queuedDir = null;
+
+function recLangFor(dir){
+  if(dir==='ko') return 'ko-KR';
+  return state.settings.zh==='yue' ? 'zh-HK' : 'zh-CN';
+}
+function startListening(dir){
+  if(state.listening === dir){ stopListening(true); return; }
+  if(state.listening){ queuedDir = dir; stopListening(false); return; }
+  if(!SR){ toast(t('errBrowser'), true); showKeyboard(dir); return; }
+  unlockTTS(); requestWakeLock();
+  tts.audioBroken = false;
+  recDir = dir; recFinal=''; recInterim=''; recError=null; recStopping=false; recLangTriedFallback=false;
+  let r; try{ r = new SR(); }catch(e){ toast(t('errBrowser'), true); showKeyboard(dir); return; }
+  rec = r;
+  r.lang = recLangFor(dir); r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
+  state.listening = dir; state.interim = '';
+  renderBottom(); showLive(t('listening'), '', t('listeningSub'));
+  r.onresult = (ev)=>{
+    let fin='', inter='';
+    for(let i=ev.resultIndex; i<ev.results.length; i++){
+      const res = ev.results[i]; if(!res || !res[0]) continue;
+      const tr = res[0].transcript || '';
+      if(res.isFinal) fin += tr; else inter += tr;
+    }
+    if(inter) recInterim = (recFinal + inter).trim();
+    if(fin){ recFinal = (recFinal + fin).trim(); recInterim=''; }
+    const shown = recFinal || recInterim || state.interim;
+    state.interim = shown;
+    showLive(t('listening'), shown, t('listeningSub'));
+  };
+  r.onerror = (ev)=>{
+    const code = ev && ev.error ? ev.error : 'unknown';
+    if(code==='aborted') return;
+    if(code==='language-not-supported' && dir==='zh' && !recLangTriedFallback && state.settings.zh==='yue'){
+      recLangTriedFallback = true; recError = null;
+      try{ r.abort(); }catch(e){}
+      state.listening = null; hideLive(); renderBottom();
+      toast(t('cantoneseFallback'));
+      setTimeout(()=>startListening('zh'), 200);
+      return;
+    }
+    recError = code;
+  };
+  r.onend = ()=>{
+    if(rec !== r) return;
+    rec = null;
+    const wasDir = recDir;
+    const finalText = (recFinal || recInterim || '').trim();
+    const err = recError;
+    state.listening = null; state.interim='';
+    hideLive(); renderBottom();
+    if(finalText){ submitText(wasDir, finalText); }
+    else if(err && err!=='no-speech'){ handleRecError(err, wasDir); }
+    else if(!recStopping){ toast(t('errNoSpeech')); }
+    if(queuedDir){ const q=queuedDir; queuedDir=null; setTimeout(()=>startListening(q), 250); }
+  };
+  try{ r.start(); }catch(e){ rec=null; state.listening=null; hideLive(); renderBottom(); toast(t('errGeneric'), true); }
+}
+function stopListening(submit){
+  recStopping = true;
+  const snapshot = rec;
+  if(rec){ try{ rec.stop(); }catch(e){ try{ rec.abort(); }catch(e2){} } }
+  setTimeout(()=>{ if(rec===snapshot && rec){ try{ rec.abort(); }catch(e){} rec=null; state.listening=null; hideLive(); renderBottom(); if(queuedDir){ const q=queuedDir; queuedDir=null; startListening(q); } } }, 3000);
+}
+function handleRecError(code, dir){
+  if(code==='not-allowed' || code==='service-not-allowed'){ toast(t('errDenied'), true); showKeyboard(dir); }
+  else if(code==='audio-capture'){ toast(t('errAudio'), true); showKeyboard(dir); }
+  else if(code==='network'){ toast(t('errNet'), true); }
+  else if(code==='language-not-supported'){ toast(t('errLang'), true); showKeyboard(dir); }
+  else { toast(t('errGeneric'), true); }
+}
+
+/* ============================================================
+   companion (earphone) mode — continuous interpreter for the Chinese friend
+============================================================ */
+const comp = { kind:null, active:false, rec:null, restartTimer:null, echoPaused:false, lastErr:null, fatal:null, langFb:false, errors:0, lastFinal:{text:'',ts:0}, sinksAsked:false };
+function compLiveHead(){ return comp.kind==='nav' ? t('compLiveNav') : (comp.kind==='zh' ? t('compLiveZh') : t('compLiveKo')); }
+function compRouteForSpeaker(fromRole){ return fromRole==='ko' ? 'earphone' : 'speaker'; } // ko speech → zh audio to earphone · zh speech → ko audio to speaker
+function needsEchoGuard(){
+  if(comp.kind==='zh') return true;
+  return !isPrivateOutput();
+}
+function startCompanion(kind){
+  if(!SR){ toast(t('errBrowser'), true); return; }
+  if(comp.active && comp.kind===kind){ stopCompanion(); return; }
+  if(comp.active) stopCompanion(true);
+  unlockTTS(); requestWakeLock();
+  tts.audioBroken = false;
+  comp.kind = kind; comp.active = true; comp.echoPaused=false; comp.lastErr=null; comp.fatal=null; comp.langFb=false; comp.errors=0;
+  comp.lastFinal = {text:'',ts:0};
+  refreshSinks();
+  syncNavToggle(); renderBottom(); renderCompPanel();
+  showLive(compLiveHead(), '', t('compSub'));
+  spawnCompRec();
+}
+function stopCompanion(silent){
+  comp.active = false;
+  if(comp.restartTimer){ clearTimeout(comp.restartTimer); comp.restartTimer=null; }
+  const r = comp.rec; comp.rec = null;
+  if(r){ try{ r.abort(); }catch(e){} }
+  comp.echoPaused = false; comp.fatal = null;
+  clearTts();
+  if(!silent){ comp.kind = null; }
+  hideLive();
+  syncNavToggle(); renderBottom(); renderCompPanel();
+}
+function spawnCompRec(){
+  if(!comp.active || comp.rec) return;
+  if(!SR){ toast(t('errBrowser'), true); stopCompanion(); return; }
+  const kind = comp.kind;
+  const lang = (kind==='zh') ? ((state.settings.zh==='yue' && !comp.langFb) ? 'zh-HK' : 'zh-CN') : 'ko-KR';
+  let r; try{ r = new SR(); }catch(e){ toast(t('errBrowser'), true); stopCompanion(); return; }
+  r.lang = lang; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  const handled = new Set();
+  comp.rec = r;
+  r.onstart = ()=>{ comp.errors = 0; if(!comp.sinksAsked){ comp.sinksAsked = true; setTimeout(refreshSinks, 600); } };
+  r.onresult = (ev)=>{
+    let interim = '';
+    for(let i=ev.resultIndex; i<ev.results.length; i++){
+      const res = ev.results[i]; if(!res || !res[0]) continue;
+      const tr = res[0].transcript || '';
+      if(res.isFinal){
+        if(!handled.has(i)){ handled.add(i); const txt = tr.trim(); if(txt) onCompFinal(txt); }
+      } else interim += tr;
+    }
+    if(interim) showLive(compLiveHead(), interim, t('compSub'));
+  };
+  r.onerror = (ev)=>{
+    const code = (ev && ev.error) || 'unknown';
+    comp.lastErr = code;
+    if(code==='aborted') return;
+    if(code==='language-not-supported' && kind==='zh' && !comp.langFb){ comp.langFb = true; }
+    if(code==='not-allowed' || code==='service-not-allowed'){ comp.fatal = 'denied'; }
+    if(code==='audio-capture'){ comp.fatal = 'audio'; }
+  };
+  r.onend = ()=>{
+    if(comp.rec !== r) return;
+    comp.rec = null;
+    if(!comp.active || comp.kind !== kind) return;
+    if(comp.echoPaused) return;
+    if(comp.fatal){
+      const f = comp.fatal; comp.fatal = null;
+      comp.active = false; comp.kind = null; hideLive(); syncNavToggle(); renderBottom(); renderCompPanel();
+      toast(f==='denied' ? t('errDeniedComp') : t('errAudio'), true);
+      return;
+    }
+    const err = comp.lastErr; comp.lastErr = null;
+    if(err==='network'){ comp.errors++; if(comp.errors===2) toast(t('errNet'), true); }
+    if(err==='language-not-supported' && comp.langFb) toast(t('cantoneseFallback'));
+    const delay = err==='network' ? 1200 : 180;
+    comp.restartTimer = setTimeout(()=>{ if(comp.active && comp.kind===kind && !comp.echoPaused && !comp.rec) spawnCompRec(); }, delay);
+  };
+  try{ r.start(); }
+  catch(e){ comp.rec = null; comp.restartTimer = setTimeout(()=>{ if(comp.active && !comp.rec) spawnCompRec(); }, 500); }
+}
+function onCompFinal(text){
+  if(comp.lastFinal.text === text && Date.now() - comp.lastFinal.ts < 5000) return;
+  comp.lastFinal = {text, ts: Date.now()};
+  const fromRole = comp.kind==='zh' ? 'zh' : 'ko';
+  if(needsEchoGuard()){
+    comp.echoPaused = true;
+    const r = comp.rec; comp.rec = null;
+    if(r){ try{ r.abort(); }catch(e){} }
+  }
+  processCompText(text, fromRole);
+}
+async function processCompText(text, fromRole){
+  const id = newEntryId();
+  const entry = {id, from:fromRole, text, trans:'', ts:Date.now(), status:'pending', sent:true};
+  state.entries.push(entry); trimEntries(); saveHistory(); renderChat(true);
+  let res;
+  try{ res = await translateText(text, fromRole); }
+  catch(e){
+    entry.status='error'; saveHistory(); renderChat(false); toast(t('transFail'), true);
+    resumeCompAfterTts();
+    return;
+  }
+  entry.trans = res.text; entry.status='ok'; saveHistory(); renderChat(false);
+  if(state.settings.autoSpeak){
+    enqueueSpeech(entry.trans, transLangOf(fromRole), compRouteForSpeaker(fromRole));
+  } else {
+    resumeCompAfterTts();
+  }
+}
+function resumeCompAfterTts(){
+  if(!comp.active || !comp.echoPaused || comp.rec || tts.playing || tts.queue.length) return;
+  setTimeout(()=>{
+    if(!comp.active || !comp.echoPaused || comp.rec || tts.playing || tts.queue.length) return;
+    comp.echoPaused = false;
+    spawnCompRec();
+  }, 220);
+}
+function syncNavToggle(){ const nt=$('navToggle'); if(nt) nt.checked = !!(comp.active && comp.kind==='nav'); }
+
+/* wake lock */
+let wakeLock = null;
+async function requestWakeLock(){
+  try{ if('wakeLock' in navigator && document.visibilityState==='visible' && !wakeLock){ wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', ()=>{ wakeLock=null; }); } }catch(e){}
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState==='visible'){ requestWakeLock(); if(state.room && state.mode==='link') fetchPollOnce(); }
+});
+if(navigator.mediaDevices && navigator.mediaDevices.addEventListener){
+  navigator.mediaDevices.addEventListener('devicechange', ()=>refreshSinks());
+}
+
+/* ============================================================
+   photo translation (tesseract.js — lazy loaded from CDN)
+============================================================ */
+let tessWorker = null, tessLoading = null, photoBusy = false, photoLast = null;
+function loadScript(src){ return new Promise((res, rej)=>{ const s=document.createElement('script'); s.src=src; s.async=true; s.onload=()=>res(); s.onerror=()=>rej(new Error('script load fail')); document.head.appendChild(s); }); }
+let photoProgress = null;
+async function getTessWorker(){
+  if(tessWorker) return tessWorker;
+  if(tessLoading) return tessLoading;
+  tessLoading = (async ()=>{
+    if(!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+    const w = await window.Tesseract.createWorker(['kor','chi_sim'], 1, {
+      langPath:'https://tessdata.projectnaptha.com/4.0.0_fast',
+      logger: (m)=>{ if(m && typeof m.progress==='number' && photoProgress) photoProgress(m); }
+    });
+    tessWorker = w;
+    return w;
+  })().catch(e=>{ tessLoading=null; throw e; });
+  return tessLoading;
+}
+function countScripts(s){
+  const hangul = (s.match(/[\uAC00-\uD7A3]/g)||[]).length;
+  const han = (s.match(/[\u4E00-\u9FFF]/g)||[]).length;
+  const kana = (s.match(/[\u3040-\u30FF]/g)||[]).length;
+  return {hangul, han, kana};
+}
+let photoDir = 'mine';
+async function translatePhotoText(text){
+  const mineIsKo = (state.role !== 'zh');
+  const targetIsKo = photoDir==='other' ? !mineIsKo : mineIsKo;
+  const cnt = countScripts(text);
+  const alreadyMine = targetIsKo ? (cnt.hangul >= cnt.han) : (cnt.han > cnt.hangul && cnt.kana===0);
+  if(alreadyMine) return {trans:'', alreadyMine:true};
+  const sl = targetIsKo ? 'zh-CN' : 'ko';
+  const tl = targetIsKo ? 'ko' : zhCode();
+  const mmTl = targetIsKo ? 'ko' : (zhCode()==='yue'?'zh-TW':'zh-CN');
+  const mmSl = targetIsKo ? 'zh-CN' : 'ko';
+  try{ const r = await translatePair(text, sl, tl, mmSl, mmTl); return {trans:r.text, alreadyMine:false}; }
+  catch(e){ return {trans:'', alreadyMine:false}; }
+}
+async function handlePhotoFile(file){
+  if(!file || photoBusy) return;
+  photoBusy = true;
+  const prev = $('photoPreview');
+  try{ if(prev.src && prev.src.startsWith('blob:')) URL.revokeObjectURL(prev.src); }catch(e){}
+  prev.src = URL.createObjectURL(file);
+  $('photoResult').classList.remove('hidden');
+  const st = $('photoStatus'); st.className='photo-status err'; st.textContent = t('photoAnalyzing');
+  $('photoOut').innerHTML = '';
+  photoLast = null;
+  try{
+    photoProgress = (m)=>{
+      if(m.status && (m.status.includes('loading language') || m.status.includes('initializing') || m.status.includes('recognizing'))){
+        st.textContent = t('photoReading') + ' ' + Math.round((m.progress||0)*100) + '%';
+      }
+    };
+    st.textContent = t('photoReading') + '…';
+    const worker = await getTessWorker();
+    st.textContent = t('photoReading') + '…';
+    const { data } = await worker.recognize(file);
+    photoProgress = null;
+    const text = String(data && data.text || '').replace(/\n{3,}/g,'\n\n').trim();
+    if(text.replace(/\s/g,'').length < 1){ st.className='photo-status err'; st.textContent = t('photoNoText'); photoBusy=false; return; }
+    st.className='photo-status'; st.textContent = t('photoTranslating') + '…';
+    const tr = await translatePhotoText(text);
+    photoLast = {orig:text, trans:tr.trans, alreadyMine:tr.alreadyMine};
+    renderPhotoResult();
+  }catch(e){
+    photoProgress = null;
+    st.className='photo-status err';
+    st.textContent = (e && /script load|fetch|network|Failed/i.test(String(e && e.message || e))) ? t('photoLoadFail') : t('photoFail');
+  }finally{ photoBusy = false; }
+}
+async function reTranslatePhoto(){
+  if(!photoLast || photoBusy) return;
+  const st = $('photoStatus');
+  st.className='photo-status'; st.textContent = t('photoTranslating') + '…';
+  const tr = await translatePhotoText(photoLast.orig);
+  photoLast.trans = tr.trans; photoLast.alreadyMine = tr.alreadyMine;
+  renderPhotoResult();
+}
+function renderPhotoResult(){
+  const r = state.role||'ko';
+  const st = $('photoStatus'), out = $('photoOut');
+  if(!photoLast){ st.textContent=''; out.innerHTML=''; return; }
+  st.textContent = '';
+  const mineIsKo = (state.role !== 'zh');
+  const targetIsKo = photoDir==='other' ? !mineIsKo : mineIsKo;
+  const transToLang = targetIsKo ? 'ko' : (state.settings.zh==='yue'?'zh-HK':'zh-CN');
+  let html = `<div class="photo-block"><div class="plbl">${esc(L(r,'photoOrig'))}</div><div class="ptext">${esc(photoLast.orig)}</div></div>`;
+  if(photoLast.alreadyMine || !photoLast.trans){
+    html += `<div class="photo-block"><div class="plbl">${esc(L(r,'photoTrans'))}</div><div class="ptext">${esc(photoLast.trans || L(r,'photoSame'))}</div></div>`;
+  } else {
+    html += `<div class="photo-block"><div class="plbl">${esc(L(r,'photoTrans'))}</div><div class="ptrans ${transToLang==='ko'?'':'zh'}">${esc(photoLast.trans)}</div></div>`;
+    html += `<div class="photo-actions"><button data-pact="speak">${esc(L(r,'listenAgain'))}</button><button data-pact="copy">${esc(L(r,'copy'))}</button></div>`;
+  }
+  out.innerHTML = html;
+  out.querySelectorAll('[data-pact]').forEach(b=>{
+    b.onclick = ()=>{
+      if(b.dataset.pact==='speak'){ unlockTTS(); enqueueSpeech(photoLast.trans, transToLang, 'auto'); }
+      if(b.dataset.pact==='copy'){ copyText(photoLast.trans).then(()=>toast(t('copied')), ()=>toast(t('copyFail'), true)); }
+    };
+  });
+}
+
+/* ============================================================
+   rendering
+============================================================ */
+function applyStaticTexts(){
+  const r = state.role||'ko';
+  document.documentElement.lang = L(r,'htmlLang');
+  document.title = L(r,'docTitle');
+  $('hTitle').textContent = L(r,'hTitle');
+  $('chTitle').textContent = L(r,'chTitle');
+  $('chSub').textContent = L(r,'chSub');
+  $('chSub2').textContent = L(r,'chSub2');
+  $('joinCode').placeholder = L(r,'chJoinPh');
+  $('joinBtn').textContent = L(r,'chJoinBtn');
+  $('setTitle').textContent = L(r,'settingsTitle');
+  $('setClose').textContent = L(r,'close');
+  $('setAutoL').textContent = L(r,'setAuto');
+  $('setAutoS').textContent = L(r,'setAutoSub');
+  const zhL = (r==='zh') ? 'setZhL_link_zh' : (state.mode==='link' ? 'setZhL_link_ko' : 'setZhL_inperson');
+  $('setZhL').textContent = L(r, zhL);
+  $('setRateL').textContent = L(r,'setRateL');
+  $('setMyLangL').textContent = L(r,'setMyLangL');
+  $('segZh').children[0].textContent = L(r,'segMandarin');
+  $('segZh').children[1].textContent = L(r,'segCantonese');
+  $('kbSegInner').children[0].textContent = L(r,'ts_ko');
+  $('kbSegInner').children[1].textContent = L(r,'ts_zh');
+  $('textInput').placeholder = L(r,'kbPh');
+  $('textSend').textContent = L(r,'sendBtn');
+  $('invTitle2').textContent = L(r,'inviteTitle');
+  $('invClose').textContent = L(r,'close');
+  $('btnSettings').title = L(r,'settingsTitle');
+  $('btnClear').title = L(r,'newChatTitle');
+  $('sinkLbl').textContent = L(r,'sinkLabel');
+  $('sinkUnsupported').textContent = L(r,'sinkUnsupported');
+  $('navLbl').textContent = L(r,'navLabel');
+  $('mapTip').textContent = L(r,'mapTip');
+  $('photoTitle').textContent = L(r,'photoTitle');
+  $('photoHint').textContent = L(r,'photoHint');
+  $('photoPickLbl').textContent = L(r,'photoPick');
+  $('photoDir').children[0].textContent = L(r,'photoDirMine');
+  $('photoDir').children[1].textContent = L(r,'photoDirOther');
+  [...$('photoDir').children].forEach(b=>b.classList.toggle('on', b.dataset.dir===photoDir));
+  const tabLabels = {companion:'tabCompanion', link:'tabLink', inperson:'tabInperson', photo:'tabPhoto'};
+  [...$('tabs').children].forEach(b=>{ b.querySelector('.tlbl').textContent = L(r, tabLabels[b.dataset.mode]); });
+  $('stripInvite').textContent = L(r,'inviteBtn');
+}
+
+function renderChooser(){
+  const inv = $('chInvited');
+  if(paramRoom){
+    inv.classList.remove('hidden');
+    inv.textContent = `초대받은 방에 참여해요 · 방 코드 ${paramRoom}  /  受邀房间 · 房间代码 ${paramRoom}`;
+  } else inv.classList.add('hidden');
+  $('pickKo').style.outline = ''; $('pickZh').style.outline = '';
+  if(paramHostLang==='ko') $('pickZh').style.outline = '3px solid var(--brand)';
+  if(paramHostLang==='zh') $('pickKo').style.outline = '3px solid var(--brand)';
+}
+
+function renderTabs(){
+  [...$('tabs').children].forEach(b=>{
+    const on = b.dataset.mode === state.mode;
+    b.classList.toggle('on', on);
+    b.classList.toggle('zhactive', on && state.role==='zh');
+  });
+}
+
+function renderStrip(){
+  const r = state.role||'ko';
+  const strip=$('strip'), dot=$('stripDot'), txt=$('stripText'), btnInv=$('stripInvite');
+  if(state.mode==='inperson'){
+    dot.className = 'dot ok';
+    txt.textContent = L(r,'inpersonStrip');
+    btnInv.classList.add('hidden');
+  } else if(state.mode==='link'){
+    btnInv.classList.remove('hidden');
+    const st = connectionStatus();
+    dot.className = 'dot ' + (st==='connected' ? 'ok' : (st==='connecting' ? 'wait' : (state.relayConnected ? 'wait' : 'err')));
+    const codeDisp = (state.room||'').replace(/(.{3})(.{3})/,'$1 $2');
+    const stTxt = st==='connected' ? L(r,'connected') : (st==='connecting' ? L(r,'connecting') : L(r,'waiting'));
+    txt.innerHTML = `${esc(L(r,'roomPrefix'))}<b>${esc(codeDisp)}</b> · ${esc(stTxt)}`;
+  }
+}
+
+function renderCompPanel(){
+  // panel visibility is handled by renderAll; here refresh labels
+  renderSinkUI();
+}
+function renderSinkUI(){
+  const sel = $('sinkSel'); if(!sel) return;
+  const supported = ('setSinkId' in HTMLMediaElement.prototype) && sinkList.length>0;
+  if(!supported){ $('sinkRow').classList.add('hidden'); $('sinkUnsupported').classList.remove('hidden'); return; }
+  $('sinkUnsupported').classList.add('hidden'); $('sinkRow').classList.remove('hidden');
+  const r = state.role||'ko';
+  let html = `<option value="">${esc(L(r,'sinkAuto'))}</option>`;
+  sinkList.forEach((d,i)=>{
+    const label = d.label || ((r==='zh'?'输出设备 ':'출력 장치 ') + (i+1));
+    html += `<option value="${esc(d.deviceId)}">${esc(label)}</option>`;
+  });
+  sel.innerHTML = html;
+  sel.value = userSink;
+}
+
+function inviteHTML(){
+  const r=state.role||'ko';
+  const codeDisp = (state.room||'').replace(/(.{3})(.{3})/,'$1 $2');
+  const link = inviteLink();
+  return `
+  <div class="invite" id="inviteCard">
+    <h3>${esc(L(r,'inviteTitle'))}</h3>
+    <p>${esc(L(r,'inviteHint'))}</p>
+    <div class="big-code" id="invCode">${esc(codeDisp)}</div>
+    <div class="invite-btns">
+      <button id="btnShare">${esc(L(r,'shareBtn'))}</button>
+      <button class="light" id="btnCopyLink">${esc(L(r,'copyLinkBtn'))}</button>
+    </div>
+    <div class="linkbox" id="invLink">${esc(link)}</div>
+    <div class="friend-line">
+      <div class="ko">🇰🇷 ${esc(I18N.ko.friendLineKo)}</div>
+      <div class="zh">🇨🇳 ${esc(I18N.zh.friendLineZh)}</div>
+    </div>
+  </div>`;
+}
+function bindInvite(root){
+  const sh = root.querySelector('#btnShare'), cl = root.querySelector('#btnCopyLink');
+  if(sh) sh.onclick = async ()=>{
+    const link = inviteLink();
+    const text = I18N.ko.friendLineKo + '\n' + I18N.zh.friendLineZh + '\n' + link;
+    try{
+      if(navigator.share){ await navigator.share({title:document.title, text, url:link}); return; }
+      await copyText(text); toast(t('copied'));
+    }catch(e){}
+  };
+  if(cl) cl.onclick = ()=> copyText(inviteLink()).then(()=>toast(t('copied')), ()=>toast(t('copyFail'), true));
+}
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((res, rej)=>{
+    try{
+      const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      const ok=document.execCommand('copy'); document.body.removeChild(ta); ok?res():rej(new Error('copy'));
+    }catch(e){ rej(e); }
+  });
+}
+function fmtTime(ts){ const d=new Date(ts); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+
+function entryHTML(e, isLatest){
+  const r = state.role||'ko';
+  const who = e.from === r ? L(r,'you') : L(r,'peer');
+  const srcName = e.from==='ko' ? L(r,'ts_ko') : (state.settings.zh==='yue' ? L(r,'cantoneseShort') : L(r,'ts_zh'));
+  let body='';
+  if(e.status==='pending') body = `<div class="trans status-pending">${esc(L(r,'translating'))}</div>`;
+  else if(e.status==='error') body = `<div class="trans status-error">⚠️ ${esc(L(r,'transFail'))}</div>`;
+  else body = `<div class="trans">${esc(e.trans)}</div>`;
+  let extra='';
+  if(e.status==='error') extra = `<div class="actions"><button data-act="retry" data-id="${esc(e.id)}">${esc(L(r,'retry'))}</button></div>`;
+  else if(e.status==='ok' && e.sent===false) extra = `<div class="mini-err">⚠️ ${esc(L(r,'notSent'))} <button data-act="retry" data-id="${esc(e.id)}" style="font-weight:800;text-decoration:underline">${esc(L(r,'retry'))}</button></div>`;
+  const actions = e.status==='ok' ? `<div class="actions">
+      <button data-act="speak" data-id="${esc(e.id)}">${esc(L(r,'listenAgain'))}</button>
+      <button data-act="copy" data-id="${esc(e.id)}">${esc(L(r,'copy'))}</button>
+    </div>` : '';
+  return `<article class="entry from-${e.from} ${isLatest?'latest':''}" data-id="${esc(e.id)}">
+    <div class="meta"><span class="badge ${e.from}">${esc(who)} · ${esc(srcName)}</span><span>${fmtTime(e.ts)}</span></div>
+    <div class="orig">${esc(e.text)}</div>
+    ${body}
+    ${extra}
+    ${actions}
+  </article>`;
+}
+
+function emptyHTML(){
+  const r = state.role||'ko';
+  if(state.mode==='companion'){
+    return `<div class="empty">
+      <h3>${esc(L(r,'compEmptyTitle'))}</h3>
+      <ol><li>${esc(L(r,'ce1'))}</li><li>${esc(L(r,'ce2'))}</li><li>${esc(L(r,'ce3'))}</li><li>${esc(L(r,'ce4'))}</li></ol>
+      <div class="tip">${esc(L(r,'compTip'))}</div>
+    </div>`;
+  }
+  if(state.mode==='link'){
+    return `<div class="empty">
+      <h3>${esc(L(r,'emptyTitleLink'))}</h3>
+      <ol><li>${esc(L(r,'e1l'))}</li><li>${esc(L(r,'e2l'))}</li><li>${esc(L(r,'e3l'))}</li></ol>
+      <div class="tip">${esc(L(r,'tipLink'))}</div>
+    </div>`;
+  }
+  return `<div class="empty">
+    <h3>${esc(L(r,'emptyTitleInperson'))}</h3>
+    <ol><li>${esc(L(r,'e1i'))}</li><li>${esc(L(r,'e2i'))}</li><li>${esc(L(r,'e3i'))}</li></ol>
+    <div class="tip">${esc(L(r,'tipInperson'))}</div>
+  </div>`;
+}
+
+function renderChat(scrollToBottom){
+  const chat = $('chat');
+  const nearBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 160;
+  let html = '';
+  const showInvite = state.mode==='link' && state.room && !peerOnline();
+  if(showInvite) html += inviteHTML();
+  if(state.entries.length===0) html += emptyHTML();
+  const n = state.entries.length;
+  state.entries.forEach((e,i)=>{ html += entryHTML(e, i===n-1); });
+  chat.innerHTML = html;
+  bindInvite(chat);
+  chat.querySelectorAll('[data-act]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const e = state.entries.find(x=>x.id===btn.dataset.id); if(!e) return;
+      const act = btn.dataset.act;
+      if(act==='speak'){ unlockTTS(); enqueueSpeech(e.trans, transLangOf(e.from), state.mode==='companion' ? compRouteForSpeaker(e.from) : 'auto'); }
+      else if(act==='copy'){ copyText(e.trans).then(()=>toast(t('copied')), ()=>toast(t('copyFail'), true)); }
+      else if(act==='retry'){ retryEntry(e.id); }
+    };
+  });
+  if(scrollToBottom || nearBottom){ requestAnimationFrame(()=>{ chat.scrollTop = chat.scrollHeight; }); }
+}
+
+function renderBottom(){
+  const r = state.role||'ko';
+  const bar = $('bottomBar');
+  if(state.mode==='photo'){ bar.className=''; bar.innerHTML=''; bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+  let html='';
+  if(state.mode==='companion'){
+    bar.className = 'companion';
+    const koOn = comp.active && comp.kind==='ko';
+    const zhOn = comp.active && comp.kind==='zh';
+    html += `<button class="speak-btn companion ko ${koOn?'listening':''}" id="btnCompKo"><span class="sb-main">${esc(L(r,'compKoMain'))}</span><span class="sb-sub">${esc(L(r,'compKoSub'))}</span></button>`;
+    html += `<button class="speak-btn companion zh ${zhOn?'listening':''}" id="btnCompZh"><span class="sb-main">${esc(L(r,'compZhMain'))}</span><span class="sb-sub">${esc(L(r,'compZhSub'))}</span></button>`;
+  } else if(state.mode==='link'){
+    bar.className = 'link';
+    const isListening = state.listening === r;
+    html += `<button class="speak-btn ${r} ${isListening?'listening':''}" id="btnSpeakMy"><span class="ico">🎤</span><span>${esc(r==='ko'?L(r,'speakKo'):L(r,'speakZh'))}${isListening?'<br><small style="font-size:14px;font-weight:700">'+esc(L(r,'listeningSub'))+'</small>':''}</span></button>`;
+    html += `<button class="kb-btn" id="btnKb" title="${esc(L(r,'kbBtnTitle'))}">${esc(L(r,'kbBtn'))}</button>`;
+  } else {
+    bar.className = 'inperson';
+    const koL = state.listening==='ko', zhL = state.listening==='zh';
+    html += `<button class="speak-btn ko ${koL?'listening':''}" id="btnSpeakKo"><span class="ico">🎤</span><span>${esc(L(r,'speakKo'))}</span></button>`;
+    html += `<button class="speak-btn zh ${zhL?'listening':''}" id="btnSpeakZh"><span class="ico">🎤</span><span>${esc(L(r,'speakZh'))}</span></button>`;
+    html += `<button class="kb-btn" id="btnKb" title="${esc(L(r,'kbBtnTitle'))}">${esc(L(r,'kbBtn'))}</button>`;
+  }
+  bar.innerHTML = html;
+  const bMy=$('btnSpeakMy'), bKo=$('btnSpeakKo'), bZh=$('btnSpeakZh'), bKb=$('btnKb'), bCKo=$('btnCompKo'), bCZh=$('btnCompZh');
+  if(bMy) bMy.onclick = ()=>{ startListening(r); };
+  if(bKo) bKo.onclick = ()=>{ startListening('ko'); };
+  if(bZh) bZh.onclick = ()=>{ startListening('zh'); };
+  if(bKb) bKb.onclick = ()=>{ toggleKeyboard(); };
+  if(bCKo) bCKo.onclick = ()=>{ startCompanion('ko'); };
+  if(bCZh) bCZh.onclick = ()=>{ startCompanion('zh'); };
+}
+
+function showLive(head, text, sub){
+  $('livePanel').classList.remove('hidden');
+  $('liveHead').textContent = head;
+  $('liveText').textContent = text || '';
+  $('liveSub').textContent = sub || '';
+}
+function hideLive(){ $('livePanel').classList.add('hidden'); }
+
+function toggleKeyboard(forceOpen){
+  const p = $('keyboardPanel');
+  const open = (typeof forceOpen==='boolean') ? forceOpen : p.classList.contains('hidden');
+  if(open){
+    if(state.mode==='link') state.kbLang = state.role;
+    p.classList.remove('hidden'); updateKbSeg();
+    setTimeout(()=>{ try{ $('textInput').focus(); }catch(e){} }, 50);
+  } else p.classList.add('hidden');
+}
+function showKeyboard(dir){ if(dir) state.kbLang = dir; toggleKeyboard(true); }
+function updateKbSeg(){
+  const seg = $('kbSeg');
+  seg.classList.toggle('hidden', state.mode==='link');
+  [...$('kbSegInner').children].forEach(b=>{
+    b.classList.toggle('on', b.dataset.lang===state.kbLang);
+    b.classList.remove('ko','zh'); b.classList.add(b.dataset.lang);
+  });
+}
+
+function renderAll(){
+  applyStaticTexts();
+  renderTabs();
+  renderStrip();
+  const isPhoto = state.mode==='photo';
+  $('chat').classList.toggle('hidden', isPhoto);
+  $('photoView').classList.toggle('hidden', !isPhoto);
+  $('strip').classList.toggle('hidden', state.mode==='companion' || isPhoto);
+  $('compPanel').classList.toggle('hidden', state.mode!=='companion');
+  if(isPhoto) hideLive();
+  renderCompPanel();
+  if(state.mode!=='photo') renderChat(true);
+  renderBottom();
+  updateKbSeg();
+  syncSettingsUI();
+  syncNavToggle();
+}
+function syncSettingsUI(){
+  $('setAuto').checked = !!state.settings.autoSpeak;
+  [...$('segZh').children].forEach(b=>b.classList.toggle('on', b.dataset.zh===state.settings.zh));
+  [...$('segRate').children].forEach(b=>b.classList.toggle('on', Number(b.dataset.rate)===Number(state.settings.rate)));
+  [...$('segMyLang').children].forEach(b=>b.classList.toggle('on', b.dataset.lang===state.role));
+}
+
+/* ============================================================
+   mode / role / room
+============================================================ */
+function setRole(role){
+  state.role = role;
+  try{ localStorage.setItem(LS.lang, role); }catch(e){}
+}
+function updateUrlRoom(){
+  try{
+    const url = new URL(location.href);
+    if(state.room){ url.searchParams.set('room', state.room); url.searchParams.set('lu', state.role); if(state.srvIdx>0) url.searchParams.set('s', String(state.srvIdx)); else url.searchParams.delete('s'); }
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url.toString());
+  }catch(e){}
+}
+function startLinkRelay(){
+  if(!state.role) return;
+  if(state.srvChosen){ startRelay(); return; }
+  const mySeq = ++relay.seq;
+  state.relayConnected = false; renderStrip();
+  chooseRelayServer().then(i=>{
+    if(mySeq !== relay.seq || state.mode !== 'link') return;
+    state.srvIdx = i; state.srvChosen = true;
+    updateUrlRoom(); renderStrip();
+    startRelay();
+  });
+}
+function setMode(mode, opts){
+  const prev = state.mode;
+  if(prev===mode && !(opts && opts.force)) return;
+  // stop activities of previous mode
+  if(prev==='companion' && mode!=='companion') stopCompanion();
+  if(prev==='link' && mode!=='link'){ if(state.listening) stopListening(false); stopRelay(); }
+  if(prev==='inperson' && mode!=='inperson'){ if(state.listening) stopListening(false); }
+  $('keyboardPanel').classList.add('hidden');
+  state.mode = mode;
+  if(!opts || !opts.noSave){ try{ localStorage.setItem(LS.mode, mode); }catch(e){} }
+  if(mode==='link'){
+    if(!state.room){ state.room = randomCode(6); state.srvChosen = false; state.srvIdx = 0; }
+    updateUrlRoom();
+    startLinkRelay();
+  }
+  renderAll();
+}
+function chooseLanguage(role){
+  unlockTTS();
+  setRole(role);
+  let room = paramRoom || state.room;
+  let initialMode;
+  if(room){
+    state.room = room;
+    state.srvChosen = true;
+    initialMode = 'link';
+  } else {
+    const saved = localStorage.getItem(LS.mode);
+    initialMode = (saved==='companion'||saved==='inperson'||saved==='photo'||saved==='link') ? saved : 'companion';
+    if(initialMode==='link'){ state.room = randomCode(6); state.srvChosen = false; }
+  }
+  state.mode = initialMode;
+  updateUrlRoom();
+  $('langScreen').classList.add('hidden');
+  if(state.mode==='link') startLinkRelay();
+  renderAll();
+  requestWakeLock();
+}
+
+/* ============================================================
+   events
+============================================================ */
+$('pickKo').onclick = ()=> chooseLanguage('ko');
+$('pickZh').onclick = ()=> chooseLanguage('zh');
+$('joinBtn').onclick = ()=>{
+  const code = sanitizeRoom($('joinCode').value);
+  if(code.length!==6){ $('joinNote').textContent = I18N.ko.joinInvalid + ' / ' + I18N.zh.joinInvalid; return; }
+  paramRoom = code;
+  state.srvChosen = true; state.srvIdx = 0;
+  $('joinNote').textContent = '방 코드 확인됨 · 언어를 골라 주세요 / 已确认房间代码 · 请选择语言';
+  $('chInvited').classList.remove('hidden');
+  $('chInvited').textContent = `초대받은 방에 참여해요 · 방 코드 ${code}  /  受邀房间 · 房间代码 ${code}`;
+  $('joinCode').value = '';
+};
+$('joinCode').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); $('joinBtn').click(); } });
+
+$('tabs').addEventListener('click', (e)=>{
+  const b = e.target.closest('button'); if(!b) return;
+  unlockTTS();
+  setMode(b.dataset.mode);
+});
+
+$('btnSettings').onclick = ()=>{ syncSettingsUI(); $('settingsOverlay').classList.remove('hidden'); };
+$('setClose').onclick = ()=>{ $('settingsOverlay').classList.add('hidden'); };
+$('settingsOverlay').addEventListener('click', (e)=>{ if(e.target===$('settingsOverlay')) $('settingsOverlay').classList.add('hidden'); });
+$('setAuto').addEventListener('change', ()=>{ state.settings.autoSpeak = $('setAuto').checked; saveSettings(); });
+$('segZh').addEventListener('click', (e)=>{
+  const b = e.target.closest('button'); if(!b) return;
+  state.settings.zh = b.dataset.zh; saveSettings(); syncSettingsUI();
+  toast(b.dataset.zh==='yue' ? '광동어 廣東話 · Cantonese' : '보통화 普通话 · Mandarin');
+});
+$('segRate').addEventListener('click', (e)=>{
+  const b = e.target.closest('button'); if(!b) return;
+  state.settings.rate = Number(b.dataset.rate); saveSettings(); syncSettingsUI();
+});
+$('segMyLang').addEventListener('click', (e)=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const newRole = b.dataset.lang; if(newRole === state.role) return;
+  setRole(newRole);
+  if(state.mode==='link'){ state.peerSeen=0; state.peerUid=null; updateUrlRoom(); sendHello(); }
+  $('settingsOverlay').classList.add('hidden');
+  renderAll();
+});
+$('btnClear').onclick = ()=>{
+  if(!confirm(t('clearConfirm'))) return;
+  state.entries = []; state.seenIds.clear(); saveHistory(); renderChat(false); toast(t('cleared'));
+};
+$('stripInvite').onclick = ()=>{
+  if(!state.room) return;
+  $('inviteBody').innerHTML = inviteHTML();
+  bindInvite($('inviteBody'));
+  $('inviteOverlay').classList.remove('hidden');
+};
+$('invClose').onclick = ()=>{ $('inviteOverlay').classList.add('hidden'); };
+$('inviteOverlay').addEventListener('click', (e)=>{ if(e.target===$('inviteOverlay')) $('inviteOverlay').classList.add('hidden'); });
+
+$('navToggle').addEventListener('change', ()=>{
+  if($('navToggle').checked){ startCompanion('nav'); }
+  else if(comp.active && comp.kind==='nav'){ stopCompanion(); }
+});
+$('sinkSel').addEventListener('change', ()=>{
+  userSink = $('sinkSel').value || '';
+  try{ if(userSink) localStorage.setItem(LS.sink, userSink); else localStorage.removeItem(LS.sink); }catch(e){}
+});
+
+$('kbSegInner').addEventListener('click', (e)=>{
+  const b=e.target.closest('button'); if(!b) return;
+  state.kbLang = b.dataset.lang; updateKbSeg();
+});
+$('textForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const inp=$('textInput'); const text=inp.value.trim(); if(!text) return;
+  const from = state.mode==='link' ? state.role : state.kbLang;
+  inp.value='';
+  submitText(from, text);
+});
+$('textInput').addEventListener('focus', ()=>{ setTimeout(()=>{ try{ $('chat').scrollTop = $('chat').scrollHeight; }catch(e){} }, 250); });
+
+$('photoInput').addEventListener('change', (e)=>{
+  const f = e.target.files && e.target.files[0];
+  if(f) handlePhotoFile(f);
+  e.target.value = '';
+});
+$('photoDir').addEventListener('click', (e)=>{
+  const b = e.target.closest('button'); if(!b || b.dataset.dir===photoDir) return;
+  photoDir = b.dataset.dir;
+  [...$('photoDir').children].forEach(x=>x.classList.toggle('on', x===b));
+  if(photoLast) reTranslatePhoto();
+});
+
+document.addEventListener('pointerdown', ()=>{ unlockTTS(); }, {passive:true, once:true});
+window.addEventListener('pagehide', ()=>{ try{ clearTts(); }catch(e){} });
+
+/* ============================================================
+   boot
+============================================================ */
+function boot(){
+  loadHistory();
+  renderChooser();
+  const savedLang = localStorage.getItem(LS.lang);
+  if(paramRoom){
+    state.room = paramRoom; state.srvChosen = true;
+    state.srvIdx = (paramSrv !== null) ? paramSrv : 0;
+  }
+  if(paramLang){
+    state.role = paramLang;
+    const savedMode = localStorage.getItem(LS.mode);
+    if(paramRoom){ state.mode = 'link'; }
+    else { state.mode = (savedMode && ['companion','inperson','photo','link'].includes(savedMode)) ? savedMode : 'companion'; if(state.mode==='link'){ state.room = randomCode(6); state.srvChosen = false; } }
+    updateUrlRoom();
+    $('langScreen').classList.add('hidden');
+    if(state.mode==='link') startLinkRelay();
+    renderAll(); requestWakeLock();
+    return;
+  }
+  if(savedLang==='ko' || savedLang==='zh'){
+    state.role = savedLang;
+    if(paramRoom){ state.mode = 'link'; }
+    else {
+      const savedMode = localStorage.getItem(LS.mode);
+      state.mode = (savedMode && ['companion','inperson','photo','link'].includes(savedMode)) ? savedMode : 'companion';
+      if(state.mode==='link'){ state.room = randomCode(6); state.srvChosen = false; }
+    }
+    updateUrlRoom();
+    $('langScreen').classList.add('hidden');
+    if(state.mode==='link') startLinkRelay();
+    renderAll(); requestWakeLock();
+    return;
+  }
+  // first-time visitor: chooser stays visible
+}
+boot();
+})();
+</script>
+</body>
+</html>

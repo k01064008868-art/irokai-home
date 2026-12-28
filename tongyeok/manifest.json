@@ -1,0 +1,16 @@
+{
+  "name": "동시통역 · 한국어 ⇄ 中文",
+  "short_name": "동시통역",
+  "description": "한국어↔중국어 음성 통역 — 이어폰 동행 통역, 2인 연결, 대면 모드, 사진 번역",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f2fb",
+  "theme_color": "#6a4fc7",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
