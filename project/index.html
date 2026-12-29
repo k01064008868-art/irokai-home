@@ -536,15 +536,16 @@ a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
 
 /* ---- 데스크톱(≥1021px): 두 갈래 코너 — 왼쪽 전문위원 4인 / 오른쪽 모집 중 ---- */
 @media(min-width:1021px){
-  .org-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;align-items:start;max-width:980px;margin:0 auto;padding-top:0}
-  .org-row::before{content:"";display:block;position:absolute;left:calc(25% - 11px);right:calc(25% - 11px);top:0;height:2px;border:0;border-radius:0;background:#c9a22e}
+  .org-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 44px;align-items:start;max-width:1040px;margin:0 auto;padding-top:0}
+  .org-row::before{content:"";display:block;position:absolute;left:calc(30% - 13.2px);right:calc(20% - 8.8px);top:0;height:2px;border:0;border-radius:0;background:#c9a22e}
   .org-col{position:relative;display:block;text-align:center}
   .org-node{margin-top:18px;padding:0}
   .org-node::before{display:none}
   .org-node::after{left:50%;top:-18px;bottom:auto;width:2px;height:18px;transform:translateX(-1px);background:linear-gradient(to bottom,#c9a22e,rgba(201,162,46,.55))}
   .org-node:last-child{margin-bottom:0;padding-bottom:0}
   .org-node:last-child::after{height:18px;bottom:auto}
-  .org-col-open{margin-top:18px}
+  .org-col-open{margin-top:18px;position:sticky;top:84px}
+  .org-col-open .org-node{margin-top:18px}
   .org-col-open .open-fields{flex-direction:column;align-items:stretch;gap:8px;width:100%;max-width:280px;margin:4px 0 14px}
   .org-col-open .open-fields li{white-space:normal;padding:9px 12px;border-radius:12px;font-size:.84rem;text-align:center}
 }
