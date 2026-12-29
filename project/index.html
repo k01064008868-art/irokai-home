@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- =====================================================================
+  사이트 이름 설정 — 이름이 정해지면 아래 window.SITE.name 한 곳만 바꾸면
+  제목·상단 표기·본문 표기·푸터·메타태그·구조화 데이터에 모두 반영됩니다.
+  (임시 이름: "프로젝트·컨설팅" — 양경명 대표와 협의 후 확정)
+====================================================================== -->
+<script>
+window.SITE = {
+  name: "프로젝트·컨설팅",
+  domain: "kimsangsoon.co.kr"
+};
+/* 첫 문구 — 확정 문구가 바뀌면 아래 HERO_TITLE 한 곳만 바꾸면 히어로 제목에 반영됩니다. */
+window.HERO_TITLE = "내가 가져온 일도, 여기서 바로 팀이 됩니다.";
+</script>
+<title>프로젝트·컨설팅 | 김상순 — 외국기업 한국·판교 진입 · AI 전환(AX) · 소상공인 AI 컨설팅</title>
+<meta name="description" content="김상순의 프로젝트·컨설팅 파트. K-휴먼 에이전트 외국기업 한국·판교 진입, 수출·동아시아 사업, AI 전환(AX) 컨설팅, 소상공인 AI 컨설팅을 2단계 전문위원과 함께 건별로 실행합니다."/>
+<meta property="og:title" content="프로젝트·컨설팅 | 김상순 — 외국기업 한국·판교 진입 · AI 전환(AX) · 소상공인 AI 컨설팅"/>
+<meta property="og:description" content="K-휴먼 에이전트 외국기업 한국·판교 진입, 수출·동아시아 사업, AI 전환(AX) 컨설팅, 소상공인 AI 컨설팅. 2단계 전문위원이 프로젝트마다 건별로 합류합니다."/>
+<link rel="canonical" href="./"/>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="프로젝트·컨설팅"/>
+<meta property="og:locale" content="ko_KR"/>
+<meta property="og:url" content="https://kimsangsoon.co.kr/"/>
+<meta property="og:image" content="https://kimsangsoon.co.kr/profile-kimsangsoon.jpg"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="프로젝트·컨설팅 | 김상순 — 외국기업 한국·판교 진입 · AI 전환(AX) · 소상공인 AI 컨설팅"/>
+<meta name="twitter:description" content="K-휴먼 에이전트 외국기업 한국·판교 진입, 수출·동아시아 사업, AI 전환(AX) 컨설팅, 소상공인 AI 컨설팅."/>
+<meta name="twitter:image" content="https://kimsangsoon.co.kr/profile-kimsangsoon.jpg"/>
+<script type="application/ld+json" id="ld-json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kimsangsoon.co.kr/#website",
+      "url": "https://kimsangsoon.co.kr/",
+      "name": "프로젝트·컨설팅",
+      "alternateName": "KIM SANGSOON PROJECT & CONSULTING",
+      "inLanguage": "ko",
+      "publisher": { "@id": "https://kimsangsoon.co.kr/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kimsangsoon.co.kr/#organization",
+      "name": "이로운 코리아 AI 콘텐츠 (IroKAI Lab)",
+      "url": "https://kimsangsoon.co.kr/",
+      "logo": "https://kimsangsoon.co.kr/favicon.svg",
+      "founder": { "@id": "https://kimsangsoon.co.kr/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://kimsangsoon.co.kr/#person",
+      "name": "김상순",
+      "jobTitle": "AI 컨설턴트 · 프로젝트 총괄",
+      "url": "https://kimsangsoon.co.kr/",
+      "worksFor": { "@id": "https://kimsangsoon.co.kr/#organization" },
+      "sameAs": ["https://kimsangsoon.com/"]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kimsangsoon.co.kr/#service-khuman",
+      "name": "K-휴먼 에이전트 — 외국기업 한국·판교 진입",
+      "serviceType": "컨설팅",
+      "description": "온라인에서 검증된 해외 기업이 한국에 신규 법인을 세워 판교·경기도·정부 지원사업에 자리 잡도록 분야별 전문위원이 건별로 한 팀이 되어 돕는 드림팀 사업.",
+      "url": "https://kimsangsoon.co.kr/#projects",
+      "provider": { "@id": "https://kimsangsoon.co.kr/#person" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kimsangsoon.co.kr/#service-ax",
+      "name": "AI 전환(AX) 컨설팅",
+      "serviceType": "컨설팅",
+      "description": "AI 도입·활용 전략, 생성형 AI 업무 자동화, 기업 AI 전환(AX) 진단·교육·실행 컨설팅.",
+      "url": "https://kimsangsoon.co.kr/#projects",
+      "provider": { "@id": "https://kimsangsoon.co.kr/#person" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kimsangsoon.co.kr/#service-sme",
+      "name": "소상공인 AI 컨설팅",
+      "serviceType": "컨설팅",
+      "description": "정책사업과 연계한 소상공인 AI 활용 컨설팅.",
+      "url": "https://kimsangsoon.co.kr/#projects",
+      "provider": { "@id": "https://kimsangsoon.co.kr/#person" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://kimsangsoon.co.kr/#service-export",
+      "name": "수출·동아시아 사업",
+      "serviceType": "컨설팅",
+      "description": "한국(K)에서 홍콩(HK)·중국(C)·베트남(VN)으로 이어지는 국가별 확장과 수출·해외 마케팅 실행.",
+      "url": "https://kimsangsoon.co.kr/#projects",
+      "provider": { "@id": "https://kimsangsoon.co.kr/#person" }
+    }
+  ]
+}
+</script><style>
+:root{--bg:#dfe5ee;--panel:#ffffff;--line:#cbd5e3;--text:#132642;--muted:#4a5b73;--accent:#c9a22e;--ink:#ffffff;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Pretendard Variable',Pretendard,sans-serif;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted);font-size:.9rem;margin:.25rem 0}
+
+.site-header{position:sticky;top:0;z-index:10;background:rgba(223,229,238,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav nav{display:flex;align-items:center;gap:6px;font-weight:600}
+.nav nav a{display:inline-flex;align-items:center;height:38px;padding:0 12px;border-radius:999px;line-height:1}
+.nav nav a:hover{color:var(--accent)}
+.logo{font-weight:800;font-size:1.25rem}.logo.logo-out{display:inline-flex;flex-direction:column;line-height:1.05;font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:700;font-size:1.02rem;letter-spacing:.08em;color:transparent}.logo.logo-out span{display:block;width:max-content;color:transparent;background:linear-gradient(180deg,#fbf0c8 0%,#e3c165 28%,#b58a22 55%,#f0d57e 78%,#9c7720 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.35px rgba(122,92,20,.85);filter:drop-shadow(0 1px 1px rgba(60,40,0,.22))}
+.logo span{color:var(--accent)}
+/* ---- YouTube grid ---- */
+.yt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.yt-card{display:block;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .15s,box-shadow .15s;text-decoration:none;color:var(--text)}
+.yt-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px -10px rgba(11,28,54,.14)}
+.yt-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.yt-card:hover .yt-thumb img{transform:scale(1.04)}
+.yt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.28);opacity:0;transition:opacity .2s}
+.yt-play-btn{width:52px;height:52px;border-radius:50%;background:rgba(255,0,0,.85);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;padding-left:4px}
+.yt-card:hover .yt-play{opacity:1}
+.yt-title{margin:10px 14px 14px;font-size:.86rem;font-weight:600;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ---- Tistory blog card ---- */
+.blog-card{display:flex;gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 32px;align-items:center}
+.blog-card-info{flex:1}
+.blog-card-info .badge{margin-bottom:10px}
+.blog-card-info h3{margin:0 0 12px;font-size:1.15rem;line-height:1.4}
+.blog-card-info p{color:var(--muted);font-size:.9rem;margin:0 0 22px;line-height:1.7}
+.blog-card-logo{font-size:5rem;flex-shrink:0;opacity:.18;line-height:1}
+
+/* ---- bottom contact bar ---- */
+.contact-bar{margin-top:0;background:linear-gradient(135deg,#1b355c 0%,#0b1c36 100%);padding:44px 0 40px}
+.cbar-inner{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cbar-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cbar-tag{padding:7px 18px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:.88rem;font-weight:700;border:1px solid rgba(255,255,255,.18);transition:background .15s;text-decoration:none}
+.cbar-tag:hover{background:rgba(201,162,46,.45);border-color:rgba(201,162,46,.6)}
+.cbar-label{color:rgba(255,255,255,.55);font-size:.92rem;margin:0}
+.cbar-icons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.cbar-icon{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:1.3rem;color:#fff;transition:background .15s,transform .15s;text-decoration:none}
+.cbar-icon:hover{background:rgba(201,162,46,.45);transform:translateY(-2px)}
+.cbar-icon.cbar-card{flex-direction:column;justify-content:center;gap:3px;width:50px;height:56px;border-radius:12px;background:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.22);color:#132642;padding:5px 2px 4px}
+.cbar-icon.cbar-card:hover{background:#fff;transform:translateY(-2px)}
+.cbar-icon.cbar-card .cbar-badge{width:22px;height:22px;border-radius:0;background:none;border:none;box-shadow:none;overflow:visible;display:grid;place-items:center}
+.cbar-icon.cbar-card .cbar-badge svg{width:20px;height:20px;display:block}
+.cbar-icon.cbar-card .cbar-name{font-size:9px;line-height:1;font-weight:700;letter-spacing:-.02em;color:#132642;white-space:nowrap}
+.cbar-icon.cbar-card[title="카카오톡"]{border:1.5px solid #FEE500}
+@media(max-width:640px){.cbar-icon{width:44px;height:44px}.cbar-icon.cbar-card{width:46px;height:52px}.cbar-icons{gap:7px}.contact-bar{padding:34px 0 30px}}
+@media(max-width:640px){.yt-grid{grid-template-columns:1fr}.blog-card{flex-direction:column;text-align:center}.blog-card-logo{display:none}}
+
+.site-footer{margin-top:0;padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+main#top{background:radial-gradient(1000px 560px at 82% -90px,rgba(13,33,63,.22),rgba(13,33,63,.08) 46%,transparent 76%),radial-gradient(760px 420px at 0 150px,rgba(20,42,78,.13),transparent 72%),radial-gradient(420px 230px at 16% 400px,rgba(201,162,46,.075),transparent 74%) no-repeat}
+.hero{padding:88px 0 64px;background:radial-gradient(640px 300px at 84% 0,rgba(13,33,63,.08),transparent 72%)}
+.hero h1{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','-apple-system','Malgun Gothic',sans-serif;font-size:clamp(2rem,6vw,3.6rem);line-height:1.2;margin:16px 0;letter-spacing:-.03em;color:#0d213f;font-weight:800}
+.hero p{color:var(--muted);font-size:1.1rem;margin:0 0 28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,#d4af3c,#b8902a);color:var(--ink);font-weight:700;border:1px solid #c9a22e;cursor:pointer;font:inherit;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px rgba(201,162,46,.55)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line);box-shadow:none}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(201,162,46,.13);color:#a07820;font-size:.78rem;font-weight:700}
+
+.section{padding-top:56px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.section-head h2{margin:0;font-size:1.5rem}
+.section-head a{color:var(--muted);font-size:.9rem}
+
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.grid-sm{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,border-color .2s}
+a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#dbe2ec,#eef2f7)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:16px}
+.card-body h3{margin:8px 0 4px;font-size:1.05rem;line-height:1.4}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price{color:var(--accent)}
+.instructor-card{padding:22px 16px;text-align:center}
+.instructor-card h3{margin:12px 0 2px}
+.avatar{width:84px;height:84px;margin:0 auto;border-radius:50%;object-fit:cover;background:var(--line);display:grid;place-items:center;font-size:1.8rem;font-weight:800}
+
+.player{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lesson-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.lesson-list li{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.lesson-list li:last-child{border:0}
+.lesson-list a:hover,.lesson-list .active{color:var(--accent)}
+
+@media(max-width:560px){.hero{padding:56px 0 40px}.nav nav{gap:2px}.nav nav a{padding:0 9px}}
+.grid-center{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}.grid-center>.card{width:260px}
+.page{padding-top:40px;padding-bottom:64px}
+
+/* ---- solo home ---- */
+.solo-hero-in{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.solo-name-row{padding-top:10px;text-align:center}.solo-name{display:inline-block;margin:4px 0 14px;font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:700;font-size:clamp(1.75rem,7.6vw,5rem);line-height:1.05;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(180deg,#fbf0c8 0%,#e3c165 28%,#b58a22 55%,#f0d57e 78%,#9c7720 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.5px rgba(122,92,20,.85);filter:drop-shadow(0 2px 2px rgba(60,40,0,.28))}
+.solo-name span{display:inline;color:transparent}
+.badge .name-gold{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:700;font-size:1.12em;letter-spacing:0;background:linear-gradient(180deg,#fbf0c8 0%,#e3c165 28%,#b58a22 55%,#f0d57e 78%,#9c7720 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.35px rgba(122,92,20,.8)}
+.solo-photo{position:relative;display:inline-block;justify-self:start}
+.solo-photo-name{position:absolute;top:-10px;left:-8px;z-index:2;padding:3px 12px 2px;border-radius:999px;background:rgba(255,251,242,.95);line-height:1.3;box-shadow:0 3px 10px rgba(90,60,20,.18);white-space:nowrap}
+.solo-photo-name .name-gold{font-family:Georgia,"Times New Roman","Nanum Myeongjo",serif;font-weight:700;font-size:1.05rem;letter-spacing:.06em;background:linear-gradient(180deg,#fbf0c8 0%,#e3c165 28%,#b58a22 55%,#f0d57e 78%,#9c7720 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.4px rgba(122,92,20,.85)}
+.solo-avatar{width:196px;height:240px;margin:0;border-radius:999px 999px 16px 16px;object-fit:cover;object-position:center top;background:linear-gradient(135deg,#d9e0eb,#bcc9dc);display:grid;place-items:center;font-size:4rem;font-weight:800;color:var(--accent);box-shadow:0 12px 40px rgba(13,33,63,.18),0 0 0 4px rgba(201,162,46,.18)}
+.sns-links{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:24px 0 0;padding:0}
+.sns-links a{color:var(--muted);font-weight:600;font-size:.92rem}
+.sns-links a:hover{color:var(--accent)}
+.stats-strip{display:flex;justify-content:space-around;gap:12px;margin-top:-8px;padding:22px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.stats-strip div{text-align:center;display:flex;flex-direction:column}
+.stats-strip b{font-size:1.9rem;color:#a07820;line-height:1.2}
+.stats-strip span{color:var(--muted);font-size:.85rem}
+.bio{max-width:760px;font-size:1.05rem;white-space:pre-line;margin:0}
+.timeline{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
+.timeline::before{content:"";position:absolute;left:109px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,rgba(201,162,46,.4),rgba(13,33,63,.32))}
+.tl-item{display:grid;grid-template-columns:100px 1fr;gap:34px;padding:0 0 28px;position:relative}
+.tl-item::before{content:"";position:absolute;left:104px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:3px solid #c9a22e}
+.tl-year{text-align:right;font-weight:700;color:var(--muted);font-size:.9rem;padding-top:2px;white-space:nowrap}
+.tl-body h3{margin:6px 0 2px;font-size:1.05rem}
+.tl-org{margin:0;font-weight:600}
+.badge.kind-1{background:rgba(245,158,11,.14);color:#b45309}
+.badge.kind-2{background:rgba(16,185,129,.14);color:#047857}
+.badge.kind-3{background:rgba(100,116,139,.16);color:#475569}
+.review-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.review{margin:0;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.review blockquote{margin:0 0 14px;position:relative;white-space:pre-line}
+.review blockquote::before{content:"\201C";display:block;font-size:2.4rem;line-height:1;color:#c9a22e;opacity:.65}
+.review figcaption{color:var(--muted);font-weight:600;font-size:.9rem}
+.notice-ok{margin-bottom:16px;padding:14px 18px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-weight:600}
+.inquiry-form{max-width:640px;display:grid;gap:16px;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.inquiry-form label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+.inquiry-form input,.inquiry-form textarea{font:inherit;font-weight:400;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+.inquiry-form input:focus,.inquiry-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.inquiry-form .btn{justify-self:start}
+@media(max-width:640px){
+  .solo-hero-in{grid-template-columns:1fr;gap:24px;text-align:center}
+  .solo-avatar{width:150px;height:184px;margin:0 auto;font-size:2.8rem}
+.solo-photo{justify-self:center}
+.solo-photo-name{top:-8px;left:-6px;font-size:.95rem;padding:2px 10px}
+  .hero-cta,.sns-links{justify-content:center}
+  .timeline::before{left:5px}
+  .tl-item{grid-template-columns:1fr;gap:4px;padding-left:28px}
+  .tl-item::before{left:0}
+  .tl-year{text-align:left}
+  .inquiry-form{padding:20px}
+}
+
+/* ---- auth (login / signup) ---- */
+.auth-wrap{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:48px 20px;background:radial-gradient(920px 470px at 85% -70px,rgba(13,33,63,.22),rgba(13,33,63,.08) 46%,transparent 76%),radial-gradient(640px 340px at 0 140px,rgba(20,42,78,.13),transparent 72%),radial-gradient(520px 280px at 14% 420px,rgba(201,162,46,.09),transparent 74%) no-repeat}
+.auth-card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:40px 36px;box-shadow:0 20px 60px -20px rgba(11,28,54,.14)}
+.auth-brand{display:inline-block;font-weight:800;color:var(--accent);font-size:.95rem;margin-bottom:14px}
+.auth-card h1{margin:0 0 6px;font-size:1.65rem;letter-spacing:-.02em;line-height:1.3}
+.auth-sub{margin:0 0 24px;color:var(--muted);font-size:.95rem}
+.btn-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;transition:border-color .15s,box-shadow .15s}
+.btn-google:hover{border-color:#b1bfd4;box-shadow:0 4px 14px -6px rgba(13,33,63,.22)}
+.auth-or{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:.8rem}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-form{display:grid;gap:14px}
+.auth-form label{display:grid;gap:6px;font-size:.85rem;font-weight:600}
+.auth-form input:not([type=hidden]){font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);width:100%;transition:border-color .15s,box-shadow .15s}
+.auth-form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(201,162,46,.15);background:#fff}
+.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auth-submit{margin-top:6px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#d4af3c,#b8902a);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.auth-submit:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(201,162,46,.65)}
+.auth-err{margin:0 0 16px;padding:11px 14px;border-radius:10px;background:#fff0f0;border:1px solid #ffd0d0;color:#b42318;font-size:.88rem}
+.auth-switch{margin:22px 0 0;text-align:center;color:var(--muted);font-size:.9rem}
+.auth-switch a{color:var(--accent);font-weight:700}
+@media(max-width:560px){.auth-card{padding:30px 22px;border-radius:20px}.auth-row{grid-template-columns:1fr}}
+
+/* auth tabs (CSS-only) */
+.auth-radio{position:absolute;opacity:0;pointer-events:none}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:6px 0 26px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.auth-tabs label{text-align:center;padding:10px;border-radius:10px;font-weight:700;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.auth-panel{display:none}
+#tab-login:checked~.p-login,#tab-signup:checked~.p-signup{display:block}
+#tab-login:checked~.auth-tabs label[for=tab-login],#tab-signup:checked~.auth-tabs label[for=tab-signup]{background:var(--panel);color:var(--accent);box-shadow:0 2px 10px -4px rgba(13,33,63,.26)}
+.auth-radio:focus-visible~.auth-tabs{outline:2px solid var(--accent)}
+.auth-link{color:var(--accent);font-weight:700;cursor:pointer}
+.nav nav a.nav-cta{margin-left:8px;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:700;white-space:nowrap}
+.nav nav a.nav-cta:hover{color:var(--ink);box-shadow:0 8px 20px -8px rgba(201,162,46,.55)}
+.admin-link{color:inherit;opacity:.35;font-size:.8rem}.admin-link:hover{opacity:.9}
+
+/* ---- mypage ---- */
+.mp{padding-top:40px;padding-bottom:64px;max-width:900px}
+.mp-head{display:flex;align-items:center;gap:18px;padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:24px;background-image:radial-gradient(500px 200px at 100% 0,rgba(13,33,63,.10),transparent)}
+.mp-avatar{width:64px;height:64px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-size:1.6rem;font-weight:800;flex:none}
+.mp-who{flex:1;min-width:0}
+.mp-who h1{margin:0;font-size:1.35rem;letter-spacing:-.02em;line-height:1.35}
+.mp-who .muted{margin:2px 0 0;overflow:hidden;text-overflow:ellipsis}
+.mp-logout{font:inherit;font-weight:600;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);cursor:pointer}
+.mp-logout:hover{color:var(--text);border-color:#b1bfd4}
+.mp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
+.mp-stats div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:2px}
+.mp-stats b{font-size:1.5rem;letter-spacing:-.02em}
+.mp-stats span{color:var(--muted);font-size:.85rem}
+.mp-h{margin:36px 0 14px;font-size:1.2rem}
+.mp-courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.mp-course{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s}
+.mp-course:hover{transform:translateY(-3px);border-color:var(--accent)}
+.mp-thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#dbe2ec,#eef2f7)}
+.mp-thumb img{width:100%;height:100%;object-fit:cover}
+.mp-course-body{padding:14px 16px;display:grid;gap:6px}
+.mp-go{color:var(--accent);font-weight:700;font-size:.85rem}
+.mp-empty{text-align:center;padding:36px 20px;background:var(--panel);border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+.mp-empty p{margin:0 0 14px}
+.mp-orders{display:grid;gap:10px}
+.mp-order{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.mp-order-main{display:grid;gap:2px;min-width:0}
+.mp-order-main .muted{margin:0}
+.mp-order-side{display:flex;align-items:center;gap:10px;flex:none}
+.mp-badge{padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;background:#d5dde9;color:var(--muted)}
+.mp-badge.paid{background:#e6f7ee;color:#15803d}
+.mp-badge.pending{background:#fff4e0;color:#b45309}
+.mp-badge.refunded,.mp-badge.cancelled{background:#fdecec;color:#b42318}
+.mp-pay{padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:700;font-size:.85rem}
+@media(max-width:560px){.mp-head{flex-wrap:wrap}.mp-stats{grid-template-columns:1fr}.mp-order{flex-direction:column;align-items:flex-start}}
+
+/* ---- channel link cards ---- */
+.channels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.ch-group{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px}
+.ch-group-title{margin:0 0 12px;font-size:.88rem;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.ch-cards{display:flex;flex-direction:column;gap:8px}
+.ch-card{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);transition:border-color .15s,box-shadow .15s,transform .15s;text-decoration:none;color:var(--text)}
+.ch-card:hover{border-color:var(--accent);box-shadow:0 6px 20px -8px rgba(201,162,46,.35);transform:translateY(-1px)}
+.ch-icon{font-size:1.5rem;flex-shrink:0;width:2.4rem;text-align:center}
+.ch-info{flex:1;min-width:0}
+.ch-info b{display:block;font-weight:700;font-size:.95rem}
+.ch-info span{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.ch-arrow{color:var(--accent);font-size:1.1rem;font-weight:700;flex-shrink:0;opacity:.7}
+.ch-card:hover .ch-arrow{opacity:1}
+
+/* ---- career fields (CSS-only chips; per-field rules are inlined by solo-home) ---- */
+.cf-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0 0 28px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.cf-tabs label{padding:8px 14px;border-radius:10px;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.cf-group{margin-bottom:12px}
+.cf-head{display:flex;align-items:center;gap:8px;margin:0 0 18px;font-size:1.15rem;letter-spacing:-.01em}
+.cf-head span{padding:1px 9px;border-radius:999px;background:rgba(201,162,46,.13);color:#a07820;font-size:.78rem}
+.auth-radio:focus-visible~.cf-tabs{outline:2px solid var(--accent)}
+@media(max-width:640px){.cf-tabs{flex-wrap:nowrap;overflow-x:auto}.cf-tabs label{white-space:nowrap}}
+
+/* course page: big player + playlist */
+.cwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start;margin:20px 0 28px}
+.cwrap .player{border-radius:18px;box-shadow:0 18px 50px -20px rgba(11,28,54,.26)}
+.player.locked{display:grid;place-items:center;color:#fff;font-size:1.05rem;background:linear-gradient(135deg,#0b1c36,#1b355c)}
+.player.locked a{color:#e8c96a;font-weight:700;margin:0 .3em}
+.cnow{margin:16px 2px 0;font-size:1.25rem;letter-spacing:-.02em}
+.playlist{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-height:640px;overflow-y:auto}
+.playlist li{border-bottom:1px solid var(--line)}
+.playlist li:last-child{border:0}
+.playlist a,.playlist .lock{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.playlist a:hover{background:#fdf8ee}
+.playlist li.active{background:#fdf5e0;box-shadow:inset 3px 0 0 var(--accent)}
+.playlist li.active .pt{color:var(--accent);font-weight:700}
+.playlist .lock{color:var(--muted)}
+.pn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:.78rem;font-weight:700}
+.pt{flex:1;min-width:0;line-height:1.4}
+.playlist em{font-style:normal;font-size:.72rem;font-weight:700;color:#a07820;background:rgba(201,162,46,.13);padding:2px 8px;border-radius:999px}
+@media(max-width:900px){.cwrap{grid-template-columns:1fr}.playlist{max-height:none}}
+.cwide{max-width:1320px}
+
+.btn-env{width:46px;height:46px;padding:0;display:inline-grid;place-items:center;font-size:1.25rem;line-height:1;background:linear-gradient(135deg,#fffdf6,#f1e8d2);border-color:#c9a22e;color:#a07820;box-shadow:0 4px 14px -6px rgba(201,162,46,.7);animation:envPulse 3.2s ease-in-out infinite}
+@keyframes envPulse{0%,100%{transform:rotate(0deg)}88%{transform:rotate(0deg)}92%{transform:rotate(-10deg)}96%{transform:rotate(10deg)}}
+.letter-modal{position:fixed;inset:0;z-index:9999;background:rgba(8,18,30,.86);display:flex;align-items:center;justify-content:center;padding:0}
+.letter-modal[hidden]{display:none}
+.letter-modal iframe{border:0;background:#0b1c36;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.letter-shell{position:relative;width:min(100vw,480px);height:min(100vh,880px)}
+.letter-shell iframe{width:100%;height:100%;display:block}
+.letter-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(11,28,54,.88);color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion: reduce){.btn-env{animation:none}}
+
+.hero p.hero .hero-sub{font-size:clamp(2rem,6vw,3.6rem);line-height:1.2;letter-spacing:-.03em;color:#0d213f;font-weight:800;margin:-8px 0 16px}
+/* ---- kimsangsoon.co.kr: project & consulting sections ---- */
+.logo-row{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-part{font-size:.78rem;font-weight:700;color:#364d6d;letter-spacing:.02em;padding-left:10px;border-left:1px solid var(--line);white-space:nowrap}
+@media(max-width:720px){.logo-part{display:none}}
+.d-only{display:inline}
+.m-only{display:none}
+@media(max-width:640px){
+  .nav nav{gap:2px}
+  .nav nav a{padding:0 9px}
+  .nav-hide-m{display:none!important}
+  .d-only{display:none}
+  .m-only{display:inline}
+}
+.photo-link{display:block;text-align:center;margin-top:12px;font-family:Georgia,'Nanum Myeongjo',serif;font-weight:700;font-size:.98rem;letter-spacing:.04em;text-decoration:none;background:linear-gradient(180deg,#fbf0c8 0%,#e3c165 28%,#b58a22 55%,#f0d57e 78%,#9c7720 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+.svc-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.svc h3{margin:0;font-size:1.2rem;letter-spacing:-.01em;color:#0f2442;line-height:1.35}
+.svc .svc-sub{margin:0;font-size:.86rem;font-weight:700;color:#9a7520}
+.svc .svc-desc{margin:0;color:var(--muted);font-size:.95rem;line-height:1.72}
+
+.expert-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px}
+.expert{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px 20px 24px;text-align:center}
+.expert .avatar{margin:0 auto 14px;background:linear-gradient(135deg,#d9e0eb,#c1cedf);color:#0d213f;font-family:Georgia,'Nanum Myeongjo',serif}
+.expert h3{margin:0 0 4px;font-size:1.12rem;line-height:1.35}
+.expert .org{margin:0;font-weight:600;font-size:.92rem;color:var(--text);line-height:1.5}
+.expert .role{margin:7px 0 0;color:var(--muted);font-size:.86rem;line-height:1.55}
+.note-line{margin:16px 0 0;color:var(--muted);font-size:.84rem;line-height:1.6}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px}
+.step b{display:block;font-size:.76rem;font-weight:800;letter-spacing:.1em;color:#9a7520;margin-bottom:8px}
+.step h3{margin:0 0 6px;font-size:1rem;line-height:1.4}
+.step p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.65}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+.principles{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.principles li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:.95rem;line-height:1.6}
+.principles b{color:#0f2442}
+.principles span{color:var(--muted)}
+
+.inquiry-form p{margin:0}
+.mail-link{color:#0f2442;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.mail-link:hover{color:var(--accent)}
+.contact-note{margin:0;color:var(--muted);font-size:.86rem}
+
+@media(max-width:640px){
+  .svc-grid,.expert-grid{grid-template-columns:1fr}
+}
+
+/* ===== kimsangsoon.co.kr — 공동 리드 + 전문위원 조직도 (조직계) ===== */
+#experts{scroll-margin-top:70px}
+.org-hero{padding:24px 0 56px}
+.org-head{max-width:880px;margin:0 auto 24px;text-align:center}
+.org-head .badge{margin-bottom:8px}
+.org-head h1{font-size:clamp(1.75rem,4.6vw,3.35rem);line-height:1.24;margin:6px 0 8px;text-wrap:balance}
+.org-head .hero-sub{color:#27446e;font-size:clamp(1rem,2.1vw,1.22rem);font-weight:600;line-height:1.6;margin:0 0 10px;letter-spacing:-.01em}
+.org-head .hero-sub-strong{color:#8a6a1c;font-weight:800}
+.org-head .hero-desc{color:var(--muted);font-size:.98rem;margin:0 0 22px}
+.org-head .hero-cta{justify-content:center}
+
+/* ---- 공동 리드 2인 ---- */
+.org-leads{display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);align-items:start}
+.lead-card{position:relative;width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:22px;text-align:center;transition:border-color .2s,box-shadow .25s}
+.lead-card.is-left{justify-self:end}
+.lead-card.is-right{justify-self:start}
+.lead-card::before{content:"";position:absolute;top:0;left:22px;right:22px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,rgba(201,162,46,0),#c9a22e 22%,#f0d57e 50%,#c9a22e 78%,rgba(201,162,46,0));z-index:1}
+.lead-card:hover{border-color:rgba(201,162,46,.65);box-shadow:0 16px 38px -24px rgba(13,33,63,.4)}
+.lead-card.open{border-color:#c9a22e;box-shadow:0 18px 42px -26px rgba(13,33,63,.45)}
+.lead-toggle{display:flex;flex-direction:column;align-items:center;width:100%;padding:18px 20px 18px;background:none;border:0;font:inherit;color:inherit;text-align:center;cursor:pointer;border-radius:22px}
+.lead-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.lead-avatar-wrap{position:relative;display:block;width:168px;height:206px;border-radius:999px 999px 16px 16px;overflow:hidden;background:linear-gradient(135deg,#d9e0eb,#bcc9dc);box-shadow:0 12px 32px rgba(13,33,63,.18),0 0 0 4px rgba(201,162,46,.2)}
+.lead-avatar{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.avatar-empty{position:absolute;inset:0;display:block;background:radial-gradient(130px 150px at 50% 34%,rgba(255,255,255,.8),transparent 72%),linear-gradient(160deg,#e9eef5 0%,#d2dce9 56%,#bcc9dc 100%)}
+.avatar-silhouette{position:absolute;left:50%;bottom:0;width:124px;height:155px;transform:translateX(-50%);fill:rgba(19,38,66,.17)}
+.avatar-initials{position:absolute;left:50%;top:82px;transform:translateX(-50%);font-family:Georgia,"Nanum Myeongjo",serif;font-size:1.42rem;font-weight:700;letter-spacing:.05em;line-height:1;background:linear-gradient(180deg,#fbf0c8 0%,#e3c165 28%,#b58a22 55%,#f0d57e 78%,#9c7720 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.35px rgba(122,92,20,.8)}
+.avatar-pending{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(201,162,46,.55);color:#8a6a1c;font-size:.68rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;line-height:1.4}
+.lead-tag{display:inline-block;margin-top:14px;padding:3px 12px;border-radius:999px;background:rgba(201,162,46,.13);color:#8a6a1c;font-size:.72rem;font-weight:800;letter-spacing:.08em;line-height:1.5}
+.lead-name{display:block;margin-top:8px;font-size:1.34rem;font-weight:800;color:#0d213f;letter-spacing:-.01em;line-height:1.3}
+.lead-focus{display:block;margin-top:4px;color:var(--muted);font-size:.92rem;font-weight:600;line-height:1.5}
+.person-more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 12px 5px 14px;border-radius:999px;border:1px solid rgba(201,162,46,.45);color:#8a6a1c;font-size:.78rem;font-weight:700;line-height:1.5;transition:background .15s}
+.person-toggle:hover .person-more{background:rgba(201,162,46,.12)}
+.person-more i{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:rgba(201,162,46,.2);font-size:.86rem;line-height:1;transition:transform .25s}
+.person-toggle[aria-expanded="true"] .person-more i{transform:rotate(45deg)}
+
+/* ---- 가운데 샴페인골드 연결선 ---- */
+.org-joint{position:relative;align-self:stretch;min-height:206px}
+.org-joint::after{content:"";position:absolute;left:50%;top:121px;bottom:0;width:2px;transform:translateX(-1px);background:linear-gradient(to bottom,#c9a22e,rgba(201,162,46,.7))}
+.org-joint-line{position:absolute;left:0;right:0;top:121px;height:2px;margin-top:-1px;background:linear-gradient(90deg,rgba(201,162,46,.2),#c9a22e 16%,#f0d57e 50%,#c9a22e 84%,rgba(201,162,46,.2))}
+.org-joint-node{position:absolute;left:50%;top:121px;width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#fbf0c8,#e3c165 35%,#b58a22 70%,#f0d57e);border:1px solid rgba(122,92,20,.55);box-shadow:0 2px 8px rgba(110,80,15,.4);z-index:1}
+.org-joint-pill{position:absolute;left:50%;top:121px;transform:translate(-50%,-34px);padding:3px 12px;border-radius:999px;background:linear-gradient(135deg,#d4af3c,#b8902a);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em;white-space:nowrap;line-height:1.6;box-shadow:0 4px 12px -6px rgba(201,162,46,.8);z-index:2}
+
+/* ---- 조직계 트리 (기본 ≤1020px: 왼쪽 세로 골드 레일) ---- */
+.org-tree{position:relative;text-align:center}
+.org-tree-label{position:relative;display:flex;justify-content:center;padding:0 0 30px}
+.org-tree-label::before{content:"";position:absolute;left:50%;top:-1px;bottom:0;width:2px;transform:translateX(-1px);background:linear-gradient(to bottom,rgba(201,162,46,.75),#c9a22e)}
+.org-tree-pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:7px 18px;border-radius:999px;background:var(--panel);border:1px solid rgba(201,162,46,.55);box-shadow:0 10px 24px -16px rgba(90,60,20,.45)}
+.org-tree-pill .org-tree-h{margin:0;font-weight:800;color:#0d213f;font-size:.95rem;line-height:1.5}
+.org-tree-pill em{font-style:normal;font-size:.8rem;font-weight:700;color:#9a7520;line-height:1.5}
+.org-row{display:block;position:relative;max-width:600px;margin:0 auto;padding-top:26px}
+.org-row::before{content:"";position:absolute;left:14px;right:50%;top:0;height:26px;border-top:2px solid #c9a22e;border-left:2px solid #c9a22e;border-top-left-radius:18px}
+.org-node{position:relative;padding:0 0 16px 38px}
+.org-node::before{content:"";position:absolute;left:14px;top:36px;width:24px;height:2px;background:#c9a22e}
+.org-node::after{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:#c9a22e}
+.org-node:last-child{padding-bottom:0}
+.org-node:last-child::after{bottom:auto;height:36px}
+
+/* ---- 전문위원 카드 ---- */
+.expert{position:relative;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);text-align:center;transition:border-color .2s,box-shadow .25s,transform .2s}
+.expert:hover{border-color:rgba(201,162,46,.7);box-shadow:0 14px 28px -20px rgba(13,33,63,.4);transform:translateY(-2px)}
+.expert.open{border-color:#c9a22e;box-shadow:0 16px 32px -22px rgba(13,33,63,.45)}
+.expert-toggle{display:flex;flex-direction:row;align-items:center;gap:14px;width:100%;padding:16px 18px 14px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:var(--r)}
+.expert-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.expert-avatar{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d9e0eb,#c1cedf);color:#0d213f;font-family:Georgia,"Nanum Myeongjo",serif;font-size:1.22rem;font-weight:800;box-shadow:0 0 0 2px rgba(201,162,46,.38);line-height:1}
+.expert-main{display:block;flex:1;min-width:0}
+.expert-name{display:block;font-size:1rem;font-weight:800;line-height:1.35;letter-spacing:-.01em;color:#0d213f}
+.expert-org{display:block;font-weight:600;font-size:.82rem;color:var(--text);line-height:1.45}
+.expert-role{display:block;color:var(--muted);font-size:.79rem;line-height:1.5;margin-top:5px}
+.expert-toggle .person-more{flex:none;margin-top:0;border:0;padding:0;background:none}
+.expert-toggle .more-txt{display:none}
+.expert-toggle .person-more i{width:28px;height:28px;font-size:1.05rem;border:1px solid rgba(201,162,46,.5);background:rgba(201,162,46,.1)}
+
+.expert-open{border:1.5px dashed rgba(201,162,46,.7);background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.42))}
+.expert-open-in{display:flex;flex-direction:column;align-items:center;height:100%;padding:18px 12px 16px}
+.expert-open-plus{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed rgba(201,162,46,.8);color:#a07820;font-size:1.3rem;font-weight:600;margin-bottom:9px;line-height:1}
+.expert-open-title{display:block;margin:0 0 8px;font-size:.98rem;font-weight:800;color:#0d213f}
+.open-fields{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.open-fields li{padding:3px 9px;border-radius:999px;background:rgba(201,162,46,.1);border:1px solid rgba(201,162,46,.32);font-size:.72rem;font-weight:700;color:#5c4a1c;white-space:nowrap;line-height:1.5}
+.expert-open-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8a6a1c;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- 클릭 시 펼쳐지는 상세 프로필 ---- */
+.person-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.2,.7,.2,1)}
+.person-detail-in{overflow:hidden;min-height:0;opacity:0;transition:opacity .22s ease}
+.person-detail.open{grid-template-rows:1fr}
+.person-detail.open .person-detail-in{opacity:1;transition:opacity .25s ease .06s}
+.pd-box{padding:4px 20px 20px;text-align:left}
+.expert .pd-box{padding:2px 13px 14px}
+.pd-sec{padding-top:12px;border-top:1px dashed rgba(201,162,46,.5)}
+.pd-sec + .pd-sec{margin-top:12px}
+.pd-label{margin:0 0 7px;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#9a7520;line-height:1.4}
+.pd-do{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pd-do li{padding:8px 11px;border-radius:10px;background:rgba(201,162,46,.08);border:1px solid rgba(201,162,46,.26);font-size:.82rem;line-height:1.5;color:#2a2411}
+.pd-do li b{display:block;color:#0d213f;font-size:.84rem;font-weight:800;margin-bottom:1px}
+.pd-do li span{display:block;color:var(--muted);font-size:.79rem;line-height:1.5}
+.expert .pd-do li{padding:6px 9px;font-size:.77rem}
+.pd-hist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pd-hist li{position:relative;padding-left:12px;font-size:.82rem;line-height:1.55;color:var(--text)}
+.pd-hist li::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:#c9a22e}
+.expert .pd-hist li{font-size:.78rem}
+.pd-book{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pd-book li{font-size:.82rem;line-height:1.55;color:var(--text)}
+.pd-book li span{display:block;font-size:.74rem;color:var(--muted)}
+.pd-tbd{margin:0;padding:8px 10px;border-radius:8px;border:1px dashed rgba(201,162,46,.5);background:rgba(255,251,242,.7);color:#8a6a1c;font-size:.76rem;font-weight:600;line-height:1.5}
+.pd-cta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,#d4af3c,#b8902a);color:#fff;font-size:.8rem;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 6px 16px -10px rgba(201,162,46,.8);transition:transform .15s,box-shadow .15s}
+.pd-cta:hover{transform:translateY(-1px);box-shadow:0 10px 20px -10px rgba(201,162,46,.9)}
+.expert .pd-cta{font-size:.76rem;padding:7px 8px}
+
+/* ---- 상단 숫자 스트립: '언제든 상담' 문의 유도 ---- */
+.stats-strip a.stat-cta{text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 12px;border-radius:12px;transition:background .15s}
+.stats-strip a.stat-cta:hover{background:rgba(201,162,46,.12)}
+.stats-strip .stat-word{font-size:1.5rem;letter-spacing:-.02em;line-height:1.52;color:#a07820}
+.stats-strip a.stat-cta span{color:#8a6a1c;font-weight:700}
+
+/* ---- 데스크톱(≥1021px): 가로 가지선 + 세로 낙하선 조직도 ---- */
+@media(min-width:1021px){
+  .org-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;max-width:none;margin:0;padding-top:0}
+  .org-row::before{display:none}
+  .org-node{padding:28px 8px 0}
+  .org-node::before{left:0;right:0;top:0;width:auto;height:2px;background:#c9a22e}
+  .org-node:first-child::before{left:50%}
+  .org-node:last-child::before{right:50%}
+  .org-node::after{left:50%;top:0;bottom:auto;width:2px;height:28px;transform:translateX(-1px);background:linear-gradient(to bottom,#c9a22e,rgba(201,162,46,.55))}
+  .expert-toggle{flex-direction:column;align-items:center;gap:0;text-align:center;padding:18px 12px 14px}
+  .expert-avatar{margin-bottom:10px}
+  .expert-main{flex:none;width:100%}
+  .expert-toggle .person-more{margin-top:11px;border:1px solid rgba(201,162,46,.45);padding:4px 10px 4px 12px;background:none}
+  .expert-toggle .more-txt{display:inline}
+  .expert-toggle .person-more i{width:16px;height:16px;font-size:.86rem;border:0;background:rgba(201,162,46,.2)}
+}
+
+/* ---- 공동 리드: 좁은 화면에서 세로 연결 ---- */
+@media(max-width:780px){
+  .org-leads{grid-template-columns:1fr;justify-items:center}
+  .lead-card{justify-self:center;max-width:400px}
+  .org-joint{width:100%;height:92px;min-height:0}
+  .org-joint-line{display:none}
+  .org-joint::after{top:0;bottom:0}
+  .org-joint-node{display:none}
+  .org-joint-pill{top:50%;transform:translate(-50%,-50%)}
+}
+@media(max-width:640px){
+  .org-head{margin-bottom:28px}
+  .lead-toggle{padding:20px 16px 16px}
+  .lead-avatar-wrap{width:152px;height:186px}
+  .avatar-initials{top:74px}
+}
+@media(max-width:480px){
+  .stats-strip{gap:6px;padding:18px 6px}
+  .stats-strip a.stat-cta{padding:0 4px}
+  .stats-strip .stat-word{font-size:1.05rem;line-height:2.17}
+}
+</style></head><body><div id="snowfx" aria-hidden="true"></div><style>#snowfx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}#snowfx i{position:absolute;top:-12px;color:#fff;text-shadow:0 0 6px rgba(155,175,205,.85);animation:sf linear infinite;opacity:.9}@keyframes sf{to{transform:translateY(105vh) rotate(360deg)}}@media (prefers-reduced-motion: reduce){#snowfx{display:none}}</style><script>(function(){var c=document.getElementById('snowfx');var chars=['❄','❅','❆','✻','•'];for(var i=0;i<36;i++){var s=document.createElement('i');s.textContent=chars[i%chars.length];s.style.left=(Math.random()*100)+'vw';s.style.fontSize=(8+Math.random()*14)+'px';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';c.appendChild(s);}})();</script>
+
+<header class="site-header"><div class="container nav"><div class="logo-row"><a class="logo logo-out" href="#top" aria-label="Kim Sangsoon"><span>KIM</span><span>SANGSOON</span></a><span class="logo-part" data-site-name>프로젝트·컨설팅</span></div><nav><a class="nav-hide-m" href="#projects">프로젝트</a><a class="nav-hide-m" href="#experts">전문위원</a><a class="nav-hide-m" href="#contact">문의</a><a class="nav-cta" href="https://kimsangsoon.com/"><span class="d-only">AI 강사 홈 kimsangsoon.com ↗</span><span class="m-only">강사 홈 ↗</span></a></nav></div></header>
+
+<main id="top">
+<section class="hero org-hero" id="org">
+<div class="container">
+<div class="org-head">
+<span class="badge"><span class="name-gold">드림팀 전문위원 합류!</span></span>
+<h1 data-hero-title>내가 가져온 일도, 여기서 바로 팀이 됩니다.</h1>
+<p class="hero-sub"><b class="hero-sub-strong">언제든 상담</b> — 각 분야 전문위원이 어떤 일을 도울 수 있는지 아래에서 확인해 보세요.</p>
+<p class="hero-desc">K-휴먼 에이전트 · 수출·동아시아 · AI 전환(AX) · 소상공인 AI 컨설팅</p>
+<div class="hero-cta"><a class="btn" href="#contact">언제든 상담하기</a><a class="btn btn-ghost" href="#projects">사업 분야 보기</a></div>
+</div>
+
+<div class="org-leads" role="group" aria-label="공동 리드 — 김상순 대표, 양경명 대표">
+<article class="lead-card is-left" data-person="kim">
+<button type="button" class="person-toggle lead-toggle" aria-expanded="false" aria-controls="pd-kim">
+<span class="lead-avatar-wrap"><img class="lead-avatar" src="profile-kimsangsoon.jpg" alt="김상순 대표"/></span>
+<span class="lead-tag">공동 리드</span>
+<span class="lead-name">김상순 대표</span>
+<span class="lead-focus">총괄 · AI 컨설팅 · 플랫폼</span>
+<span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span>
+</button>
+<div class="person-detail" id="pd-kim" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li><b>K-휴먼 에이전트</b><span>외국기업의 한국·판교 진입 프로젝트 연결·총괄</span></li><li><b>AI 전환(AX) 컨설팅</b><span>AI 도입·활용 전략 · 생성형 AI 업무 자동화 · 진단·교육·실행</span></li><li><b>소상공인 AI 컨설팅</b><span>정책사업 연계형 AI 활용 컨설팅</span></li><li><b>수출 · 동아시아</b><span>K → HK · C · VN 국가별 확장과 수출·해외 마케팅 실행</span></li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>30여 년 교육 현장 경험</li><li>ISO 42001 국제선임심사원 자격</li><li>한국AI컨버전스협회 이사 · 한국AI거버넌스연구회 사무총장</li><li>한성대학교 지식서비스&amp;컨설팅대학원 — AI 강사 교육과 소상공인 AI 활용역량 연구</li><li>소상공인 수출역량강화 · 희망리턴패키지 강의</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><ul class="pd-book"><li>『소상공인을 위한 정책 연계형 AI 컨설팅』<span>부크크 · 단독 저서</span></li><li>『AI를 도입한 당신, 책임질 준비가 되었는가』<span>두온교육 · 공동 저자</span></li><li>『AI가 고객을 데려오는 시대 – GEO마케팅 완전정복』<span>공동 저자</span></li><li>단독 · 공저 9권</li></ul></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EA%B9%80%EC%83%81%EC%88%9C%20%EB%8C%80%ED%91%9C">이 분야로 상담 문의</a></div></div></div>
+</article>
+
+<div class="org-joint" aria-hidden="true"><span class="org-joint-line"></span><span class="org-joint-pill">공동 리드</span><span class="org-joint-node"></span></div>
+
+<article class="lead-card is-right" data-person="yang">
+<button type="button" class="person-toggle lead-toggle" aria-expanded="false" aria-controls="pd-yang">
+<span class="lead-avatar-wrap lead-avatar-slot" id="lead-ykm-photo">
+<img class="lead-avatar lead-avatar-ykm" src="profile-yanggyeongmyeong.png" alt="양경명 대표"/>
+</span>
+<span class="lead-tag">공동 리드</span>
+<span class="lead-name">양경명 대표</span>
+<span class="lead-focus">국제표준 인증 · 심사 · 글로벌 사업</span>
+<span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span>
+</button>
+<div class="person-detail" id="pd-yang" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li><b>국제표준 인증</b><span>TCL국제인증원 (Transpacific Certifications Ltd) · JAS-ANZ</span></li><li><b>국제표준 심사</b><span>ISO 인증 심사 — 심사 독립성 규정에 따라 사전 준비·컨설팅과 분리</span></li><li><b>글로벌 사업</b><span>해외 시장·글로벌 프로젝트 연계</span></li><li><b>공동 리드</b><span>프로젝트·컨설팅 파트 공동 총괄</span></li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>TCL국제인증원 (Transpacific Certifications Ltd) · JAS-ANZ</li><li>프로젝트·컨설팅 파트 공동 리드</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EC%96%91%EA%B2%BD%EB%AA%85%20%EB%8C%80%ED%91%9C%28%EA%B5%AD%EC%A0%9C%ED%91%9C%EC%A4%80%20%EC%9D%B8%EC%A6%9D%C2%B7%EC%8B%AC%EC%82%AC%29">이 분야로 상담 문의</a></div></div></div>
+</article>
+</div>
+
+<div class="org-tree" id="experts">
+<div class="org-tree-label"><div class="org-tree-pill"><h2 class="org-tree-h">2단계 전문위원</h2><em>건별 합류 · 4인 + 모집 중</em></div></div>
+<div class="org-row">
+<div class="org-node"><article class="expert" data-person="lee"><button type="button" class="person-toggle expert-toggle" aria-expanded="false" aria-controls="pd-lee"><span class="expert-avatar" aria-hidden="true">이</span><span class="expert-main"><span class="expert-name">이병진 대표</span><span class="expert-org">경영디자인연구소</span><span class="expert-role">경영지도 · ESG · EcoVadis · 기술신용평가 · ISO 심사</span></span><span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span></button><div class="person-detail" id="pd-lee" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li>경영지도 · 경영지도사</li><li>ESG 경영진단 · EcoVadis 평가</li><li>기술신용평가 · 창업보육</li><li>ISO 경영시스템 심사 (9001·14001·45001·27001·42001 Auditor)</li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>경영디자인연구소 대표</li><li>경영지도사 · ESG경영진단전문가 · EcoVadis 평가전문가 · 기술신용평가사 · 창업보육전문매니저</li><li>ISO 37001 · 37301 Associate Auditor</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EC%9D%B4%EB%B3%91%EC%A7%84%20%EB%8C%80%ED%91%9C%28%EA%B2%BD%EC%98%81%EC%A7%80%EB%8F%84%C2%B7ESG%29">이 분야로 상담 문의</a></div></div></div></article></div>
+<div class="org-node"><article class="expert" data-person="kimh"><button type="button" class="person-toggle expert-toggle" aria-expanded="false" aria-controls="pd-kimh"><span class="expert-avatar" aria-hidden="true">김</span><span class="expert-main"><span class="expert-name">김현규 선임심사원</span><span class="expert-org">ICR</span><span class="expert-role">ISO 9001 · 14001 · 45001 Lead Auditor</span></span><span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span></button><div class="person-detail" id="pd-kimh" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li>ISO 9001 품질경영시스템 심사</li><li>ISO 14001 환경경영시스템 심사</li><li>ISO 45001 안전보건경영시스템 심사</li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>ICR 선임심사원</li><li>ISO 9001 · 14001 · 45001 Lead Auditor</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EA%B9%80%ED%98%84%EA%B7%9C%20%EC%84%A0%EC%9E%84%EC%8B%AC%EC%82%AC%EC%9B%90%28ISO%20%EC%8B%AC%EC%82%AC%29">이 분야로 상담 문의</a></div></div></div></article></div>
+<div class="org-node"><article class="expert" data-person="oh"><button type="button" class="person-toggle expert-toggle" aria-expanded="false" aria-controls="pd-oh"><span class="expert-avatar" aria-hidden="true">오</span><span class="expert-main"><span class="expert-name">오기태 이사</span><span class="expert-org">SGI서울보증 여의도지점 · (주)매티스파트너스 대리점</span><span class="expert-role">보증 · 수주</span></span><span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span></button><div class="person-detail" id="pd-oh" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li>보증 — SGI서울보증 여의도지점</li><li>수주 — (주)매티스파트너스 대리점</li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>SGI서울보증 여의도지점 · (주)매티스파트너스 대리점 — 이사</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EC%98%A4%EA%B8%B0%ED%83%9C%20%EC%9D%B4%EC%82%AC%28%EB%B3%B4%EC%A6%9D%C2%B7%EC%88%98%EC%A3%BC%29">이 분야로 상담 문의</a></div></div></div></article></div>
+<div class="org-node"><article class="expert" data-person="cho"><button type="button" class="person-toggle expert-toggle" aria-expanded="false" aria-controls="pd-cho"><span class="expert-avatar" aria-hidden="true">조</span><span class="expert-main"><span class="expert-name">조현정 실장</span><span class="expert-org">신진국제특허법률사무소</span><span class="expert-role">특허 · 디자인 IP · 기술권리화</span></span><span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span></button><div class="person-detail" id="pd-cho" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li>특허 — 발명·기술의 권리화</li><li>디자인 IP — 디자인권·지식재산 보호</li><li>기술권리화 — 기술을 권리로 보호</li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>신진국제특허법률사무소 실장</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EC%A1%B0%ED%98%84%EC%A0%95%20%EC%8B%A4%EC%9E%A5%28%ED%8A%B9%ED%97%88%C2%B7%EB%94%94%EC%9E%90%EC%9D%B8%20IP%29">이 분야로 상담 문의</a></div></div></div></article></div>
+<div class="org-node org-node-open"><article class="expert expert-open"><div class="expert-open-in"><span class="expert-open-plus" aria-hidden="true">+</span><span class="expert-open-title">모집 중 분야</span><ul class="open-fields"><li>법무 · 행정사</li><li>세무 · 회계</li><li>AI · SW 개발</li><li>온라인 마케팅 · 수출</li></ul><a class="expert-open-link" href="#platform">등록 안내 →</a></div></article></div>
+</div>
+<p class="note-line">※ TCL국제인증원·ISO 심사원은 심사 독립성 규정에 따라 사전 준비·컨설팅과 직접 인증 심사를 분리합니다.</p>
+</div>
+</div>
+</section>
+
+<div class="container"><div class="stats-strip"><div><b>2+4</b><span>공동 리드 · 전문위원</span></div><div><b>4</b><span>핵심 사업 트랙</span></div><a class="stat-cta" href="#contact"><b class="stat-word">언제든 상담</b><span>문의하기 →</span></a></div></div>
+
+<section class="container section" id="about"><div class="section-head"><h2>소개</h2><span class="muted"><span data-site-name>프로젝트·컨설팅</span> 파트</span></div><p class="bio">김상순 대표가 운영하는 <span data-site-name>프로젝트·컨설팅</span> 파트입니다. AI 강사로 활동하는 kimsangsoon.com과는 역할을 나눠, 이 사이트에서는 외국기업의 한국·판교 진입, 수출·동아시아 사업, 기업 AI 전환(AX) 컨설팅, 소상공인 AI 컨설팅을 다룹니다.</p><p class="bio">실제 프로젝트가 들어오면 분야별 2단계 전문위원이 건별로 합류해 한 팀으로 실행합니다. 프로젝트마다 역할·조건·정산을 명확히 정한 뒤 건별로 계약합니다. 내가 가져온 일도 언제든 편하게 상담해 주세요.</p><p class="bio">30여 년 교육 현장 경험과 ISO 42001 국제선임심사원 자격, 한성대학교 지식서비스&amp;컨설팅대학원 연구 경험을 컨설팅에 담습니다.</p></section>
+
+<section class="container section" id="projects"><div class="section-head"><h2>컨설팅 · 프로젝트</h2><span class="muted">4개 트랙</span></div><div class="svc-grid">
+<article class="svc"><h3>K-휴먼 에이전트</h3><p class="svc-sub">외국기업 한국·판교 진입 드림팀</p><p class="svc-desc">온라인에서 이미 검증된 해외 기업이 한국에 신규 법인을 세워 판교·경기도·정부 지원사업에 자리 잡도록, 법인·세무·특허·인증·보증·AI 전문위원이 건별로 한 팀이 되어 돕습니다. 판교 입주는 마지막 단계입니다.</p></article>
+<article class="svc"><h3>수출 · 동아시아 사업</h3><p class="svc-sub">K → HK · C · VN</p><p class="svc-desc">한국(K)에서 출발해 홍콩(HK)·중국(C)·베트남(VN)으로 이어지는 K-휴먼 에이전트의 국가별 확장과 수출·해외 마케팅 실행을 함께 봅니다.</p></article>
+<article class="svc"><h3>AI 전환(AX) 컨설팅</h3><p class="svc-sub">진단 · 교육 · 실행</p><p class="svc-desc">AI 도입·활용 전략, 생성형 AI 업무 자동화, 기업 AI 전환(AX) 진단·교육·실행을 컨설팅합니다. 강의로만 끝내지 않고 현장에 적용되는 업무 흐름까지 함께 설계합니다.</p></article>
+<article class="svc"><h3>소상공인 AI 컨설팅</h3><p class="svc-sub">정책 연계형</p><p class="svc-desc">정책사업과 연계한 소상공인 AI 활용 컨설팅입니다. 『소상공인을 위한 정책 연계형 AI 컨설팅』 저서와 소상공인 수출역량강화·희망리턴패키지 강의 경험을 바탕으로 합니다.</p></article>
+</div></section>
+
+<section class="container section" id="platform"><div class="section-head"><h2>전문위원 등록 플랫폼</h2><span class="muted">언제든 상담</span></div><p class="bio">분야별 전문위원이 등록해 두고, 실제 프로젝트가 들어오면 맞는 분야의 전문위원만 건별로 합류하는 구조입니다. 프로젝트마다 역할·조건·정산을 정한 뒤 건별로 계약합니다. 내가 가져온 일도 언제든 편하게 상담해 주세요.</p>
+<div class="steps">
+<div class="step"><b>STEP 1</b><h3>지원서류 접수</h3><p>기본 정보와 이력서·자격·실적 자료를 이메일로 보내 주세요.</p></div>
+<div class="step"><b>STEP 2</b><h3>자격·실적 검증</h3><p>소속·자격·경력 증빙을 확인하고, 함께할 전문 분야를 정리합니다.</p></div>
+<div class="step"><b>STEP 3</b><h3>건별 협업 동의</h3><p>실제 건이 들어오면 역할·조건·정산을 확인한 뒤 건별로 동의합니다.</p></div>
+<div class="step"><b>STEP 4</b><h3>프로젝트 매칭</h3><p>고객의 일에 맞는 전문위원이 한 팀으로 합류해 실행합니다.</p></div>
+</div>
+<ul class="principles">
+<li><b>누구나 프로젝트를 연결</b> — <span>본인이 가져온 일이든 팀에 들어온 일이든, 맞는 분야의 전문위원이 연결됩니다.</span></li>
+<li><b>역할별 · 건별 계약</b> — <span>실제 프로젝트마다 역할과 조건, 정산을 정합니다.</span></li>
+<li><b>이해충돌 · 정보 보호</b> — <span>기존 고객·소속 기관과 겹치는 건은 분리하고, 필요한 범위에서만 정보를 공유합니다.</span></li>
+</ul>
+<div class="hero-cta" style="margin-top:22px"><a class="btn" href="mailto:irokailab@gmail.com?subject=%EC%A0%84%EB%AC%B8%EC%9C%84%EC%9B%90%20%EB%93%B1%EB%A1%9D%20%EB%AC%B8%EC%9D%98">전문위원 등록 문의하기</a><a class="btn btn-ghost" href="#contact">프로젝트 문의 안내 보기</a></div>
+<p class="note-line">등록 접수는 이메일(irokailab@gmail.com)로 받습니다. 온라인 신청 폼은 준비 중입니다.</p></section>
+
+<section class="container section" id="connect"><div class="section-head"><h2>AI 강사 홈</h2><span class="muted">연결된 사이트</span></div><div class="blog-card"><div class="blog-card-info"><span class="badge">kimsangsoon.com</span><h3>AI 강사 김상순 — 생성형 AI 실무 · GEO 마케팅 · AI 윤리</h3><p>강의·출강 문의와 AI 윤리·거버넌스, GEO 마케팅, 생성형 AI 실무 교육은 AI 강사 홈에서 만나실 수 있습니다. 같은 김상순의 두 파트가 서로 연결되어 있습니다.</p><a class="btn" href="https://kimsangsoon.com/">AI 강사 홈 kimsangsoon.com →</a></div><div class="blog-card-logo">🎓</div></div></section>
+
+<section class="container section" id="contact"><div class="section-head"><h2>문의</h2><span class="muted">프로젝트 · 컨설팅 · 전문위원</span></div><div class="inquiry-form"><p>프로젝트·컨설팅 문의는 이메일로 보내 주세요. 회사·기관명, 검토 중인 사업, 일정, 연락처를 함께 적어 주시면 빠르게 회신드립니다.</p><p><b>이메일</b> &nbsp;<a class="mail-link" href="mailto:irokailab@gmail.com">irokailab@gmail.com</a></p><div class="hero-cta"><a class="btn" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%C2%B7%EC%BB%A8%EC%84%A4%ED%8C%85%20%EB%AC%B8%EC%9D%98">프로젝트 문의하기</a><a class="btn btn-ghost" href="mailto:irokailab@gmail.com?subject=%EC%A0%84%EB%AC%B8%EC%9C%84%EC%9B%90%20%EB%93%B1%EB%A1%9D%20%EB%AC%B8%EC%9D%98">전문위원 등록 문의</a></div><p class="contact-note">강의 문의는 AI 강사 홈(kimsangsoon.com)의 문의 양식을 이용해 주세요.</p></div></section>
+</main>
+
+<footer class="site-footer">
+<div class="container"><svg viewBox="0 0 0 0" aria-hidden="true" style="position:absolute;width:0;height:0"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs></svg><b>김상순</b> · <span data-site-name>프로젝트·컨설팅</span> · © 김상순. All rights reserved.<p style="margin:8px 0 0">© 2026 김상순 · <a href="https://kimsangsoon.com/" style="color:#9a7520;font-weight:700">AI 강사 홈 kimsangsoon.com ↗</a></p></div>
+<div class="contact-bar"><div class="container cbar-inner"><div class="cbar-tags"><a class="cbar-tag" href="#projects">K-휴먼 에이전트</a><a class="cbar-tag" href="#projects">AX 컨설팅</a><a class="cbar-tag" href="#projects">소상공인 AI</a><a class="cbar-tag" href="#platform">전문위원</a><a class="cbar-tag" href="#contact">문의</a></div><p class="cbar-label"><span data-site-name>프로젝트·컨설팅</span> 문의</p><div class="cbar-icons"><a class="cbar-icon cbar-card" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%C2%B7%EC%BB%A8%EC%84%A4%ED%8C%85%20%EB%AC%B8%EC%9D%98" aria-label="이메일" title="이메일 irokailab@gmail.com"><span class="cbar-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1b355c" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span class="cbar-name">이메일</span></a><a class="cbar-icon cbar-card" href="https://www.youtube.com/@kiroAIlab" target="_blank" rel="noopener noreferrer" aria-label="유튜브" title="유튜브"><span class="cbar-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF4A4A" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span class="cbar-name">유튜브</span></a><a class="cbar-icon cbar-card" href="https://www.instagram.com/ks_sunny315/" target="_blank" rel="noopener noreferrer" aria-label="인스타" title="인스타"><span class="cbar-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="url(#igGrad)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="cbar-name">인스타</span></a><a class="cbar-icon cbar-card" href="https://www.tiktok.com/@irokailab_geo" target="_blank" rel="noopener noreferrer" aria-label="틱톡" title="틱톡"><span class="cbar-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#111" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="cbar-name">틱톡</span></a><a class="cbar-icon cbar-card" href="https://www.threads.com/@ks_sunny315" target="_blank" rel="noopener noreferrer" aria-label="스레드" title="스레드"><span class="cbar-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#111" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></span><span class="cbar-name">스레드</span></a><a class="cbar-icon cbar-card" href="https://blog.naver.com/56mj315k" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그" title="네이버 블로그"><span class="cbar-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#03C75A"/><path fill="#fff" transform="translate(6 6) scale(.5)" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg></span><span class="cbar-name">블로그</span></a><a class="cbar-icon cbar-card" href="https://irokailab.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="티스토리" title="티스토리"><span class="cbar-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#6b4fbb"/><path fill="#fff" d="M6.6 6.6h10.8v2.9h-3.9V17.6h-3V9.5H6.6z"/></svg></span><span class="cbar-name">티스토리</span></a><a class="cbar-icon cbar-card" href="#contact" aria-label="카카오톡" title="카카오톡"><span class="cbar-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4c-5.3 0-9.5 3.3-9.5 7.3 0 2.5 1.7 4.7 4.3 6-.2.9-.8 2.3-1 2.8-.1.3.1.5.4.4.4-.1 3.2-2.1 4-2.7.6.1 1.2.1 1.8.1 5.3 0 9.5-3.3 9.5-7.3S17.3 3.4 12 3.4z" fill="#3C1E1E"/></svg></span><span class="cbar-name">카톡문의</span></a></div></div></div>
+</footer>
+
+<script>
+(function(){
+  var S = window.SITE || {};
+  if(window.HERO_TITLE){ document.querySelectorAll('[data-hero-title]').forEach(function(el){ el.textContent = window.HERO_TITLE; }); }
+  if(!S.name) return;
+  document.querySelectorAll('[data-site-name]').forEach(function(el){ el.textContent = S.name; });
+  document.querySelectorAll('[data-site-domain]').forEach(function(el){ el.textContent = S.domain || ''; });
+  var suffix = ' | 김상순 — 외국기업 한국·판교 진입 · AI 전환(AX) · 소상공인 AI 컨설팅';
+  document.title = S.name + suffix;
+  var setMeta = function(sel, val){ var m = document.querySelector(sel); if(m) m.setAttribute('content', val); };
+  setMeta('meta[property="og:title"]', S.name + suffix);
+  setMeta('meta[property="og:site_name"]', S.name);
+  setMeta('meta[name="twitter:title"]', S.name + suffix);
+  var ld = document.getElementById('ld-json');
+  if(ld && S.name !== '프로젝트·컨설팅'){
+    ld.textContent = ld.textContent.replace(/"name": "프로젝트·컨설팅"/g, '"name": ' + JSON.stringify(S.name));
+  }
+})();
+</script>
+
+<script>
+/* 조직도 인물 카드 — 클릭하면 아래로 상세 프로필이 펼쳐지고, 다시 누르면 접힙니다. */
+(function(){
+  function setOpen(btn, open){
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(panel){
+      panel.classList.toggle('open', open);
+      panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+    var host = btn.closest('.lead-card, .expert');
+    if(host) host.classList.toggle('open', open);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var btn = t && t.closest ? t.closest('.person-toggle') : null;
+    if(!btn) return;
+    setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    var open = document.querySelectorAll('.person-toggle[aria-expanded="true"]');
+    if(!open.length) return;
+    open.forEach(function(b){ setOpen(b, false); });
+    open[0].focus();
+  });
+})();
+</script>
+</body></html>
