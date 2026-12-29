@@ -432,10 +432,9 @@ a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
 .org-head .hero-cta{justify-content:center}
 
 /* ---- 공동 리드 2인 ---- */
-.org-leads{display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);align-items:start}
+.org-leads{display:flex;flex-direction:column;align-items:center;gap:14px}
 .lead-card{position:relative;width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:22px;text-align:center;transition:border-color .2s,box-shadow .25s}
-.lead-card.is-left{justify-self:end}
-.lead-card.is-right{justify-self:start}
+.lead-card.is-left,.lead-card.is-right{justify-self:center;max-width:460px}
 .lead-card::before{content:"";position:absolute;top:0;left:22px;right:22px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,rgba(201,162,46,0),#c9a22e 22%,#f0d57e 50%,#c9a22e 78%,rgba(201,162,46,0));z-index:1}
 .lead-card:hover{border-color:rgba(201,162,46,.65);box-shadow:0 16px 38px -24px rgba(13,33,63,.4)}
 .lead-card.open{border-color:#c9a22e;box-shadow:0 18px 42px -26px rgba(13,33,63,.45)}
@@ -586,11 +585,11 @@ a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
 <div class="hero-cta"><a class="btn" href="#contact">언제든 상담하기</a><a class="btn btn-ghost" href="#projects">사업 분야 보기</a></div>
 </div>
 
-<div class="org-leads" role="group" aria-label="공동 리드 — 김상순 대표, 양경명 대표">
+<div class="org-leads" role="group" aria-label="공동대표 — 김상순 대표, 양경명 대표">
 <article class="lead-card is-left" data-person="kim">
 <button type="button" class="person-toggle lead-toggle" aria-expanded="false" aria-controls="pd-kim">
 <span class="lead-avatar-wrap"><img class="lead-avatar" src="profile-kimsangsoon.jpg" alt="김상순 대표"/></span>
-<span class="lead-tag">공동 리드</span>
+<span class="lead-tag">공동대표</span>
 <span class="lead-name">김상순 대표</span>
 <span class="lead-focus">총괄 · AI 컨설팅 · 플랫폼</span>
 <span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span>
@@ -598,19 +597,19 @@ a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
 <div class="person-detail" id="pd-kim" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li><b>K-휴먼 에이전트</b><span>외국기업의 한국·판교 진입 프로젝트 연결·총괄</span></li><li><b>AI 전환(AX) 컨설팅</b><span>AI 도입·활용 전략 · 생성형 AI 업무 자동화 · 진단·교육·실행</span></li><li><b>소상공인 AI 컨설팅</b><span>정책사업 연계형 AI 활용 컨설팅</span></li><li><b>수출 · 동아시아</b><span>K → HK · C · VN 국가별 확장과 수출·해외 마케팅 실행</span></li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>30여 년 교육 현장 경험</li><li>ISO 42001 국제선임심사원 자격</li><li>한국AI컨버전스협회 이사 · 한국AI거버넌스연구회 사무총장</li><li>한성대학교 지식서비스&amp;컨설팅대학원 — AI 강사 교육과 소상공인 AI 활용역량 연구</li><li>소상공인 수출역량강화 · 희망리턴패키지 강의</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><ul class="pd-book"><li>『소상공인을 위한 정책 연계형 AI 컨설팅』<span>부크크 · 단독 저서</span></li><li>『AI를 도입한 당신, 책임질 준비가 되었는가』<span>두온교육 · 공동 저자</span></li><li>『AI가 고객을 데려오는 시대 – GEO마케팅 완전정복』<span>공동 저자</span></li><li>단독 · 공저 9권</li></ul></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EA%B9%80%EC%83%81%EC%88%9C%20%EB%8C%80%ED%91%9C">이 분야로 상담 문의</a></div></div></div>
 </article>
 
-<div class="org-joint" aria-hidden="true"><span class="org-joint-line"></span><span class="org-joint-pill">공동 리드</span><span class="org-joint-node"></span></div>
+<div class="org-joint" aria-hidden="true"><span class="org-joint-line"></span><span class="org-joint-pill">공동대표</span><span class="org-joint-node"></span></div>
 
 <article class="lead-card is-right" data-person="yang">
 <button type="button" class="person-toggle lead-toggle" aria-expanded="false" aria-controls="pd-yang">
 <span class="lead-avatar-wrap lead-avatar-slot" id="lead-ykm-photo">
 <img class="lead-avatar lead-avatar-ykm" src="profile-yanggyeongmyeong.png" alt="양경명 대표"/>
 </span>
-<span class="lead-tag">공동 리드</span>
+<span class="lead-tag">공동대표</span>
 <span class="lead-name">양경명 대표</span>
 <span class="lead-focus">경영 컨설팅 · 국제표준 인증 · 글로벌 사업</span>
 <span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span>
 </button>
-<div class="person-detail" id="pd-yang" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li><b>국제표준 인증</b><span>TCL국제인증원 (Transpacific Certifications Ltd) · JAS-ANZ</span></li><li><b>국제표준 심사</b><span>ISO 인증 심사 — 심사 독립성 규정에 따라 사전 준비·컨설팅과 분리</span></li><li><b>글로벌 사업</b><span>해외 시장·글로벌 프로젝트 연계</span></li><li><b>경영 컨설팅</b><span>경영 컨설팅 · 컨설팅 프로젝트 파트 공동 총괄</span></li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>TCL국제인증원 (Transpacific Certifications Ltd) · JAS-ANZ</li><li>컨설팅 프로젝트 파트 공동 리드</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EC%96%91%EA%B2%BD%EB%AA%85%20%EB%8C%80%ED%91%9C%28%EA%B5%AD%EC%A0%9C%ED%91%9C%EC%A4%80%20%EC%9D%B8%EC%A6%9D%C2%B7%EC%8B%AC%EC%82%AC%29">이 분야로 상담 문의</a></div></div></div>
+<div class="person-detail" id="pd-yang" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li><b>국제표준 인증</b><span>TCL국제인증원 (Transpacific Certifications Ltd) · JAS-ANZ</span></li><li><b>국제표준 심사</b><span>ISO 인증 심사 — 심사 독립성 규정에 따라 사전 준비·컨설팅과 분리</span></li><li><b>글로벌 사업</b><span>해외 시장·글로벌 프로젝트 연계</span></li><li><b>경영 컨설팅</b><span>경영 컨설팅 · 컨설팅 프로젝트 파트 공동 총괄</span></li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>TCL국제인증원 원장 (Transpacific Certifications Ltd · JAS-ANZ)</li><li>컨설팅 프로젝트 파트 공동대표 · 경영 컨설팅</li><li>사무실: 서울특별시 서초구 강남대로 327, 519 (서초동, 센추리비즈니스센터)</li><li>대표전화: 02-522-9969 · 이메일: tcl.korea@yahoo.co.kr</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">상세 경력·저서·대표 프로젝트는 확인 후 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EC%96%91%EA%B2%BD%EB%AA%85%20%EB%8C%80%ED%91%9C%28%EA%B5%AD%EC%A0%9C%ED%91%9C%EC%A4%80%20%EC%9D%B8%EC%A6%9D%C2%B7%EC%8B%AC%EC%82%AC%29">이 분야로 상담 문의</a></div></div></div>
 </article>
 </div>
 
@@ -632,9 +631,9 @@ a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
 </div>
 </section>
 
-<div class="container"><div class="stats-strip"><div><b>2+4</b><span>공동 리드 · 전문위원</span></div><div><b>4</b><span>핵심 사업 트랙</span></div><a class="stat-cta" href="#contact"><b class="stat-word">언제든 상담</b><span>문의하기 →</span></a></div></div>
+<div class="container"><div class="stats-strip"><div><b>2+4</b><span>공동대표 · 전문위원</span></div><div><b>4</b><span>핵심 사업 트랙</span></div><a class="stat-cta" href="#contact"><b class="stat-word">언제든 상담</b><span>문의하기 →</span></a></div></div>
 
-<section class="container section" id="about"><div class="section-head"><h2>소개</h2><span class="muted"><span data-site-name>컨설팅 프로젝트</span> 파트</span></div><p class="bio">김상순 대표가 운영하는 <span data-site-name>컨설팅 프로젝트</span> 파트입니다. AI 강사로 활동하는 kimsangsoon.com과는 역할을 나눠, 이 사이트에서는 외국기업의 한국·판교 진입, 수출·동아시아 사업, 기업 AI 전환(AX) 컨설팅, 소상공인 AI 컨설팅을 다룹니다.</p><p class="bio">실제 프로젝트가 들어오면 분야별 2단계 전문위원이 건별로 합류해 한 팀으로 실행합니다. 프로젝트마다 역할·조건·정산을 명확히 정한 뒤 건별로 계약합니다. 내가 가져온 일도 언제든 편하게 상담해 주세요.</p><p class="bio">30여 년 교육 현장 경험과 ISO 42001 국제선임심사원 자격, 한성대학교 지식서비스&amp;컨설팅대학원 연구 경험을 컨설팅에 담습니다.</p></section>
+<section class="container section" id="about"><div class="section-head"><h2>소개</h2><span class="muted"><span data-site-name>컨설팅 프로젝트</span> 파트</span></div><p class="bio">김상순·양경명 공동대표가 함께 운영하는 <span data-site-name>컨설팅 프로젝트</span> 파트입니다. AI 강사로 활동하는 kimsangsoon.com과는 역할을 나눠, 이 사이트에서는 외국기업의 한국·판교 진입, 수출·동아시아 사업, 기업 AI 전환(AX) 컨설팅, 소상공인 AI 컨설팅을 다룹니다.</p><p class="bio">실제 프로젝트가 들어오면 분야별 2단계 전문위원이 건별로 합류해 한 팀으로 실행합니다. 프로젝트마다 역할·조건·정산을 명확히 정한 뒤 건별로 계약합니다. 내가 가져온 일도 언제든 편하게 상담해 주세요.</p><p class="bio">30여 년 교육 현장 경험과 ISO 42001 국제선임심사원 자격, 한성대학교 지식서비스&amp;컨설팅대학원 연구 경험을 컨설팅에 담습니다.</p></section>
 
 <section class="container section" id="projects"><div class="section-head"><h2>컨설팅 · 프로젝트</h2><span class="muted">4개 트랙</span></div><div class="svc-grid">
 <article class="svc"><h3>K-휴먼 에이전트</h3><p class="svc-sub">외국기업 한국·판교 진입 드림팀</p><p class="svc-desc">온라인에서 이미 검증된 해외 기업이 한국에 신규 법인을 세워 판교·경기도·정부 지원사업에 자리 잡도록, 법인·세무·특허·인증·보증·AI 전문위원이 건별로 한 팀이 되어 돕습니다. 판교 입주는 마지막 단계입니다.</p></article>
