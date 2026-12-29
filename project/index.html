@@ -470,6 +470,7 @@ a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
 .org-tree-pill .org-tree-h{margin:0;font-weight:800;color:#0d213f;font-size:.95rem;line-height:1.5}
 .org-tree-pill em{font-style:normal;font-size:.8rem;font-weight:700;color:#9a7520;line-height:1.5}
 .org-row{display:block;position:relative;max-width:600px;margin:0 auto;padding-top:26px}
+.org-col{display:contents}
 .org-row::before{content:"";position:absolute;left:14px;right:50%;top:0;height:26px;border-top:2px solid #c9a22e;border-left:2px solid #c9a22e;border-top-left-radius:18px}
 .org-node{position:relative;padding:0 0 16px 38px}
 .org-node::before{content:"";position:absolute;left:14px;top:36px;width:24px;height:2px;background:#c9a22e}
@@ -533,21 +534,19 @@ a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
 .stats-strip .stat-word{font-size:1.5rem;letter-spacing:-.02em;line-height:1.52;color:#a07820}
 .stats-strip a.stat-cta span{color:#8a6a1c;font-weight:700}
 
-/* ---- 데스크톱(≥1021px): 가로 가지선 + 세로 낙하선 조직도 ---- */
+/* ---- 데스크톱(≥1021px): 두 갈래 코너 — 왼쪽 전문위원 4인 / 오른쪽 모집 중 ---- */
 @media(min-width:1021px){
-  .org-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;max-width:none;margin:0;padding-top:0}
-  .org-row::before{display:none}
-  .org-node{padding:28px 8px 0}
-  .org-node::before{left:0;right:0;top:0;width:auto;height:2px;background:#c9a22e}
-  .org-node:first-child::before{left:50%}
-  .org-node:last-child::before{right:50%}
-  .org-node::after{left:50%;top:0;bottom:auto;width:2px;height:28px;transform:translateX(-1px);background:linear-gradient(to bottom,#c9a22e,rgba(201,162,46,.55))}
-  .expert-toggle{flex-direction:column;align-items:center;gap:0;text-align:center;padding:18px 12px 14px}
-  .expert-avatar{margin-bottom:10px}
-  .expert-main{flex:none;width:100%}
-  .expert-toggle .person-more{margin-top:11px;border:1px solid rgba(201,162,46,.45);padding:4px 10px 4px 12px;background:none}
-  .expert-toggle .more-txt{display:inline}
-  .expert-toggle .person-more i{width:16px;height:16px;font-size:.86rem;border:0;background:rgba(201,162,46,.2)}
+  .org-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;align-items:start;max-width:980px;margin:0 auto;padding-top:0}
+  .org-row::before{content:"";display:block;position:absolute;left:calc(25% - 11px);right:calc(25% - 11px);top:0;height:2px;border:0;border-radius:0;background:#c9a22e}
+  .org-col{position:relative;display:block;text-align:center}
+  .org-node{margin-top:18px;padding:0}
+  .org-node::before{display:none}
+  .org-node::after{left:50%;top:-18px;bottom:auto;width:2px;height:18px;transform:translateX(-1px);background:linear-gradient(to bottom,#c9a22e,rgba(201,162,46,.55))}
+  .org-node:last-child{margin-bottom:0;padding-bottom:0}
+  .org-node:last-child::after{height:18px;bottom:auto}
+  .org-col-open{margin-top:18px}
+  .org-col-open .open-fields{flex-direction:column;align-items:stretch;gap:8px;width:100%;max-width:280px;margin:4px 0 14px}
+  .org-col-open .open-fields li{white-space:normal;padding:9px 12px;border-radius:12px;font-size:.84rem;text-align:center}
 }
 
 /* ---- 공동 리드: 좁은 화면에서 세로 연결 ---- */
@@ -617,11 +616,15 @@ a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
 <div class="org-tree" id="experts">
 <div class="org-tree-label"><div class="org-tree-pill"><h2 class="org-tree-h">2단계 전문위원</h2><em>건별 합류 · 4인 + 모집 중</em></div></div>
 <div class="org-row">
+<div class="org-col org-col-people">
 <div class="org-node"><article class="expert" data-person="lee"><button type="button" class="person-toggle expert-toggle" aria-expanded="false" aria-controls="pd-lee"><span class="expert-avatar" aria-hidden="true">이</span><span class="expert-main"><span class="expert-name">이병진 대표</span><span class="expert-org">경영디자인연구소</span><span class="expert-role">경영지도 · ESG · EcoVadis · 기술신용평가 · ISO 심사</span></span><span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span></button><div class="person-detail" id="pd-lee" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li>경영지도 · 경영지도사</li><li>ESG 경영진단 · EcoVadis 평가</li><li>기술신용평가 · 창업보육</li><li>ISO 경영시스템 심사 (9001·14001·45001·27001·42001 Auditor)</li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>경영디자인연구소 대표</li><li>경영지도사 · ESG경영진단전문가 · EcoVadis 평가전문가 · 기술신용평가사 · 창업보육전문매니저</li><li>ISO 37001 · 37301 Associate Auditor</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EC%9D%B4%EB%B3%91%EC%A7%84%20%EB%8C%80%ED%91%9C%28%EA%B2%BD%EC%98%81%EC%A7%80%EB%8F%84%C2%B7ESG%29">이 분야로 상담 문의</a></div></div></div></article></div>
 <div class="org-node"><article class="expert" data-person="kimh"><button type="button" class="person-toggle expert-toggle" aria-expanded="false" aria-controls="pd-kimh"><span class="expert-avatar" aria-hidden="true">김</span><span class="expert-main"><span class="expert-name">김현규 선임심사원</span><span class="expert-org">ICR</span><span class="expert-role">ISO 9001 · 14001 · 45001 Lead Auditor</span></span><span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span></button><div class="person-detail" id="pd-kimh" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li>ISO 9001 품질경영시스템 심사</li><li>ISO 14001 환경경영시스템 심사</li><li>ISO 45001 안전보건경영시스템 심사</li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>ICR 선임심사원</li><li>ISO 9001 · 14001 · 45001 Lead Auditor</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EA%B9%80%ED%98%84%EA%B7%9C%20%EC%84%A0%EC%9E%84%EC%8B%AC%EC%82%AC%EC%9B%90%28ISO%20%EC%8B%AC%EC%82%AC%29">이 분야로 상담 문의</a></div></div></div></article></div>
 <div class="org-node"><article class="expert" data-person="oh"><button type="button" class="person-toggle expert-toggle" aria-expanded="false" aria-controls="pd-oh"><span class="expert-avatar" aria-hidden="true">오</span><span class="expert-main"><span class="expert-name">오기태 이사</span><span class="expert-org">SGI서울보증 여의도지점 · (주)매티스파트너스 대리점</span><span class="expert-role">보증 · 수주</span></span><span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span></button><div class="person-detail" id="pd-oh" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li>보증 — SGI서울보증 여의도지점</li><li>수주 — (주)매티스파트너스 대리점</li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>SGI서울보증 여의도지점 · (주)매티스파트너스 대리점 — 이사</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EC%98%A4%EA%B8%B0%ED%83%9C%20%EC%9D%B4%EC%82%AC%28%EB%B3%B4%EC%A6%9D%C2%B7%EC%88%98%EC%A3%BC%29">이 분야로 상담 문의</a></div></div></div></article></div>
 <div class="org-node"><article class="expert" data-person="cho"><button type="button" class="person-toggle expert-toggle" aria-expanded="false" aria-controls="pd-cho"><span class="expert-avatar" aria-hidden="true">조</span><span class="expert-main"><span class="expert-name">조현정 실장</span><span class="expert-org">신진국제특허법률사무소</span><span class="expert-role">특허 · 디자인 IP · 기술권리화</span></span><span class="person-more"><span class="more-txt">도울 수 있는 일 보기</span><i aria-hidden="true">+</i></span></button><div class="person-detail" id="pd-cho" aria-hidden="true"><div class="person-detail-in"><div class="pd-box"><div class="pd-sec"><p class="pd-label">도울 수 있는 일</p><ul class="pd-do"><li>특허 — 발명·기술의 권리화</li><li>디자인 IP — 디자인권·지식재산 보호</li><li>기술권리화 — 기술을 권리로 보호</li></ul></div><div class="pd-sec"><p class="pd-label">주요 이력 · 활동</p><ul class="pd-hist"><li>신진국제특허법률사무소 실장</li></ul></div><div class="pd-sec"><p class="pd-label">저서 · 대표 활동</p><p class="pd-tbd">합의 후 저서·대표 프로젝트 상세 추가 예정</p></div><a class="pd-cta" href="mailto:irokailab@gmail.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%83%81%EB%8B%B4%20%E2%80%94%20%EC%A1%B0%ED%98%84%EC%A0%95%20%EC%8B%A4%EC%9E%A5%28%ED%8A%B9%ED%97%88%C2%B7%EB%94%94%EC%9E%90%EC%9D%B8%20IP%29">이 분야로 상담 문의</a></div></div></div></article></div>
-<div class="org-node org-node-open"><article class="expert expert-open"><div class="expert-open-in"><span class="expert-open-plus" aria-hidden="true">+</span><span class="expert-open-title">모집 중 분야</span><ul class="open-fields"><li>법무 · 행정사</li><li>세무 · 회계</li><li>AI · SW 개발</li><li>온라인 마케팅 · 수출</li></ul><a class="expert-open-link" href="#platform">등록 안내 →</a></div></article></div>
+</div>
+<div class="org-col org-col-open">
+<div class="org-node org-node-open"><article class="expert expert-open"><div class="expert-open-in"><span class="expert-open-plus" aria-hidden="true">+</span><span class="expert-open-title">모집 중 · 추가 업무 분야</span><ul class="open-fields"><li>법무 · 행정사</li><li>세무 · 회계</li><li>AI · SW 개발</li><li>온라인 마케팅 · 수출</li></ul><a class="expert-open-link" href="#platform">등록 안내 →</a></div></article></div>
+</div>
 </div>
 <p class="note-line">※ TCL국제인증원·ISO 심사원은 심사 독립성 규정에 따라 사전 준비·컨설팅과 직접 인증 심사를 분리합니다.</p>
 </div>
