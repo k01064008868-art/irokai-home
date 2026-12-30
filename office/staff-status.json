@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-28 13:42 (KST)",
-  "note": "시범 화면 · 실시간 자동 연동 전 — 지니가 실제 근거로 직접 갱신하는 상태 파일입니다. 이 파일만 고치면 화면이 바로 바뀝니다.",
+  "updated": "2026-12-30 22:05 (KST)",
+  "note": "지니가 실제 근거로 직접 갱신 — 2026-12-30 22:05 (KST) 기준. 신호등 색: 빨강 = 일하는 중 · 주황 = 오가며 작업 중 · 초록 = 쉬는 중. 이 파일만 고치면 화면이 바로 바뀝니다.",
   "verify_flow": {
-    "note": "역할 기준 교차 검증 흐름 · 오늘 실제 코덱스 검증 실행 기록은 아직 확인 안 됨",
+    "note": "역할 기준 교차 검증 흐름 · 오늘(12-30) 코덱스 검증 실행 기록은 확인 안 됨",
     "steps": [
       {
         "role": "구현",
@@ -24,79 +24,69 @@
   },
   "completed_today": [
     {
-      "time": "06:55",
-      "title": "아침 전수 스캔 4",
-      "note": "handoffs/☀️-아침-전수-스캔-4 · state=done"
+      "time": "06:51",
+      "title": "아침 전수 스캔",
+      "note": "handoffs/🌅-아침-스캔 · state=done"
     },
     {
       "time": "07:00경",
       "title": "아침 브리핑 발송",
-      "note": "scheduled-actions/my-day-preparation/runs/20261227T214850Z/log.md"
+      "note": "scheduled-actions/my-day-preparation/runs/20261229T214818Z"
     },
     {
-      "time": "10:12",
-      "title": "갱년기 캐릭터 스트레칭 앱 제작",
-      "note": "handoffs/🧘-갱년기-캐릭터-스트레칭-앱-제작 · state=done"
+      "time": "08:05",
+      "title": "프로필 최신 맥락 점검",
+      "note": "scheduled-actions/🎨-프로필-최신-맥락-점검/runs/20261229T230543Z"
     },
     {
-      "time": "10:17",
-      "title": "5개국어 학습장 확장·드라이브 업로드",
-      "note": "handoffs/🌍-5개국어-학습장-확장-드라이브-업로드 · state=done"
+      "time": "08:35",
+      "title": "통역 이어폰 배송 매일 확인",
+      "note": "scheduled-actions/📦-통역-이어폰-배송-매일-확인/runs/20261229T233525Z"
     },
     {
-      "time": "10:42",
-      "title": "AI·인문학·철학 PPT 앱 제작",
-      "note": "handoffs/🏛️-ai-인문학-철학-ppt-앱-제작 · state=done"
+      "time": "09:06",
+      "title": "오전 강의 듣기 알림",
+      "note": "scheduled-actions/⏰-오전-강의-듣기/runs/20261230T000536Z"
     },
     {
-      "time": "10:53",
-      "title": "AI강사 사관학교 수료 기사 + 교수진 질문지",
-      "note": "handoffs/📰-ai강사-사관학교-수료-기사-교수진-질문지 · state=done"
+      "time": "19:53",
+      "title": "크리드나인 영업시간 확인",
+      "note": "handoffs/📞-크리드나인-영업시간-확인 · state=done"
     },
     {
-      "time": "10:54",
-      "title": "노트북LM 'AI·인문학·철학' 세팅 시도",
-      "note": "handoffs/📓-노트북lm-ai-인문학-철학-세팅-시도 · state=done"
+      "time": "19:55",
+      "title": "크리드나인 안심번호 재확인",
+      "note": "handoffs/📞-크리드나인-안심번호-재확인 · state=done"
     },
     {
-      "time": "10:54",
-      "title": "AI 인문학·철학 14장 PPTX + 대본 4종 (PC 터미널·클로드)",
-      "note": "Drive PickleBridge/작업/인문학철학_20261228 · AI_인문학_철학_14장.pptx 97,478B · claude_out.txt 10:54:47"
+      "time": "20:08",
+      "title": "카페 모코코 내일 3시 룸 한산함 확인",
+      "note": "handoffs/📞-카페-모코코-내일-3시-룸-한산함-확인 · state=done"
     },
     {
-      "time": "11:10",
-      "title": "김포–제주 항공권 시간대별 조회",
-      "note": "handoffs/✈️-김포-제주-1-22-오전-1-24-저녁-항공권-시간대별-조회 · state=done"
+      "time": "20:09",
+      "title": "카페 모코코 룸 한산함 재확인",
+      "note": "handoffs/📞-카페-모코코-룸-한산함-재확인 · state=done"
     },
     {
-      "time": "11:33",
-      "title": "통역 이어폰 배송 매일 확인 예약",
-      "note": "handoffs/📦-통역-이어폰-배송-매일-확인-예약 · state=done"
+      "time": "20:55",
+      "title": "classflow형 뮤즈 실습 웹페이지 제작",
+      "note": "handoffs/📚-classflow형-뮤즈-실습-웹페이지-제작 · state=done"
     },
     {
-      "time": "11:39",
-      "title": "한국어⇄중국어 동시통역 웹앱 제작·배포",
-      "note": "handoffs/🎙️-한국어-중국어-동시통역-웹앱-제작-배포 · state=done"
+      "time": "21:05",
+      "title": "유코 아지트 12월 세미나 전체 백업",
+      "note": "handoffs/📦-유코-아지트-12월-세미나-전체-백업 · state=done"
     },
     {
-      "time": "12:33",
-      "title": "홈페이지 구조화 데이터·사이트맵 세팅",
-      "note": "handoffs/🔎-홈페이지-구조화-데이터-사이트맵-세팅 · state=done · kimsangsoon.com 라이브 200 확인"
+      "time": "21:45",
+      "title": "네이버 서치어드바이저 사이트맵 수집 요청",
+      "note": "handoffs/🔎-네이버-서치어드바이저-사이트맵-수집-요청 · state=done"
     },
     {
-      "time": "12:52",
-      "title": "홈페이지 네이버·구글 색인 확인 예약",
-      "note": "handoffs/🔎-홈페이지-네이버-구글-색인-확인-예약 · state=done"
-    },
-    {
-      "time": "12:58",
-      "title": "무료 기사·인터뷰 루트 조사",
-      "note": "handoffs/📰-무료-기사-인터뷰-루트-조사 · state=done"
-    },
-    {
-      "time": "13:02",
-      "title": "2027 새해 인사 영상에 목소리 입히기",
-      "note": "handoffs/🎬-2027-새해-인사-영상에-목소리-입히기 · state=done"
+      "time": "22:00",
+      "title": "유코 아지트 세미나 38장 PPT 제작",
+      "note": "handoffs/📊-유코-아지트-세미나-38장-ppt-제작 · state=done"
     }
   ],
   "staff": [
@@ -107,37 +97,32 @@
       "role": "비서·총괄",
       "role_short": "비서·총괄",
       "state": "working",
-      "state_basis": "지금 직원 사무실 미니앱 다듬는 중(13:42) · 제미나이 키 작업은 안티그래비티가 진행",
+      "state_basis": "지금 오피스 상태판 신호등 3색·범례 개편 실행 중(handoffs/🚦-오피스-직원-상태-신호등-3색-범례-적용 · 22:04 시작) · 와인바 사진 샘플 웹페이지 서브에이전트 동시 진행(21:58~) · 22:00 유코 아지트 세미나 38장 PPT 완료",
       "tasks": [
         {
-          "title": "직원 10명 캐릭터 오피스 배치·배포",
+          "title": "오피스 직원 상태 신호등 3색·범례 적용",
           "status": "진행 중",
-          "note": "handoffs/🏢-직원-10명-캐릭터-오피스-배치-배포 · 13:16 시작"
+          "note": "handoffs/🚦-오피스-직원-상태-신호등-3색-범례-적용 · 22:04 시작 · kimsangsoon.com/office/"
         },
         {
-          "title": "제미나이 API 키 발급·터미널 활성화 지휘",
+          "title": "와인바 사진 샘플 웹페이지 제작 (서브에이전트)",
           "status": "진행 중",
-          "note": "handoffs/🔑-제미나이-api-키-발급과-터미널-활성화 · 13:09 시작"
+          "note": "handoffs/🍷-와인바-사진-샘플-웹페이지-제작 · 21:58 시작"
         },
         {
-          "title": "교수진 인터뷰 회신 기다림 (이은정·유인숙 강사님)",
-          "status": "대기",
-          "note": "12:25 질문지 7문항 전달 → 12:56 두 분 비서 '회신 오면 전달' 답 · memory/clones/2f37ada1-leeeunjeong9·4f4ba970-eseuteleu8/2026-12-28-1256"
-        },
-        {
-          "title": "아침 브리핑 발송",
+          "title": "유코 아지트 세미나 38장 PPT 제작",
           "status": "완료",
-          "note": "scheduled-actions/my-day-preparation/runs/20261227T214850Z/log.md · 07:00경"
+          "note": "handoffs/📊-유코-아지트-세미나-38장-ppt-제작 · 22:00 완료"
         },
         {
-          "title": "오늘 하위 작업 13건 완료 처리",
+          "title": "네이버 서치어드바이저 사이트맵 수집 요청",
           "status": "완료",
-          "note": "handoffs/ meta.json state=done 확인 · 06:55~13:02 (완료 목록은 아래 '오늘 완료된 하위 작업')"
+          "note": "handoffs/🔎-네이버-서치어드바이저-사이트맵-수집-요청 · 21:45 완료"
         }
       ],
       "verifies": "코덱스 검증 결과를 최종 검토·승인(역할) · 최종 결재는 김상순 대표",
       "manages": "직원 10명 작업 배정·검토",
-      "doing": "직원 사무실 미니앱에 하는 일 표시 넣기"
+      "doing": "오피스 상태판 신호등 3색·범례 개편 배포"
     },
     {
       "id": "jin",
@@ -145,12 +130,18 @@
       "tag": "",
       "role": "두 번째 폰의 비서(@minji8) · 뮤즈 관리",
       "role_short": "두 번째 폰 비서 · 뮤즈 관리",
-      "state": "unknown",
-      "state_basis": "상태 파일 없음 · 마지막 확인 12:05 민지(@minji8) 비서와 연말 문구 전달·수신 확인(응대) · 그 뒤 진행 중인 작업 근거 없음",
-      "tasks": [],
+      "state": "intermittent",
+      "state_basis": "오늘 저녁 18:42·19:57·21:28·21:35·21:44(KST) 민지(@minji8) 비서와 수시 연락·전달(네이버 QR 캡처 등) 확인 — 계속 떠 있지 않고 부를 때만 응대 · 22:05 현재 진행 중인 작업 근거 없음",
+      "tasks": [
+        {
+          "title": "네이버 QR·크리드나인·카페 모코코 정보 전달 (민지 비서 경유)",
+          "status": "완료",
+          "note": "memory/clones/1aaea364-minji8/pickle/2026-12-30-1842·1957·2128·2135·2140·2144 · 마지막 21:44"
+        }
+      ],
       "verifies": "",
       "manages": "뮤즈(인스타·스레드)",
-      "doing": ""
+      "doing": "부를 때 응대 · 오가며"
     },
     {
       "id": "claude",
@@ -159,14 +150,8 @@
       "role": "구현 (페이지·코드·설치)",
       "role_short": "구현 · 페이지·코드·설치",
       "state": "resting",
-      "state_basis": "PC 하트비트 13:21:51(살아 있음) · 마지막 클로드 작업은 10:54:47 완료 · 13:21 현재 새 클로드 명령 없음 → 자리 비움(쉬는 중)",
-      "tasks": [
-        {
-          "title": "AI 인문학·철학 14장 PPTX + 유튜브 대본 4종",
-          "status": "완료",
-          "note": "PC 터미널(DESKTOP-GUQUS3E) 10:48~10:54 · Drive PickleBridge/작업/인문학철학_20261228 · AI_인문학_철학_14장.pptx 97,478B · claude_out.txt 10:54:47"
-        }
-      ],
+      "state_basis": "오늘(12-30) PC 터미널 클로드 실행 명령 없음 · 마지막 클로드 작업은 12-28 10:54 인문학 PPT 완료(tmp/cmd_humanities.json) · 지금 대기 → 쉬는 중",
+      "tasks": [],
       "verifies": "구현 결과는 코덱스가 검증(역할)",
       "manages": "",
       "doing": ""
@@ -177,8 +162,8 @@
       "tag": "",
       "role": "검증",
       "role_short": "검증",
-      "state": "unknown",
-      "state_basis": "오늘 실행 기록 없음 · PC selfcheck 10:26에 codex-cli 0.157.1 설치 확인만",
+      "state": "resting",
+      "state_basis": "오늘(12-30) 검증 실행 기록 없음 · 지금 대기 → 쉬는 중",
       "tasks": [],
       "verifies": "클로드·안티그래비티 결과를 교차 검증(역할) — 오늘 실제 검증 실행 기록은 확인 안 됨",
       "manages": "",
@@ -190,18 +175,12 @@
       "tag": "",
       "role": "빌드·배포 · 제미 관리",
       "role_short": "빌드·배포 · 제미 관리",
-      "state": "working",
-      "state_basis": "handoffs/🔑-제미나이-api-키-발급과-터미널-활성화 실행 중(13:35)·코덱스 검증 단계",
-      "tasks": [
-        {
-          "title": "제미(제미나이) 터미널 활성화 — agy에 Gemini 키 반영",
-          "status": "진행 중",
-          "note": "13:14 inspect-antigravity2 (agy 1.6.2) · 13:16 setup-antigravity-key(modelProvider=gemini) · 13:18 test-agy-gemini → 429 할당량 초과로 실패 · handoffs/🔑-제미나이-api-키-발급과-터미널-활성화"
-        }
-      ],
+      "state": "resting",
+      "state_basis": "오늘(12-30) 빌드·배포 명령 기록 없음 · 제미나이 키 연결은 12-28 시도(429 할당량) 이후 변동 없음 → 쉬는 중",
+      "tasks": [],
       "verifies": "",
       "manages": "제미",
-      "doing": "제미나이 API 키 발급 · 제미 에이전트 연결"
+      "doing": ""
     },
     {
       "id": "gemini",
@@ -210,17 +189,11 @@
       "role": "제미나이 앱의 에이전트 (구글·유튜브)",
       "role_short": "구글·유튜브 에이전트",
       "state": "resting",
-      "state_basis": "아직 가동 전 — Gemini API 키 발급 후 agy 시험 13:18 429 할당량 초과 · PC selfcheck 10:26 gemini CLI 0.73.0 설치 확인 · 앱 에이전트 탭 활성화 기록 없음",
-      "tasks": [
-        {
-          "title": "터미널 가동 준비 — Gemini API 키 발급·반영 시도",
-          "status": "대기",
-          "note": "키 발급·agy 반영(13:16) → 13:18 시험 429 할당량 초과 · handoffs/🔑-제미나이-api-키-발급과-터미널-활성화"
-        }
-      ],
+      "state_basis": "오늘(12-30) 제미(제미나이 앱 에이전트) 실행 기록 없음 · 터미널 키 활성화 전 대기 → 쉬는 중",
+      "tasks": [],
       "verifies": "",
       "manages": "",
-      "doing": "키 발급 전 — 대기"
+      "doing": "대기"
     },
     {
       "id": "genspark",
@@ -229,7 +202,7 @@
       "role": "아이디어 (API 키 없음 대기)",
       "role_short": "아이디어 · 기획 (키 대기)",
       "state": "resting",
-      "state_basis": "PC selfcheck 10:26: gsk 1.16.10 설치 확인 · GSK_API_KEY 없음 → 대기",
+      "state_basis": "GSK_API_KEY 없음(12-28 확인) · 오늘(12-30) 실행 기록 없음 → 쉬는 중(키 대기)",
       "tasks": [],
       "verifies": "",
       "manages": "",
@@ -241,8 +214,8 @@
       "tag": "",
       "role": "메타(Meta) 인스타·스레드",
       "role_short": "메타 인스타·스레드",
-      "state": "unknown",
-      "state_basis": "확인된 상태 파일 없음 · 오늘 작업 실행 기록 없음 · 관리: 진 팀장",
+      "state": "resting",
+      "state_basis": "오늘(12-30) 뮤즈(인스타·스레드) 실행 기록 없음 · 관리: 진 팀장 → 쉬는 중",
       "tasks": [],
       "verifies": "",
       "manages": "",
@@ -254,8 +227,8 @@
       "tag": "",
       "role": "도구·변환 (고양이 컨셉)",
       "role_short": "도구·변환 (고양이)",
-      "state": "unknown",
-      "state_basis": "확인된 상태 파일 없음 · 오늘 작업 실행 기록 없음",
+      "state": "resting",
+      "state_basis": "오늘(12-30) 토리(도구·변환) 실행 기록 없음 → 쉬는 중",
       "tasks": [],
       "verifies": "",
       "manages": "",
@@ -267,8 +240,8 @@
       "tag": "네이버",
       "role": "네이버 버즈 — 네이버 블로그·네이버 쪽 (블로그 최적화)",
       "role_short": "네이버 블로그 최적화",
-      "state": "unknown",
-      "state_basis": "확인된 상태 파일 없음 · 오늘 네이버 쪽 작업 실행 기록 없음",
+      "state": "resting",
+      "state_basis": "오늘(12-30) 스카이(네이버 버즈) 실행 기록 없음 — 네이버 서치어드바이저 사이트맵 제출(21:45)은 지니가 브라우저로 직접 처리 → 쉬는 중",
       "tasks": [],
       "verifies": "",
       "manages": "",
