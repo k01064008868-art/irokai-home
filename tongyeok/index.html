@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#6a4fc7">
-<title>동시통역 · 한국어 ⇄ 中文</title>
+<title>동시통역 · Live Interpreter</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -51,13 +51,14 @@ input,select{font-family:inherit}
 .chooser-card h1{margin:6px 0 2px;font-size:27px;letter-spacing:-.02em}
 .chooser-card .sub{color:var(--muted);font-size:16px;margin:0 0 2px}
 .chooser-card .invited{margin:10px 0 0;padding:10px 12px;background:var(--brand-soft);color:var(--brand);border-radius:14px;font-weight:700;font-size:15px}
-.lang-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 4px}
-.lang-btn{padding:20px 10px;border-radius:20px;font-size:21px;font-weight:800;border:2px solid var(--line);background:var(--card2);color:var(--text);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .08s}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px;max-height:50dvh;overflow-y:auto;padding:2px}
+.lang-btn{padding:10px 8px;border-radius:16px;font-size:17px;font-weight:800;border:2px solid var(--line);background:var(--card2);color:var(--text);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2;transition:transform .08s}
 .lang-btn:active{transform:scale(.97)}
-.lang-btn .flag{font-size:28px}
-.lang-btn.ko{border-color:var(--ko);background:var(--ko-soft);color:var(--ko-ink)}
-.lang-btn.zh{border-color:var(--zh);background:var(--zh-soft);color:var(--zh-ink)}
-.lang-btn small{font-size:13px;font-weight:600;opacity:.8}
+.lang-btn .flag{font-size:22px}
+.lang-btn small{font-size:11px;font-weight:600;opacity:.75}
+.lang-btn.suggest{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.chosen-chip{margin:12px 0 0;padding:9px 12px;border-radius:14px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:15px}
+.ch-back{margin:6px auto 0;display:block;font-size:14px;font-weight:700;color:var(--muted);padding:6px 10px}
 .join-row{display:flex;gap:8px;margin-top:14px}
 .join-row input{flex:1;min-width:0;font-size:18px;padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--text);text-transform:uppercase;letter-spacing:.12em;font-weight:700}
 .join-row input::placeholder{letter-spacing:0;text-transform:none;font-weight:500;font-size:14px}
@@ -123,8 +124,8 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
 .linkbox{margin-top:10px;font-size:12px;color:var(--muted);word-break:break-all;background:var(--bg);border-radius:10px;padding:7px 9px;border:1px solid var(--line);user-select:all}
 .friend-line{margin-top:12px;background:var(--card2);border-radius:14px;padding:10px 12px;border:1px solid var(--line)}
 .friend-line div{font-size:15px;font-weight:700;line-height:1.5}
-.friend-line .zh{color:var(--zh-ink);margin-top:4px}
-.friend-line .ko{color:var(--ko-ink)}
+.friend-line .b{color:var(--zh-ink);margin-top:4px}
+.friend-line .a{color:var(--ko-ink)}
 
 .empty{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .empty h3{margin:0 0 10px;font-size:17px;color:var(--brand)}
@@ -137,16 +138,16 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
   border-left-width:6px;box-shadow:0 2px 10px rgba(60,40,120,.05);animation:pop .16s ease-out;
 }
 @keyframes pop{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
-.entry.from-ko{border-left-color:var(--ko)}
-.entry.from-zh{border-left-color:var(--zh)}
+.entry.from-a{border-left-color:var(--ko)}
+.entry.from-b{border-left-color:var(--zh)}
 .entry .meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
 .badge{font-weight:800;font-size:12.5px;padding:2px 9px;border-radius:999px}
-.badge.ko{background:var(--ko-soft);color:var(--ko-ink)}
-.badge.zh{background:var(--zh-soft);color:var(--zh-ink)}
+.badge.a{background:var(--ko-soft);color:var(--ko-ink)}
+.badge.b{background:var(--zh-soft);color:var(--zh-ink)}
 .entry .orig{font-size:19px;color:var(--muted);word-break:break-word}
 .entry .trans{font-size:23px;font-weight:800;margin-top:4px;word-break:break-word;line-height:1.35}
-.entry.from-ko .trans{color:var(--ko-ink)}
-.entry.from-zh .trans{color:var(--zh-ink)}
+.entry.from-a .trans{color:var(--ko-ink)}
+.entry.from-b .trans{color:var(--zh-ink)}
 .entry.latest{padding:17px 17px 12px;border-width:2px;border-left-width:8px;box-shadow:var(--shadow)}
 .entry.latest .orig{font-size:22px;color:var(--text);opacity:.72}
 .entry.latest .trans{font-size:30px;letter-spacing:-.01em}
@@ -156,6 +157,17 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
 .entry .status-pending{color:var(--muted);font-style:italic;font-weight:600;font-size:18px}
 .entry .status-error{color:var(--danger);font-weight:700;font-size:16px;margin-top:4px}
 .entry .mini-err{font-size:13px;color:var(--danger);margin-top:4px}
+.entry.saved{border-color:#e2bd55;background:linear-gradient(180deg,rgba(255,214,102,.12),var(--card) 55%)}
+.entry .meta .spacer{flex:1}
+.entry-tools{display:flex;gap:4px;flex:0 0 auto}
+.entry-tools button{width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:0}
+.entry-tools button:active{transform:scale(.94)}
+.entry-tools button.on{background:#ffe9a8;border-color:#e2bd55;color:#8a5a00}
+@media (prefers-color-scheme: dark){ .entry-tools button.on{background:#4a3a10;border-color:#c9a23a;color:#ffd970} .entry.saved{border-color:#c9a23a} }
+#histBar{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 12px 6px;padding:6px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+#histBar .hb-info{font-weight:700;margin-right:auto;white-space:nowrap}
+.hb-btn{padding:6px 10px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:12.5px;flex:0 0 auto}
+.hb-btn.danger{background:var(--danger-soft);color:var(--danger)}
 
 /* ---------- photo ---------- */
 #photoView{flex:1 1 auto;overflow-y:auto;padding:4px 12px 16px;display:flex;flex-direction:column;gap:12px}
@@ -171,7 +183,7 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
 .photo-block .plbl{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:2px}
 .photo-block .ptext{font-size:19px;font-weight:600;white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
 .photo-block .ptrans{font-size:25px;font-weight:800;color:var(--ko-ink);white-space:pre-wrap;word-break:break-word;background:var(--ko-soft);border-radius:12px;padding:12px;line-height:1.4}
-.photo-block .ptrans.zh{color:var(--zh-ink);background:var(--zh-soft)}
+.photo-block .ptrans.b{color:var(--zh-ink);background:var(--zh-soft)}
 .photo-actions{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
 .photo-actions button{padding:8px 13px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:700}
 
@@ -198,8 +210,8 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
 .seg{display:inline-flex;background:var(--bg);border-radius:13px;padding:4px;gap:4px;border:1px solid var(--line)}
 .seg button{padding:8px 14px;border-radius:10px;font-size:15px;font-weight:700;color:var(--muted)}
 .seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.seg button.on.ko{background:var(--ko);color:#fff}
-.seg button.on.zh{background:var(--zh);color:#fff}
+.seg button.on.a{background:var(--ko);color:#fff}
+.seg button.on.b{background:var(--zh);color:#fff}
 
 #bottomBar{
   flex:0 0 auto;display:grid;gap:8px;padding:8px 12px calc(10px + var(--bar-h));
@@ -213,8 +225,9 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
   box-shadow:0 6px 16px rgba(60,40,120,.22);transition:transform .07s, box-shadow .2s;padding:8px 8px;line-height:1.15;text-align:center;
 }
 .speak-btn:active{transform:scale(.97)}
-.speak-btn.ko{background:linear-gradient(160deg,var(--ko),var(--ko-d))}
-.speak-btn.zh{background:linear-gradient(160deg,var(--zh),var(--zh-d))}
+.speak-btn.a{background:linear-gradient(160deg,var(--ko),var(--ko-d))}
+.speak-btn.b{background:linear-gradient(160deg,var(--zh),var(--zh-d))}
+[dir="rtl"]{text-align:right}
 .speak-btn.listening{animation:pulse 1.15s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(106,79,199,.55)}70%{box-shadow:0 0 0 16px rgba(106,79,199,0)}100%{box-shadow:0 0 0 0 rgba(106,79,199,0)}}
 .speak-btn.companion{min-height:88px;flex-direction:column;gap:2px;padding:8px 6px}
@@ -242,6 +255,7 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
 .seg-wrap{margin-top:6px}
 .seg-wrap .seg{width:100%;flex-direction:row}
 .seg-wrap .seg button{flex:1;padding:10px 4px;font-size:15px}
+.lang-select{width:100%;margin-top:8px;font-size:17px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--text);font-weight:700}
 
 #toast{
   position:fixed;left:50%;bottom:calc(126px + var(--bar-h));transform:translateX(-50%) translateY(10px);z-index:90;
@@ -264,11 +278,15 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
     <div class="logo">🎙️</div>
     <h1 id="chTitle">동시통역</h1>
     <p class="sub" id="chSub"></p>
-    <p class="sub" id="chSub2" style="font-size:15px"></p>
+    <p class="sub" id="chSub2" style="font-size:14px"></p>
     <div class="invited hidden" id="chInvited"></div>
-    <div class="lang-btns">
-      <button class="lang-btn ko" id="pickKo"><span class="flag">🇰🇷</span>한국어<small>Korean</small></button>
-      <button class="lang-btn zh" id="pickZh"><span class="flag">🇨🇳</span>中文<small>Chinese</small></button>
+    <div id="chStep1">
+      <div class="lang-grid" id="langGrid"></div>
+    </div>
+    <div id="chStep2" class="hidden">
+      <div class="chosen-chip" id="chMineChip"></div>
+      <div class="lang-grid" id="langGrid2"></div>
+      <button type="button" class="ch-back" id="chBack"></button>
     </div>
     <div class="join-row">
       <input id="joinCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -312,6 +330,12 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
 
 <main id="chat"></main>
 
+<div id="histBar" class="hidden">
+  <span class="hb-info" id="histInfo"></span>
+  <button type="button" class="hb-btn" id="hbClearUnsaved"></button>
+  <button type="button" class="hb-btn danger" id="hbClearAll"></button>
+</div>
+
 <section id="photoView" class="hidden">
   <div class="photo-card">
     <h3 id="photoTitle"></h3>
@@ -338,10 +362,7 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
 
 <div id="keyboardPanel" class="hidden">
   <div id="kbSeg">
-    <div class="seg" id="kbSegInner">
-      <button data-lang="ko" class="ko"></button>
-      <button data-lang="zh" class="zh"></button>
-    </div>
+    <div class="seg" id="kbSegInner"></div>
   </div>
   <form id="textForm" autocomplete="off">
     <input id="textInput" type="text" enterkeyhint="send">
@@ -361,12 +382,9 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
       <div><div class="set-label" id="setAutoL"></div><div class="set-sub" id="setAutoS"></div></div>
       <label class="switch"><input type="checkbox" id="setAuto"><span></span></label>
     </div>
-    <div class="set-row" style="display:block">
-      <div class="set-label" id="setZhL"></div>
-      <div class="seg-wrap"><div class="seg" id="segZh">
-        <button data-zh="zh-CN"></button>
-        <button data-zh="yue"></button>
-      </div></div>
+    <div class="set-row">
+      <div><div class="set-label" id="setAutoSaveL"></div><div class="set-sub" id="setAutoSaveS"></div></div>
+      <label class="switch"><input type="checkbox" id="setAutoSave"><span></span></label>
     </div>
     <div class="set-row" style="display:block">
       <div class="set-label" id="setRateL"></div>
@@ -378,10 +396,11 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
     </div>
     <div class="set-row" style="display:block">
       <div class="set-label" id="setMyLangL"></div>
-      <div class="seg-wrap"><div class="seg" id="segMyLang">
-        <button data-lang="ko">한국어</button>
-        <button data-lang="zh">中文</button>
-      </div></div>
+      <select id="selMyLang" class="lang-select"></select>
+    </div>
+    <div class="set-row" style="display:block">
+      <div class="set-label" id="setPeerLangL"></div>
+      <select id="selPeerLang" class="lang-select"></select>
     </div>
   </div>
 </div>
@@ -401,32 +420,59 @@ main{flex:1 1 auto;overflow-y:auto;padding:4px 12px 12px;-webkit-overflow-scroll
 'use strict';
 
 /* ============================================================
-   i18n
+   languages — 14 languages (광동어는 中文 아래 옵션) · 15 codes
+   rec = SpeechRecognition BCP-47, tts = Google TTS tl, tl = Google translate, mm = mymemory, ocr = tesseract
+============================================================ */
+const LANGS = {
+  ko:{ name:'한국어', en:'Korean', flag:'🇰🇷', rec:'ko-KR', tts:'ko', tl:'ko', mm:'ko', ocr:'kor' },
+  en:{ name:'English', en:'English', flag:'🇬🇧', rec:'en-US', tts:'en', tl:'en', mm:'en', ocr:'eng' },
+  zh:{ name:'中文', sub:'普通话', en:'Chinese · Mandarin', flag:'🇨🇳', rec:'zh-CN', tts:'zh-CN', tl:'zh-CN', mm:'zh-CN', ocr:'chi_sim' },
+  yue:{ name:'廣東話', sub:'中文', en:'Cantonese', flag:'🇭🇰', rec:'zh-HK', tts:'zh-HK', tl:'yue', mm:'zh-TW', ocr:'chi_tra' },
+  ja:{ name:'日本語', en:'Japanese', flag:'🇯🇵', rec:'ja-JP', tts:'ja', tl:'ja', mm:'ja', ocr:'jpn' },
+  fr:{ name:'Français', en:'French', flag:'🇫🇷', rec:'fr-FR', tts:'fr', tl:'fr', mm:'fr', ocr:'fra' },
+  es:{ name:'Español', en:'Spanish', flag:'🇪🇸', rec:'es-ES', tts:'es', tl:'es', mm:'es', ocr:'spa' },
+  de:{ name:'Deutsch', en:'German', flag:'🇩🇪', rec:'de-DE', tts:'de', tl:'de', mm:'de', ocr:'deu' },
+  vi:{ name:'Tiếng Việt', en:'Vietnamese', flag:'🇻🇳', rec:'vi-VN', tts:'vi', tl:'vi', mm:'vi', ocr:'vie' },
+  th:{ name:'ไทย', en:'Thai', flag:'🇹🇭', rec:'th-TH', tts:'th', tl:'th', mm:'th', ocr:'tha' },
+  id:{ name:'Bahasa Indonesia', en:'Indonesian', flag:'🇮🇩', rec:'id-ID', tts:'id', tl:'id', mm:'id', ocr:'ind' },
+  pl:{ name:'Polski', en:'Polish', flag:'🇵🇱', rec:'pl-PL', tts:'pl', tl:'pl', mm:'pl', ocr:'pol' },
+  ar:{ name:'العربية', en:'Arabic', flag:'🇦🇪', rec:'ar-SA', tts:'ar', tl:'ar', mm:'ar', ocr:'ara', rtl:true },
+  ru:{ name:'Русский', en:'Russian', flag:'🇷🇺', rec:'ru-RU', tts:'ru', tl:'ru', mm:'ru', ocr:'rus' },
+  tl:{ name:'Tagalog', en:'Filipino · Tagalog', flag:'🇵🇭', rec:'fil-PH', tts:'tl', tl:'tl', mm:'tl', ocr:'tgl' }
+};
+const LANG_ORDER = ['ko','en','zh','yue','ja','fr','es','de','vi','th','id','pl','ar','ru','tl'];
+function isLang(c){ return typeof c==='string' && Object.prototype.hasOwnProperty.call(LANGS, c); }
+function langName(c){ return (isLang(c) && LANGS[c].name) || String(c||''); }
+function isRtl(c){ return !!(isLang(c) && LANGS[c].rtl); }
+
+/* ============================================================
+   i18n — UI text: ko / zh(中文·廣東話) / en(그 밖의 모든 언어)
 ============================================================ */
 const I18N = {
   ko: {
-    htmlLang:'ko', docTitle:'동시통역 · 한국어 ⇄ 中文', hTitle:'동시통역 · 한국어 ⇄ 中文',
-    chTitle:'동시통역', chSub:'사용할 언어를 골라 주세요', chSub2:'내가 말하는 언어예요. 상대 언어는 자동으로 정해져요.',
-    chJoinPh:'초대 코드 입력 (선택)', chJoinBtn:'참여',
-    joinInvalid:'6자리 초대 코드를 입력해 주세요.',
+    htmlLang:'ko', docTitleBase:'동시통역',
+    chTitle:'동시통역', chPickMine:'사용할 언어를 골라 주세요', chPickPeer:'상대가 말하는 언어를 골라 주세요',
+    chSubNote:'두 사람이 서로 다른 언어로 말해도 서로의 언어로 번역해 읽어 줍니다.', chBack:'← 다시 고르기',
+    chHostNote:'초대한 사람의 언어: {H}',
+    chInvitedTpl:'초대받은 방에 참여해요 · 방 코드 {R}',
+    chJoinPh:'초대 코드 입력 (선택)', chJoinBtn:'참여', joinInvalid:'6자리 초대 코드를 입력해 주세요.',
+    joinCodeOk:'방 코드 확인됨 · 언어를 골라 주세요',
     tabCompanion:'동행', tabLink:'2인 연결', tabInperson:'대면', tabPhoto:'사진',
-    speakKo:'한국어 말하기', speakZh:'中文 말하기',
-    compKoMain:'🇰🇷 한국말 듣기', compKoSub:'→ 이어폰으로 중국어 🎧',
-    compZhMain:'🇨🇳 中文 듣기', compZhSub:'→ 스피커로 한국어 🔊',
+    speakFmt:'{L} 말하기',
+    compMineMain:'{F} {L} 듣기', compMineSub:'→ 이어폰으로 {P} 🎧',
+    compPeerMain:'{F} {L} 듣기', compPeerSub:'→ 스피커로 {P} 🔊',
     navLabel:'🧭 내비 안내 듣기',
     sinkLabel:'🔊 소리 나갈 곳',
-    sinkAuto:'자동 (한국말→이어폰 / 중국말→스피커)',
+    sinkAuto:'자동 ({MY}→이어폰 / {PEER}→스피커)',
     sinkUnsupported:'※ 이 브라우저는 출력 장치 선택이 지원되지 않아요. 이어폰을 연결하면 이어폰으로 들려요.',
-    mapTip:'💡 구글 지도는 안드로이드 13 이상에서 앱 언어를 中文으로 설정하면 내비 안내까지 중국어로 나와요.',
+    mapTip:'💡 구글 지도는 안드로이드 13 이상에서 앱 언어를 {PEER}로 설정하면 내비 안내까지 {PEER}로 나와요.',
     compEmptyTitle:'🎧 이어폰 통역 사용법',
-    ce1:'이어폰을 꽂고 아래 [한국말 듣기]를 누르세요',
-    ce2:'주변 한국 사람이 하는 말을 받아서, 중국어로 번역해 이어폰으로 읽어 줘요',
-    ce3:'친구가 중국어로 말할 때는 [中文 듣기]를 누르면 폰 스피커로 한국어를 크게 읽어 줘요',
+    ce1:'이어폰을 꽂고 아래 [{MY} 듣기]를 누르세요',
+    ce2:'주변에서 {MY}로 하는 말을 받아서, {PEER}로 번역해 이어폰으로 읽어 줘요',
+    ce3:'상대가 {PEER}로 말할 때는 [{PEER} 듣기]를 누르면 폰 스피커로 {MY}를 크게 읽어 줘요',
     ce4:'내비 안내를 들으려면 🧭 내비 안내 듣기를 켜세요',
-    compTip:'와이파이나 데이터가 필요해요. 마이크 권한을 물으면 허용을 눌러 주세요. 이어폰을 꽂으면 중국어 소리가 이어폰으로 가요.',
-    compLiveKo:'한국말 듣는 중… (→ 중국어)',
-    compLiveZh:'中文 듣는 중… (→ 한국어)',
-    compLiveNav:'🧭 내비 안내 듣는 중… (→ 중국어)',
+    compTip:'와이파이나 데이터가 필요해요. 마이크 권한을 물으면 허용을 눌러 주세요. 이어폰을 꽂으면 {PEER} 소리가 이어폰으로 가요.',
+    compLiveMine:'{L} 듣는 중… (→ {P})', compLivePeer:'{L} 듣는 중… (→ {P})', compLiveNav:'🧭 내비 안내 듣는 중… (→ {P})',
     compSub:'다시 누르면 멈춰요',
     kbBtn:'⌨️', kbBtnTitle:'키보드로 입력',
     connecting:'서버 연결 중…', waiting:'연결 대기 중…', connected:'연결됨 (2명)',
@@ -434,21 +480,27 @@ const I18N = {
     inpersonStrip:'대면 모드 · 읽는 동안 마이크를 멈추고, 다 읽으면 다시 들어요',
     inviteTitle:'친구에게 이 링크를 보내세요', inviteHint:'링크를 누르면 자동으로 같은 방에 들어와요. 코드를 직접 넣어도 돼요.',
     shareBtn:'📤 링크 보내기', copyLinkBtn:'🔗 링크 복사',
-    friendLineKo:'링크 열고 이 코드 넣으면 바로 통역돼요', friendLineZh:'打开链接，输入这个代码就能直接翻译。',
+    friendLine:'링크 열고 이 코드 넣으면 바로 통역돼요',
     settingsTitle:'설정', close:'닫기',
     setAuto:'자동으로 읽어주기', setAutoSub:'번역문을 소리로 읽어 줘요 (동행 모드·대면 모드·받은 말)',
-    setZhL_link_ko:'친구의 중국어', setZhL_link_zh:'내 중국어', setZhL_inperson:'중국어',
-    segMandarin:'보통화 普通话', segCantonese:'광동어 廣東話',
-    setRateL:'말하기 속도', setMyLangL:'내 언어 바꾸기',
+    setAutoSave:'대화 자동 저장', setAutoSaveSub:'끄면 새 대화는 화면에만 있고, ⭐ 남긴 것만 저장돼요',
+    setRateL:'말하기 속도', setMyLangL:'내 언어', setPeerLangL:'상대 언어',
+    entrySave:'남기기 (저장)', entryUnsave:'남기기 취소', entryDelete:'이 기록 지우기',
+    entrySaved:'남겼어요 ⭐', entryUnsaved:'남기기 취소했어요', entryDeleted:'이 기록을 지웠어요',
+    histInfo:'기록 {N} · 남김 {M}', clearUnsavedBtn:'안 남긴 것 비우기', clearAllBtn:'전체 비우기',
+    clearUnsavedConfirm:'남기지 않은 기록 {N}개를 지울까요? ⭐로 남긴 기록은 그대로 남아요.',
+    nothingToClear:'남기지 않은 기록이 없어요.', clearedUnsaved:'안 남긴 기록을 비웠어요',
+    langSame:'상대 언어는 내 언어와 다르게 골라 주세요',
     listening:'듣는 중…', listeningSub:'다시 누르면 멈춰요', translating:'번역 중…',
     transFail:'번역하지 못했어요. 인터넷 연결을 확인해 주세요.', retry:'다시 시도',
     sendFail:'전송하지 못했어요. 인터넷 연결을 확인해 주세요.', notSent:'전송 실패',
     listenAgain:'🔊 다시 듣기', copy:'📋 복사', copied:'복사했어요', copyFail:'복사하지 못했어요',
     newChatTitle:'새 대화', clearConfirm:'대화 기록을 모두 지울까요?', cleared:'지웠어요',
-    you:'나', peer:'친구', ts_ko:'한국어', ts_zh:'中文', cantoneseShort:'광동어',
+    you:'나', peer:'친구',
     emptyTitleLink:'이렇게 쓰세요', emptyTitleInperson:'대면 모드 사용법',
-    e1l:'위에 있는 방 코드와 링크를 친구에게 보내요 (카카오톡·위챗 등)', e2l:'친구가 링크를 열면 “연결됨 (2명)”으로 바뀌어요', e3l:'내가 한국어로 말하면 친구 폰에서 중국어로 보이고 읽어 줘요. 친구가 중국어로 말하면 내 폰에서 한국어로 보이고 읽어 줘요.',
-    e1i:'한국어 말하기 🎤 를 누르고 말해요', e2i:'친구는 中文 말하기 🎤 를 누르고 말해요', e3i:'번역문이 큰 글씨로 나오고 상대 언어 음성으로 읽어 줘요.',
+    e1l:'위에 있는 방 코드와 링크를 친구에게 보내요 (카카오톡·위챗 등)', e2l:'친구가 링크를 열면 “연결됨 (2명)”으로 바뀌어요',
+    e3l:'내가 {MY}로 말하면 친구 폰에서 {PEER}로 보이고 읽어 줘요. 친구가 {PEER}로 말하면 내 폰에서 {MY}로 보이고 읽어 줘요.',
+    e1i:'{MY} 말하기 🎤 를 누르고 말해요', e2i:'친구는 {PEER} 말하기 🎤 를 누르고 말해요', e3i:'번역문이 큰 글씨로 나오고 상대 언어 음성으로 읽어 줘요.',
     e4i:'읽어 주는 동안에는 마이크가 잠시 멈추고, 다 읽으면 다음 말을 자동으로 들어요.',
     tipLink:'와이파이나 데이터가 연결되어 있어야 해요. 마이크 권한을 물으면 허용을 눌러 주세요.',
     tipInperson:'와이파이나 데이터가 연결되어 있어야 해요. 마이크를 못 쓰면 ⌨️ 로 타자 입력해요.',
@@ -457,7 +509,7 @@ const I18N = {
     errDeniedComp:'마이크 권한이 필요해요. 주소창 옆 자물쇠(또는 설정)에서 마이크를 허용해 주세요.',
     errAudio:'마이크를 찾을 수 없어요. 마이크가 연결되어 있는지 확인해 주세요.',
     errNet:'음성 인식 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.',
-    errLang:'이 언어는 음성 인식이 지원되지 않아요. 설정에서 보통화로 바꿔 보세요.',
+    errLang:'이 언어는 이 기기에서 음성 인식이 지원되지 않아요. 설정에서 다른 언어로 바꿔 보세요.',
     errGeneric:'음성 인식 중 문제가 생겼어요. 다시 시도해 주세요.',
     errBrowser:'이 브라우저에서는 음성 인식을 쓸 수 없어요. 크롬(Chrome)에서 열어 주세요. 입력창에 직접 입력할 수도 있어요.',
     errTTS:'이 기기에서는 읽어주기가 지원되지 않아요.',
@@ -465,9 +517,9 @@ const I18N = {
     peerJoined:'친구가 연결됐어요 (2명)',
     relaySwitched:'연결 서버를 자동으로 바꿨어요. 친구에게 새 링크를 다시 보내 주세요.',
     kbPh:'여기에 써서 보내기', sendBtn:'보내기',
-    photoTitle:'📷 사진 번역 (메뉴판·간판)', photoHint:'사진 속 글자를 읽어서 내 언어로 번역해 줘요. 처음에는 글자 인식 모델을 받느라 조금 걸려요.',
+    photoTitle:'📷 사진 번역 (메뉴판·간판)', photoHint:'사진 속 글자를 읽어서 내 언어 또는 상대 언어로 번역해 줘요. 처음에는 글자 인식 모델을 받느라 조금 걸려요.',
     photoPick:'📷 사진 찍기 / 고르기', photoReading:'글자를 읽는 중…', photoTranslating:'번역하는 중…',
-    photoOrig:'사진 속 글자', photoTrans:'번역', photoSame:'이미 내 언어로 되어 있어요.',
+    photoOrig:'사진 속 글자', photoTrans:'번역', photoSame:'이미 그 언어로 되어 있어요.',
     photoFail:'사진을 읽지 못했어요. 글자가 잘 보이는 밝은 사진으로 다시 해 보세요.',
     photoNoText:'글자를 찾지 못했어요. 글자가 크게 보이게 다시 찍어 보세요.',
     photoLoadFail:'사진 번역 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',
@@ -475,28 +527,29 @@ const I18N = {
     photoDirMine:'내 언어로 번역', photoDirOther:'상대 언어로 번역'
   },
   zh: {
-    htmlLang:'zh-CN', docTitle:'同声传译 · 中文 ⇄ 한국어', hTitle:'同声传译 · 中文 ⇄ 한국어',
-    chTitle:'同声传译', chSub:'请选择你使用的语言', chSub2:'这是你说话的语言，对方的语言会自动设定。',
-    chJoinPh:'输入邀请码（可选）', chJoinBtn:'加入',
-    joinInvalid:'请输入6位邀请码。',
+    htmlLang:'zh-CN', docTitleBase:'同声传译',
+    chTitle:'同声传译', chPickMine:'请选择你使用的语言', chPickPeer:'请选择对方说的语言',
+    chSubNote:'两人用不同的语言说话，也能互相翻译并读出来。', chBack:'← 重新选择',
+    chHostNote:'邀请人的语言：{H}',
+    chInvitedTpl:'受邀加入房间 · 房间代码 {R}',
+    chJoinPh:'输入邀请码（可选）', chJoinBtn:'加入', joinInvalid:'请输入6位邀请码。',
+    joinCodeOk:'已确认房间代码 · 请选择语言',
     tabCompanion:'同行', tabLink:'双人', tabInperson:'同屏', tabPhoto:'拍照',
-    speakKo:'说韩语', speakZh:'说中文',
-    compKoMain:'🇰🇷 听韩语', compKoSub:'→ 耳机中文 🎧',
-    compZhMain:'🇨🇳 说中文', compZhSub:'→ 外放韩语 🔊',
+    speakFmt:'说{L}',
+    compMineMain:'{F} 听{L}', compMineSub:'→ 耳机 {P} 🎧',
+    compPeerMain:'{F} 听{L}', compPeerSub:'→ 外放 {P} 🔊',
     navLabel:'🧭 听导航语音',
     sinkLabel:'🔊 声音输出',
-    sinkAuto:'自动（韩语→耳机 / 中文→外放）',
+    sinkAuto:'自动（{MY}→耳机 / {PEER}→外放）',
     sinkUnsupported:'※ 此浏览器不支持选择输出设备。连接耳机后会从耳机播放。',
-    mapTip:'💡 Google 地图在 Android 13 以上把应用语言设为中文，导航语音也会用中文播报。',
+    mapTip:'💡 Google 地图在 Android 13 以上把应用语言设为{PEER}，导航语音也会用{PEER}播报。',
     compEmptyTitle:'🎧 耳机翻译使用方法',
-    ce1:'戴上耳机，按下面的 [听韩语]',
-    ce2:'自动收听周围韩国人说的话，翻译成中文后从耳机读出来',
-    ce3:'对方说中文时按 [说中文]，手机会用扬声器大声读出韩语',
+    ce1:'戴上耳机，按下面的 [{MY} 听]',
+    ce2:'自动收听周围{MY}说的话，翻译成{PEER}后从耳机读出来',
+    ce3:'对方说{PEER}时按 [{PEER} 听]，手机会用扬声器大声读出{MY}',
     ce4:'想听导航语音时，打开 🧭 听导航语音',
-    compTip:'需要 Wi-Fi 或流量。弹出麦克风权限时请点“允许”。连接耳机后中文会从耳机播放。',
-    compLiveKo:'正在听韩语… (→ 中文)',
-    compLiveZh:'正在听中文… (→ 韩语)',
-    compLiveNav:'🧭 正在听导航语音… (→ 中文)',
+    compTip:'需要 Wi-Fi 或流量。弹出麦克风权限时请点“允许”。连接耳机后{PEER}会从耳机播放。',
+    compLiveMine:'正在听{L}… (→ {P})', compLivePeer:'正在听{L}… (→ {P})', compLiveNav:'🧭 正在听导航语音… (→ {P})',
     compSub:'再按一次停止',
     kbBtn:'⌨️', kbBtnTitle:'键盘输入',
     connecting:'正在连接服务器…', waiting:'等待对方加入…', connected:'已连接（2人）',
@@ -504,21 +557,27 @@ const I18N = {
     inpersonStrip:'同屏模式 · 朗读时暂停麦克风，读完自动继续听',
     inviteTitle:'把这个链接发给对方', inviteHint:'对方打开链接会自动进入同一个房间，也可以手动输入代码。',
     shareBtn:'📤 分享链接', copyLinkBtn:'🔗 复制链接',
-    friendLineKo:'링크 열고 이 코드 넣으면 바로 통역돼요', friendLineZh:'打开链接，输入这个代码就能直接翻译。',
+    friendLine:'打开链接，输入这个代码就能直接翻译。',
     settingsTitle:'设置', close:'关闭',
     setAuto:'自动朗读', setAutoSub:'把翻译读出来（同行模式、同屏模式、收到的消息）',
-    setZhL_link_ko:'我的中文', setZhL_link_zh:'对方学习的中文', setZhL_inperson:'中文',
-    segMandarin:'普通话', segCantonese:'粤语 廣東話',
-    setRateL:'语速', setMyLangL:'更换我的语言',
+    setAutoSave:'自动保存对话', setAutoSaveSub:'关闭后新对话只在屏幕上，只有 ⭐ 保留的记录会被保存',
+    setRateL:'语速', setMyLangL:'我的语言', setPeerLangL:'对方的语言',
+    entrySave:'保留（保存）', entryUnsave:'取消保留', entryDelete:'删除这条记录',
+    entrySaved:'已保留 ⭐', entryUnsaved:'已取消保留', entryDeleted:'已删除这条记录',
+    histInfo:'记录 {N} · 保留 {M}', clearUnsavedBtn:'清除未保留的', clearAllBtn:'全部清空',
+    clearUnsavedConfirm:'要删除未保留的 {N} 条记录吗？⭐ 保留的记录会留下。',
+    nothingToClear:'没有未保留的记录。', clearedUnsaved:'已清除未保留的记录',
+    langSame:'对方的语言请选择和我的语言不同的一项',
     listening:'正在听…', listeningSub:'再按一次停止', translating:'翻译中…',
     transFail:'翻译失败，请检查网络连接。', retry:'重试',
     sendFail:'发送失败，请检查网络连接。', notSent:'发送失败',
     listenAgain:'🔊 再听一遍', copy:'📋 复制', copied:'已复制', copyFail:'复制失败',
     newChatTitle:'新对话', clearConfirm:'要清除全部对话记录吗？', cleared:'已清除',
-    you:'我', peer:'对方', ts_ko:'韩语', ts_zh:'中文', cantoneseShort:'粤语',
+    you:'我', peer:'对方',
     emptyTitleLink:'使用方法', emptyTitleInperson:'同屏模式使用方法',
-    e1l:'把上面的房间代码和链接发给对方（KakaoTalk、微信等）', e2l:'对方打开链接后，会显示“已连接（2人）”', e3l:'我用韩语说话，对方手机会显示中文并读出来；对方说中文，我的手机会显示韩语并读出来。',
-    e1i:'按“说韩语 🎤”然后说话', e2i:'对方按“说中文 🎤”然后说话', e3i:'翻译会以大字显示，并用对方的语言读出来。',
+    e1l:'把上面的房间代码和链接发给对方（KakaoTalk、微信等）', e2l:'对方打开链接后，会显示“已连接（2人）”',
+    e3l:'我用{MY}说话，对方手机会显示{PEER}并读出来；对方说{PEER}，我的手机会显示{MY}并读出来。',
+    e1i:'按“说{MY} 🎤”然后说话', e2i:'对方按“说{PEER} 🎤”然后说话', e3i:'翻译会以大字显示，并用对方的语言读出来。',
     e4i:'朗读翻译时会暂停麦克风，读完后自动重新收听下一句。',
     tipLink:'需要连接 Wi-Fi 或流量。弹出麦克风权限时请点“允许”。',
     tipInperson:'需要连接 Wi-Fi 或流量。不能用麦克风时，用 ⌨️ 打字。',
@@ -527,7 +586,7 @@ const I18N = {
     errDeniedComp:'需要麦克风权限。请在地址栏旁边允许麦克风。',
     errAudio:'找不到麦克风，请检查麦克风连接。',
     errNet:'无法连接语音识别服务，请检查网络。',
-    errLang:'这个语言暂不支持语音识别。请在设置里换成普通话。',
+    errLang:'这个语言在这台设备上暂不支持语音识别。请在设置里换一个语言。',
     errGeneric:'语音识别出了问题，请再试一次。',
     errBrowser:'此浏览器不支持语音识别，请用 Chrome 打开。也可以在下面输入框打字。',
     errTTS:'此设备不支持朗读。',
@@ -535,14 +594,91 @@ const I18N = {
     peerJoined:'对方已加入（2人）',
     relaySwitched:'已自动切换连接服务器。请把新链接重新发给对方。',
     kbPh:'在这里输入并发送', sendBtn:'发送',
-    photoTitle:'📷 拍照翻译（菜单·招牌）', photoHint:'识别照片里的文字并翻译成你的语言。第一次需要下载识别模型，会稍慢一些。',
+    photoTitle:'📷 拍照翻译（菜单·招牌）', photoHint:'识别照片里的文字并翻译成你的语言或对方的语言。第一次需要下载识别模型，会稍慢一些。',
     photoPick:'📷 拍照 / 选择图片', photoReading:'正在识别文字…', photoTranslating:'正在翻译…',
-    photoOrig:'照片中的文字', photoTrans:'翻译', photoSame:'已经是我的语言了。',
+    photoOrig:'照片中的文字', photoTrans:'翻译', photoSame:'已经是这种语言了。',
     photoFail:'无法识别照片。请换一张文字清晰、明亮的照片再试。',
     photoNoText:'没有找到文字。请把文字拍大一点再试。',
     photoLoadFail:'无法加载拍照翻译工具，请检查网络连接。',
     photoAnalyzing:'正在准备照片…',
     photoDirMine:'译成我的语言', photoDirOther:'译成对方的语言'
+  },
+  en: {
+    htmlLang:'en', docTitleBase:'Live Interpreter',
+    chTitle:'Live Interpreter', chPickMine:'Choose the language you speak', chPickPeer:'Choose the language they speak',
+    chSubNote:'Two people can speak different languages — each hears the other in their own language.', chBack:'← Choose again',
+    chHostNote:'Inviter speaks: {H}',
+    chInvitedTpl:'Joining an invited room · Room code {R}',
+    chJoinPh:'Enter invite code (optional)', chJoinBtn:'Join', joinInvalid:'Please enter the 6-character invite code.',
+    joinCodeOk:'Room code confirmed · choose your languages',
+    tabCompanion:'Earphone', tabLink:'Pair link', tabInperson:'Face to face', tabPhoto:'Photo',
+    speakFmt:'Speak {L}',
+    compMineMain:'{F} Listen: {L}', compMineSub:'→ {P} to earphone 🎧',
+    compPeerMain:'{F} Listen: {L}', compPeerSub:'→ {P} on speaker 🔊',
+    navLabel:'🧭 Hear navigation',
+    sinkLabel:'🔊 Sound output',
+    sinkAuto:'Auto ({MY}→earphone / {PEER}→speaker)',
+    sinkUnsupported:'※ This browser cannot choose an output device. Plug in earphones and sound will come through them.',
+    mapTip:'💡 On Android 13+, set the Google Maps app language to {PEER} and navigation voice will also be in {PEER}.',
+    compEmptyTitle:'🎧 Earphone interpreter — how to use',
+    ce1:'Plug in earphones and tap [{MY} listening] below',
+    ce2:'It listens to {MY} speech around you, translates it into {PEER}, and reads it in your earphones',
+    ce3:'When the other person speaks {PEER}, tap [{PEER} listening] and your phone reads {MY} aloud on the speaker',
+    ce4:'To hear navigation, turn on 🧭 Hear navigation',
+    compTip:'Wi-Fi or mobile data is needed. Allow the microphone when asked. With earphones plugged in, {PEER} audio goes to the earphones.',
+    compLiveMine:'Listening to {L}… (→ {P})', compLivePeer:'Listening to {L}… (→ {P})', compLiveNav:'🧭 Listening to navigation… (→ {P})',
+    compSub:'Tap again to stop',
+    kbBtn:'⌨️', kbBtnTitle:'Type instead',
+    connecting:'Connecting…', waiting:'Waiting for the other person…', connected:'Connected (2 people)',
+    roomPrefix:'Room code ', inviteBtn:'Invite',
+    inpersonStrip:'Face-to-face · Mic pauses while reading, then listens again automatically',
+    inviteTitle:'Send this link to the other person', inviteHint:'Opening the link joins the same room automatically. They can also enter the code by hand.',
+    shareBtn:'📤 Share link', copyLinkBtn:'🔗 Copy link',
+    friendLine:'Open the link and enter this code to start translating.',
+    settingsTitle:'Settings', close:'Close',
+    setAuto:'Read translations aloud', setAutoSub:'Speak the translation (earphone, face-to-face, received messages)',
+    setAutoSave:'Auto-save conversation', setAutoSaveSub:'When off, new entries stay on screen only — only ⭐ kept ones are saved',
+    setRateL:'Speaking speed', setMyLangL:'My language', setPeerLangL:'Their language',
+    entrySave:'Keep (save)', entryUnsave:'Unkeep', entryDelete:'Delete this entry',
+    entrySaved:'Kept ⭐', entryUnsaved:'Unkept', entryDeleted:'Entry deleted',
+    histInfo:'Entries {N} · kept {M}', clearUnsavedBtn:'Clear unkept', clearAllBtn:'Clear all',
+    clearUnsavedConfirm:'Delete {N} unkept entries? Starred (⭐) ones stay.',
+    nothingToClear:'No unkept entries.', clearedUnsaved:'Cleared unkept entries',
+    langSame:'Please choose a different language for the other person',
+    listening:'Listening…', listeningSub:'Tap again to stop', translating:'Translating…',
+    transFail:'Translation failed. Check your internet connection.', retry:'Retry',
+    sendFail:'Could not send. Check your internet connection.', notSent:'Not sent',
+    listenAgain:'🔊 Play again', copy:'📋 Copy', copied:'Copied', copyFail:'Copy failed',
+    newChatTitle:'New conversation', clearConfirm:'Clear the whole conversation?', cleared:'Cleared',
+    you:'Me', peer:'Them',
+    emptyTitleLink:'How to use', emptyTitleInperson:'Face-to-face mode — how to use',
+    e1l:'Send the room code and link above to the other person (KakaoTalk, WeChat, SMS…)', e2l:'When they open the link it changes to “Connected (2 people)”',
+    e3l:'When I speak {MY}, their phone shows {PEER} and reads it aloud. When they speak {PEER}, my phone shows {MY} and reads it aloud.',
+    e1i:'Tap “Speak {MY} 🎤” and speak', e2i:'The other person taps “Speak {PEER} 🎤” and speaks', e3i:'The translation shows in large text and is read aloud in the other language.',
+    e4i:'While it reads, the mic pauses, then listens again for the next sentence automatically.',
+    tipLink:'Wi-Fi or mobile data is required. Allow the microphone when asked.',
+    tipInperson:'Wi-Fi or mobile data is required. If you cannot use the mic, type with ⌨️.',
+    errNoSpeech:'I didn’t hear anything. Tap again and speak.',
+    errDenied:'Microphone permission is needed. Allow the microphone next to the address bar, or type in the box below.',
+    errDeniedComp:'Microphone permission is needed. Allow the microphone next to the address bar.',
+    errAudio:'No microphone found. Check that a microphone is connected.',
+    errNet:'Could not reach the speech recognition service. Check your internet connection.',
+    errLang:'Speech recognition is not supported for this language on this device. Try another language in Settings.',
+    errGeneric:'Something went wrong with speech recognition. Please try again.',
+    errBrowser:'Speech recognition is not available in this browser. Please open it in Chrome, or type in the box below.',
+    errTTS:'This device does not support reading aloud.',
+    cantoneseFallback:'Cantonese speech recognition is unavailable — listening in Mandarin instead.',
+    peerJoined:'The other person joined (2 people)',
+    relaySwitched:'Switched the connection server automatically. Please send the new link again.',
+    kbPh:'Type here and send', sendBtn:'Send',
+    photoTitle:'📷 Photo translation (menus · signs)', photoHint:'Reads the text in a photo and translates it into your language or their language. The first time it downloads an OCR model, so it may take a moment.',
+    photoPick:'📷 Take / choose a photo', photoReading:'Reading text…', photoTranslating:'Translating…',
+    photoOrig:'Text in the photo', photoTrans:'Translation', photoSame:'It is already in that language.',
+    photoFail:'Could not read the photo. Try again with a bright photo where the text is clear.',
+    photoNoText:'No text found. Take the photo closer so the text is larger.',
+    photoLoadFail:'Could not load the photo translation tool. Check your internet connection.',
+    photoAnalyzing:'Preparing photo…',
+    photoDirMine:'Translate to my language', photoDirOther:'Translate to their language'
   }
 };
 
@@ -562,16 +698,17 @@ function parseJSON(s, d){ try{ const v=JSON.parse(s); return v==null?d:v; }catch
 const NTFY_SERVERS = ['https://ntfy.envs.net', 'https://ntfy.adminforge.de', 'https://ntfy.sh'];
 const params = new URLSearchParams(location.search);
 let paramRoom = sanitizeRoom(params.get('room'));
-const paramLang = (params.get('lang')==='ko'||params.get('lang')==='zh') ? params.get('lang') : null;
-const paramHostLang = (params.get('lu')==='ko'||params.get('lu')==='zh') ? params.get('lu') : null;
+const paramLang = isLang(params.get('lang')) ? params.get('lang') : null;
+const paramHostLang = isLang(params.get('lu')) ? params.get('lu') : null;
 const paramSrvRaw = params.get('s');
 const paramSrv = (paramSrvRaw!==null && /^[0-2]$/.test(paramSrvRaw)) ? Number(paramSrvRaw) : null;
 
 const state = {
   role: null,
+  peerLang: null,
   room: null,
   mode: 'companion',
-  settings: Object.assign({autoSpeak:true, zh:'zh-CN', rate:1}, parseJSON(localStorage.getItem(LS.settings), {})),
+  settings: Object.assign({autoSpeak:true, autoSave:true, zh:'zh-CN', rate:1, peer:null}, parseJSON(localStorage.getItem(LS.settings), {})),
   entries: [],
   seenIds: new Set(),
   listening: null,
@@ -585,10 +722,28 @@ const state = {
   srvChosen: false
 };
 if(state.settings.zh!=='yue') state.settings.zh='zh-CN';
+if(state.settings.autoSave !== false) state.settings.autoSave = true;
+if(!isLang(state.settings.peer)) state.settings.peer = null;
 state.settings.rate = [0.8,1,1.25].includes(Number(state.settings.rate)) ? Number(state.settings.rate) : 1;
 
-function t(k){ const l=I18N[state.role]||I18N.ko; const v=(k in l)?l[k]:I18N.ko[k]; return v??k; }
-function L(lang,k){ const l=I18N[lang]||I18N.ko; const v=(k in l)?l[k]:I18N.ko[k]; return v??k; }
+function defaultPeerFor(code){ return code==='ko' ? 'zh' : 'ko'; }
+function syncLegacyZh(){ state.settings.zh = (state.role==='yue'||state.peerLang==='yue') ? 'yue' : 'zh-CN'; }
+function otherLang(lang){
+  if(lang===state.role) return state.peerLang;
+  if(lang===state.peerLang) return state.role;
+  return state.peerLang || state.role;
+}
+function uiLangOf(code){ return code==='ko' ? 'ko' : ((code==='zh'||code==='yue') ? 'zh' : 'en'); }
+function fmtTpl(tpl, vars){ return String(tpl==null?'':tpl).replace(/\{(\w+)\}/g, (m,k)=> (k in vars) ? vars[k] : m); }
+function pairVars(extra){
+  const my = state.role||'ko', pl = state.peerLang||'zh';
+  const v = {MY:langName(my), PEER:langName(pl), F:(LANGS[my]||{}).flag||'', PF:(LANGS[pl]||{}).flag||''};
+  return extra ? Object.assign(v, extra) : v;
+}
+function i18nTab(code){ return I18N[uiLangOf(code)] || I18N.ko; }
+function t(k, extra){ const tab = i18nTab(state.role||'ko'); const v = (k in tab) ? tab[k] : I18N.ko[k]; return fmtTpl(v??k, pairVars(extra)); }
+function L(lang,k,extra){ const tab = i18nTab(lang||'ko'); const v = (k in tab) ? tab[k] : I18N.ko[k]; return fmtTpl(v??k, pairVars(extra)); }
+function patchTitle(code){ return L(code||'ko','docTitleBase') + ' · ' + langName(state.role) + ' ⇄ ' + langName(state.peerLang); }
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -599,14 +754,18 @@ function toast(msg, isErr){
 }
 function saveSettings(){ localStorage.setItem(LS.settings, JSON.stringify(state.settings)); }
 function saveHistory(){
-  try{ localStorage.setItem(LS.hist, JSON.stringify(state.entries.slice(-80))); }catch(e){}
+  try{
+    // 자동 저장 OFF이면 ⭐ 남긴 항목만 localStorage에 유지합니다
+    const list = (state.settings.autoSave === false) ? state.entries.filter(e=>e.saved === true) : state.entries;
+    localStorage.setItem(LS.hist, JSON.stringify(list.slice(-80)));
+  }catch(e){}
 }
 function loadHistory(){
   const arr = parseJSON(localStorage.getItem(LS.hist), []);
   if(Array.isArray(arr)){
-    state.entries = arr.filter(e=>e && typeof e.text==='string' && (e.from==='ko'||e.from==='zh')).map(e=>({
+    state.entries = arr.filter(e=>e && typeof e.text==='string' && isLang(e.from)).map(e=>({
       id:String(e.id||randomId()), from:e.from, text:e.text, trans:e.trans||'', ts:e.ts||Date.now(),
-      status: (e.trans && e.status!=='error') ? 'ok' : 'error', sent: e.sent!==false
+      status: (e.trans && e.status!=='error') ? 'ok' : 'error', sent: e.sent!==false, saved: e.saved===true
     }));
     state.entries.forEach(e=>state.seenIds.add(e.id));
   }
@@ -622,11 +781,7 @@ async function fetchWithTimeout(url, opts, ms){
   try{ return await fetch(url, Object.assign({signal:ctl.signal}, opts||{})); }
   finally{ clearTimeout(to); }
 }
-function zhCode(){ return state.settings.zh==='yue' ? 'yue' : 'zh-CN'; }
-function transLangOf(fromRole){ // language the translation will be in
-  if(fromRole==='ko') return state.settings.zh==='yue' ? 'zh-HK' : 'zh-CN';
-  return 'ko';
-}
+function transLangOf(fromRole){ return otherLang(fromRole); }
 async function googleTranslate(text, sl, tl){
   const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl='+encodeURIComponent(sl)+'&tl='+encodeURIComponent(tl)+'&q='+encodeURIComponent(text);
   const r = await fetchWithTimeout(u, {cache:'no-store'}, 8000);
@@ -650,13 +805,12 @@ async function translatePair(text, sl, tl, mmSl, mmTl){
   catch(e1){ return {text: await myMemoryTranslate(text, mmSl||sl, mmTl||tl), via:'mymemory'}; }
 }
 async function translateText(text, fromRole){
-  const sl = fromRole==='ko' ? 'ko' : zhCode();
-  const tl = fromRole==='ko' ? zhCode() : 'ko';
-  const mmSl = fromRole==='ko' ? 'ko' : (zhCode()==='yue'?'zh-TW':'zh-CN');
-  const mmTl = fromRole==='ko' ? (zhCode()==='yue'?'zh-TW':'zh-CN') : 'ko';
+  const sl = isLang(fromRole) ? fromRole : 'ko';
+  const tl = otherLang(sl);
+  const s = LANGS[sl], d = LANGS[tl] || LANGS.ko;
   const key = sl+'|'+tl+'|'+text;
   if(transCache.has(key)) return transCache.get(key);
-  const res = await translatePair(text, sl, tl, mmSl, mmTl);
+  const res = await translatePair(text, s.tl, d.tl, s.mm, d.mm);
   if(transCache.size>300) transCache.clear();
   transCache.set(key, res);
   return res;
@@ -690,7 +844,7 @@ function pickVoice(lang){
   }
   return bestScore>0 ? best : null;
 }
-function synthLangOf(lang){ return lang==='ko'?'ko-KR':(lang==='zh-HK'?'zh-HK':'zh-CN'); }
+function synthLangOf(lang){ const l = LANGS[lang]; return l ? l.rec : 'ko-KR'; }
 function unlockTTS(){
   if(ttsUnlocked) return;
   ttsUnlocked = true;
@@ -782,7 +936,7 @@ async function speakItem(item, gen){
   }
   tts.lastSpoken.ts = Date.now();
 }
-function ttsTl(lang){ return lang==='ko' ? 'ko' : (lang==='zh-HK' ? 'zh-HK' : 'zh-CN'); }
+function ttsTl(lang){ const l = LANGS[lang]; return l ? l.tts : 'ko'; }
 function playAudioTts(text, lang, route){
   return new Promise(resolve=>{
     const audio = tts.audio || (tts.audio = $('ttsAudio'));
@@ -1010,7 +1164,7 @@ function connectionStatus(){
 ============================================================ */
 function addReceived(p){
   state.seenIds.add(p.id);
-  const e = {id:p.id, from:p.from==='zh'?'zh':'ko', text:String(p.text||''), trans:String(p.trans||''), ts:p.ts||Date.now(), status:'ok', sent:true, received:true};
+  const e = {id:p.id, from:isLang(p.from) ? p.from : 'ko', text:String(p.text||''), trans:String(p.trans||''), ts:p.ts||Date.now(), status:'ok', sent:true, received:true};
   state.entries.push(e); trimEntries(); saveHistory(); renderChat(true);
   if(state.mode==='link' && state.settings.autoSpeak && e.from !== state.role && e.trans){
     enqueueSpeech(e.trans, transLangOf(e.from), 'auto');
@@ -1039,7 +1193,7 @@ async function submitText(from, text){
       if(err){ entry.sent=false; saveHistory(); renderChat(false); toast(t('sendFail'), true); }
     });
   } else {
-    const nextDir = from==='ko' ? 'zh' : 'ko';
+    const nextDir = otherLang(from);
     if(state.mode==='inperson') inp.nextDir = nextDir;
     if(state.settings.autoSpeak){ enqueueSpeech(entry.trans, transLangOf(from), 'auto'); }
     else if(state.mode==='inperson'){ inpSchedule(nextDir, 500); }
@@ -1053,7 +1207,7 @@ function retryEntry(id){
       e.trans=res.text; e.status='ok'; saveHistory(); renderChat(false);
       if(state.mode==='link'){ publishWithRetry({v:1,type:'msg',id:e.id,uid:state.uid,from:e.from,text:e.text,trans:e.trans,ts:e.ts},(err)=>{ if(err){ e.sent=false; saveHistory(); renderChat(false); toast(t('sendFail'), true); } }); }
       else if(state.mode!=='companion'){
-        if(state.mode==='inperson') inp.nextDir = e.from==='ko' ? 'zh' : 'ko';
+        if(state.mode==='inperson') inp.nextDir = otherLang(e.from);
         if(state.settings.autoSpeak) enqueueSpeech(e.trans, transLangOf(e.from), 'auto');
         else if(state.mode==='inperson') inpSchedule(inp.nextDir, 500);
       }
@@ -1086,15 +1240,14 @@ function inpSchedule(dir, delay){
 }
 function resumeInpAfterTts(){
   if(state.mode!=='inperson' || !inp.auto) return;
-  const d = inp.nextDir || (inp.lastDir==='ko' ? 'zh' : 'ko');
+  const d = inp.nextDir || otherLang(inp.lastDir || state.role);
   inp.silent = 0;
   inpSchedule(d, 650);
 }
 function isOwnEcho(dir, text){
   const ls = tts.lastSpoken; if(!ls) return false;
   if(Date.now() - ls.ts > 9000) return false;
-  const spokenLang = ls.lang==='ko' ? 'ko' : 'zh';
-  if(spokenLang !== dir) return false;
+  if(ls.lang !== dir) return false;
   const a = normSpeech(text), b = ls.text;
   if(!a || !b) return false;
   if(a === b) return true;
@@ -1102,9 +1255,10 @@ function isOwnEcho(dir, text){
   return false;
 }
 
+let yueRecFallback = false;
 function recLangFor(dir){
-  if(dir==='ko') return 'ko-KR';
-  return state.settings.zh==='yue' ? 'zh-HK' : 'zh-CN';
+  if(dir==='yue' && yueRecFallback) return 'zh-CN';
+  const l = LANGS[dir]; return l ? l.rec : 'ko-KR';
 }
 function startListening(dir){
   const inpMode = state.mode==='inperson';
@@ -1140,12 +1294,12 @@ function startListening(dir){
   r.onerror = (ev)=>{
     const code = ev && ev.error ? ev.error : 'unknown';
     if(code==='aborted') return;
-    if(code==='language-not-supported' && dir==='zh' && !recLangTriedFallback && state.settings.zh==='yue'){
-      recLangTriedFallback = true; recError = null;
+    if(code==='language-not-supported' && dir==='yue' && !yueRecFallback){
+      yueRecFallback = true; recError = null;
       try{ r.abort(); }catch(e){}
       state.listening = null; hideLive(); renderBottom();
       toast(t('cantoneseFallback'));
-      setTimeout(()=>startListening('zh'), 200);
+      setTimeout(()=>startListening('yue'), 200);
       return;
     }
     recError = code;
@@ -1195,11 +1349,17 @@ function handleRecError(code, dir){
 }
 
 /* ============================================================
-   companion (earphone) mode — continuous interpreter for the Chinese friend
+   companion (earphone) mode — continuous interpreter for the other person
+   kind: 'mine' = 내 언어 듣기 → 상대 언어를 이어폰으로 · 'peer' = 상대 언어 듣기 → 내 언어를 스피커로 · 'nav' = 내비 안내(내 언어 → 상대 언어)
 ============================================================ */
 const comp = { kind:null, active:false, rec:null, restartTimer:null, echoPaused:false, lastErr:null, fatal:null, langFb:false, errors:0, lastFinal:{text:'',ts:0}, sinksAsked:false };
-function compLiveHead(){ return comp.kind==='nav' ? t('compLiveNav') : (comp.kind==='zh' ? t('compLiveZh') : t('compLiveKo')); }
-function compRouteForSpeaker(fromRole){ return fromRole==='ko' ? 'earphone' : 'speaker'; } // ko speech → zh audio to earphone · zh speech → ko audio to speaker
+function compLangCode(kind){ return kind==='peer' ? state.peerLang : state.role; }
+function compLiveHead(){
+  if(comp.kind==='nav') return t('compLiveNav', {P:langName(state.peerLang)});
+  const code = compLangCode(comp.kind);
+  return t(comp.kind==='peer' ? 'compLivePeer' : 'compLiveMine', {L:langName(code), P:langName(otherLang(code))});
+}
+function compRouteForSpeaker(fromRole){ return fromRole===state.role ? 'earphone' : 'speaker'; } // 내 언어 발화 → 상대 언어를 이어폰으로 · 상대 언어 발화 → 내 언어를 스피커로
 function needsEchoGuard(){ return true; } // 반이중: 이어폰 여부와 상관없이 TTS 를 읽는 동안에는 항상 마이크를 멈춤 (노트북 스피커에서 자기 목소리 되돌림 방지)
 function pauseCompForTts(){
   if(!comp.active) return;
@@ -1237,7 +1397,8 @@ function spawnCompRec(){
   if(tts.playing || tts.queue.length) return; // 읽는 동안에는 마이크를 켜지 않아요
   if(!SR){ toast(t('errBrowser'), true); stopCompanion(); return; }
   const kind = comp.kind;
-  const lang = (kind==='zh') ? ((state.settings.zh==='yue' && !comp.langFb) ? 'zh-HK' : 'zh-CN') : 'ko-KR';
+  const code = compLangCode(kind);
+  const lang = (code==='yue' && (comp.langFb || yueRecFallback)) ? 'zh-CN' : ((LANGS[code]||LANGS.ko).rec);
   let r; try{ r = new SR(); }catch(e){ toast(t('errBrowser'), true); stopCompanion(); return; }
   r.lang = lang; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
   const handled = new Set();
@@ -1258,7 +1419,7 @@ function spawnCompRec(){
     const code = (ev && ev.error) || 'unknown';
     comp.lastErr = code;
     if(code==='aborted') return;
-    if(code==='language-not-supported' && kind==='zh' && !comp.langFb){ comp.langFb = true; }
+    if(code==='language-not-supported' && compLangCode(kind)==='yue' && !comp.langFb){ comp.langFb = true; }
     if(code==='not-allowed' || code==='service-not-allowed'){ comp.fatal = 'denied'; }
     if(code==='audio-capture'){ comp.fatal = 'audio'; }
   };
@@ -1285,7 +1446,7 @@ function spawnCompRec(){
 function onCompFinal(text){
   if(comp.lastFinal.text === text && Date.now() - comp.lastFinal.ts < 5000) return;
   comp.lastFinal = {text, ts: Date.now()};
-  const fromRole = comp.kind==='zh' ? 'zh' : 'ko';
+  const fromRole = comp.kind==='peer' ? state.peerLang : state.role;
   if(needsEchoGuard()){
     pauseCompForTts();
   }
@@ -1334,22 +1495,32 @@ if(navigator.mediaDevices && navigator.mediaDevices.addEventListener){
 /* ============================================================
    photo translation (tesseract.js — lazy loaded from CDN)
 ============================================================ */
-let tessWorker = null, tessLoading = null, photoBusy = false, photoLast = null;
+let tessWorker = null, tessWorkerKey = '', tessPending = null, tessPendingKey = '', photoBusy = false, photoLast = null;
 function loadScript(src){ return new Promise((res, rej)=>{ const s=document.createElement('script'); s.src=src; s.async=true; s.onload=()=>res(); s.onerror=()=>rej(new Error('script load fail')); document.head.appendChild(s); }); }
 let photoProgress = null;
+function ocrLangsForPair(){
+  const codes = [state.role, state.peerLang].map(c => (LANGS[c]||{}).ocr).filter(Boolean);
+  return [...new Set(codes)];
+}
 async function getTessWorker(){
-  if(tessWorker) return tessWorker;
-  if(tessLoading) return tessLoading;
-  tessLoading = (async ()=>{
+  const langs = ocrLangsForPair();
+  const key = langs.join('+');
+  if(tessWorker && tessWorkerKey === key) return tessWorker;
+  if(tessPending && tessPendingKey === key) return tessPending;
+  tessPendingKey = key;
+  tessPending = (async ()=>{
+    if(tessWorker){ try{ await tessWorker.terminate(); }catch(e){} tessWorker = null; tessWorkerKey = ''; }
     if(!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
-    const w = await window.Tesseract.createWorker(['kor','chi_sim'], 1, {
+    const w = await window.Tesseract.createWorker(langs, 1, {
       langPath:'https://tessdata.projectnaptha.com/4.0.0_fast',
       logger: (m)=>{ if(m && typeof m.progress==='number' && photoProgress) photoProgress(m); }
     });
-    tessWorker = w;
+    tessWorker = w; tessWorkerKey = key;
     return w;
-  })().catch(e=>{ tessLoading=null; throw e; });
-  return tessLoading;
+  })().catch(e=>{ tessPending = null; throw e; });
+  const p = tessPending;
+  p.then(()=>{ if(tessPending === p) tessPending = null; }, ()=>{});
+  return p;
 }
 function countScripts(s){
   const hangul = (s.match(/[\uAC00-\uD7A3]/g)||[]).length;
@@ -1358,17 +1529,18 @@ function countScripts(s){
   return {hangul, han, kana};
 }
 let photoDir = 'mine';
+function photoTargetLang(){ return photoDir==='other' ? state.peerLang : state.role; }
 async function translatePhotoText(text){
-  const mineIsKo = (state.role !== 'zh');
-  const targetIsKo = photoDir==='other' ? !mineIsKo : mineIsKo;
+  const target = photoTargetLang();
+  const source = otherLang(target);
   const cnt = countScripts(text);
-  const alreadyMine = targetIsKo ? (cnt.hangul >= cnt.han) : (cnt.han > cnt.hangul && cnt.kana===0);
+  let alreadyMine = false;
+  if(target==='ko') alreadyMine = cnt.hangul > 0 && cnt.hangul >= cnt.han;
+  else if(target==='zh' || target==='yue') alreadyMine = cnt.han > 0 && cnt.han > cnt.hangul && cnt.kana === 0;
+  else if(target==='ja') alreadyMine = cnt.kana > 0 && cnt.hangul === 0;
   if(alreadyMine) return {trans:'', alreadyMine:true};
-  const sl = targetIsKo ? 'zh-CN' : 'ko';
-  const tl = targetIsKo ? 'ko' : zhCode();
-  const mmTl = targetIsKo ? 'ko' : (zhCode()==='yue'?'zh-TW':'zh-CN');
-  const mmSl = targetIsKo ? 'zh-CN' : 'ko';
-  try{ const r = await translatePair(text, sl, tl, mmSl, mmTl); return {trans:r.text, alreadyMine:false}; }
+  const s = LANGS[source] || LANGS.ko, d = LANGS[target] || LANGS.zh;
+  try{ const r = await translatePair(text, s.tl, d.tl, s.mm, d.mm); return {trans:r.text, alreadyMine:false}; }
   catch(e){ return {trans:'', alreadyMine:false}; }
 }
 async function handlePhotoFile(file){
@@ -1417,14 +1589,15 @@ function renderPhotoResult(){
   const st = $('photoStatus'), out = $('photoOut');
   if(!photoLast){ st.textContent=''; out.innerHTML=''; return; }
   st.textContent = '';
-  const mineIsKo = (state.role !== 'zh');
-  const targetIsKo = photoDir==='other' ? !mineIsKo : mineIsKo;
-  const transToLang = targetIsKo ? 'ko' : (state.settings.zh==='yue'?'zh-HK':'zh-CN');
-  let html = `<div class="photo-block"><div class="plbl">${esc(L(r,'photoOrig'))}</div><div class="ptext">${esc(photoLast.orig)}</div></div>`;
+  const target = photoTargetLang();
+  const transToLang = target;
+  const side = (target === state.role) ? '' : 'b';
+  const trDir = isRtl(target) ? 'rtl' : 'auto';
+  let html = `<div class="photo-block"><div class="plbl">${esc(L(r,'photoOrig'))}</div><div class="ptext" dir="auto">${esc(photoLast.orig)}</div></div>`;
   if(photoLast.alreadyMine || !photoLast.trans){
-    html += `<div class="photo-block"><div class="plbl">${esc(L(r,'photoTrans'))}</div><div class="ptext">${esc(photoLast.trans || L(r,'photoSame'))}</div></div>`;
+    html += `<div class="photo-block"><div class="plbl">${esc(L(r,'photoTrans'))}</div><div class="ptext" dir="${trDir}">${esc(photoLast.trans || L(r,'photoSame'))}</div></div>`;
   } else {
-    html += `<div class="photo-block"><div class="plbl">${esc(L(r,'photoTrans'))}</div><div class="ptrans ${transToLang==='ko'?'':'zh'}">${esc(photoLast.trans)}</div></div>`;
+    html += `<div class="photo-block"><div class="plbl">${esc(L(r,'photoTrans'))}</div><div class="ptrans ${side}" dir="${trDir}">${esc(photoLast.trans)}</div></div>`;
     html += `<div class="photo-actions"><button data-pact="speak">${esc(L(r,'listenAgain'))}</button><button data-pact="copy">${esc(L(r,'copy'))}</button></div>`;
   }
   out.innerHTML = html;
@@ -1442,26 +1615,21 @@ function renderPhotoResult(){
 function applyStaticTexts(){
   const r = state.role||'ko';
   document.documentElement.lang = L(r,'htmlLang');
-  document.title = L(r,'docTitle');
-  $('hTitle').textContent = L(r,'hTitle');
-  $('chTitle').textContent = L(r,'chTitle');
-  $('chSub').textContent = L(r,'chSub');
-  $('chSub2').textContent = L(r,'chSub2');
-  $('joinCode').placeholder = L(r,'chJoinPh');
-  $('joinBtn').textContent = L(r,'chJoinBtn');
+  document.title = patchTitle(r);
+  $('hTitle').textContent = patchTitle(r);
   $('setTitle').textContent = L(r,'settingsTitle');
   $('setClose').textContent = L(r,'close');
   $('setAutoL').textContent = L(r,'setAuto');
   $('setAutoS').textContent = L(r,'setAutoSub');
-  const zhL = (r==='zh') ? 'setZhL_link_zh' : (state.mode==='link' ? 'setZhL_link_ko' : 'setZhL_inperson');
-  $('setZhL').textContent = L(r, zhL);
+  $('setAutoSaveL').textContent = L(r,'setAutoSave');
+  $('setAutoSaveS').textContent = L(r,'setAutoSaveSub');
+  $('hbClearUnsaved').textContent = L(r,'clearUnsavedBtn');
+  $('hbClearAll').textContent = L(r,'clearAllBtn');
   $('setRateL').textContent = L(r,'setRateL');
   $('setMyLangL').textContent = L(r,'setMyLangL');
-  $('segZh').children[0].textContent = L(r,'segMandarin');
-  $('segZh').children[1].textContent = L(r,'segCantonese');
-  $('kbSegInner').children[0].textContent = L(r,'ts_ko');
-  $('kbSegInner').children[1].textContent = L(r,'ts_zh');
+  $('setPeerLangL').textContent = L(r,'setPeerLangL');
   $('textInput').placeholder = L(r,'kbPh');
+  $('textInput').dir = 'auto';
   $('textSend').textContent = L(r,'sendBtn');
   $('invTitle2').textContent = L(r,'inviteTitle');
   $('invClose').textContent = L(r,'close');
@@ -1482,22 +1650,48 @@ function applyStaticTexts(){
   $('stripInvite').textContent = L(r,'inviteBtn');
 }
 
+function langBtnHTML(code, cls){
+  const l = LANGS[code];
+  const sub = l.sub ? (l.sub + ' · ' + l.en) : l.en;
+  return `<button type="button" class="lang-btn ${cls||''}" data-lang="${code}"><span class="flag">${l.flag}</span>${esc(l.name)}<small>${esc(sub)}</small></button>`;
+}
+let chosenMine = null;
 function renderChooser(){
   const inv = $('chInvited');
   if(paramRoom){
     inv.classList.remove('hidden');
-    inv.textContent = `초대받은 방에 참여해요 · 방 코드 ${paramRoom}  /  受邀房间 · 房间代码 ${paramRoom}`;
+    inv.textContent = `초대받은 방에 참여해요 · 방 코드 ${paramRoom}  /  You’re invited · Room code ${paramRoom}` + (paramHostLang ? ` · ${langName(paramHostLang)}` : '');
   } else inv.classList.add('hidden');
-  $('pickKo').style.outline = ''; $('pickZh').style.outline = '';
-  if(paramHostLang==='ko') $('pickZh').style.outline = '3px solid var(--brand)';
-  if(paramHostLang==='zh') $('pickKo').style.outline = '3px solid var(--brand)';
+  $('chTitle').textContent = '동시통역 · Live Interpreter';
+  $('chSub').textContent = '사용할 언어를 골라 주세요 · Choose your language';
+  $('chSub2').textContent = '두 사람이 서로 다른 언어로 말해도 서로의 언어로 번역해 읽어 줍니다 · Pick your language, then the other person’s.';
+  $('joinCode').placeholder = '초대 코드 · Invite code (optional)';
+  $('joinBtn').textContent = '참여 · Join';
+  $('joinNote').textContent = '';
+  chosenMine = null;
+  $('chStep1').classList.remove('hidden');
+  $('chStep2').classList.add('hidden');
+  $('langGrid').innerHTML = LANG_ORDER.map(c=>langBtnHTML(c)).join('');
+}
+function openChooseStep2(code){
+  if(!isLang(code)) return;
+  chosenMine = code;
+  $('chStep1').classList.add('hidden');
+  $('chStep2').classList.remove('hidden');
+  $('chSub').textContent = '상대가 말하는 언어를 골라 주세요 · Choose their language';
+  const l = LANGS[code];
+  const hostNote = (paramHostLang && paramHostLang!==code) ? ` · ${langName(paramHostLang)}` : '';
+  $('chMineChip').textContent = `내 언어 · Me: ${l.flag} ${l.name}${hostNote}`;
+  $('chBack').textContent = '← 다시 고르기 · Back';
+  const sug = (paramHostLang && paramHostLang!==code) ? paramHostLang : defaultPeerFor(code);
+  $('langGrid2').innerHTML = LANG_ORDER.filter(c=>c!==code).map(c=>langBtnHTML(c, c===sug ? 'suggest' : '')).join('');
 }
 
 function renderTabs(){
   [...$('tabs').children].forEach(b=>{
     const on = b.dataset.mode === state.mode;
     b.classList.toggle('on', on);
-    b.classList.toggle('zhactive', on && state.role==='zh');
+    b.classList.toggle('zhactive', on && uiLangOf(state.role)==='zh');
   });
 }
 
@@ -1530,7 +1724,7 @@ function renderSinkUI(){
   const r = state.role||'ko';
   let html = `<option value="">${esc(L(r,'sinkAuto'))}</option>`;
   sinkList.forEach((d,i)=>{
-    const label = d.label || ((r==='zh'?'输出设备 ':'출력 장치 ') + (i+1));
+    const label = d.label || ((uiLangOf(state.role)==='zh' ? '输出设备 ' : (uiLangOf(state.role)==='en' ? 'Output device ' : '출력 장치 ')) + (i+1));
     html += `<option value="${esc(d.deviceId)}">${esc(label)}</option>`;
   });
   sel.innerHTML = html;
@@ -1552,16 +1746,19 @@ function inviteHTML(){
     </div>
     <div class="linkbox" id="invLink">${esc(link)}</div>
     <div class="friend-line">
-      <div class="ko">🇰🇷 ${esc(I18N.ko.friendLineKo)}</div>
-      <div class="zh">🇨🇳 ${esc(I18N.zh.friendLineZh)}</div>
+      <div class="a">${(LANGS[state.role]||{}).flag||''} ${esc(L(state.role,'friendLine'))}</div>
+      <div class="b">${(LANGS[state.peerLang]||{}).flag||''} ${esc(L(state.peerLang,'friendLine'))}</div>
     </div>
   </div>`;
+}
+function friendShareText(){
+  return L(state.role,'friendLine') + '\n' + L(state.peerLang,'friendLine') + '\n' + inviteLink();
 }
 function bindInvite(root){
   const sh = root.querySelector('#btnShare'), cl = root.querySelector('#btnCopyLink');
   if(sh) sh.onclick = async ()=>{
     const link = inviteLink();
-    const text = I18N.ko.friendLineKo + '\n' + I18N.zh.friendLineZh + '\n' + link;
+    const text = friendShareText();
     try{
       if(navigator.share){ await navigator.share({title:document.title, text, url:link}); return; }
       await copyText(text); toast(t('copied'));
@@ -1583,11 +1780,16 @@ function fmtTime(ts){ const d=new Date(ts); return String(d.getHours()).padStart
 function entryHTML(e, isLatest){
   const r = state.role||'ko';
   const who = e.from === r ? L(r,'you') : L(r,'peer');
-  const srcName = e.from==='ko' ? L(r,'ts_ko') : (state.settings.zh==='yue' ? L(r,'cantoneseShort') : L(r,'ts_zh'));
+  const srcName = langName(e.from);
+  const side = (e.from === r) ? 'a' : 'b';
+  const tl = otherLang(e.from);
+  const trDir = isRtl(tl) ? 'rtl' : 'auto';
+  const saved = e.saved === true;
+  const saveLbl = saved ? L(r,'entryUnsave') : L(r,'entrySave');
   let body='';
   if(e.status==='pending') body = `<div class="trans status-pending">${esc(L(r,'translating'))}</div>`;
   else if(e.status==='error') body = `<div class="trans status-error">⚠️ ${esc(L(r,'transFail'))}</div>`;
-  else body = `<div class="trans">${esc(e.trans)}</div>`;
+  else body = `<div class="trans" dir="${trDir}">${esc(e.trans)}</div>`;
   let extra='';
   if(e.status==='error') extra = `<div class="actions"><button data-act="retry" data-id="${esc(e.id)}">${esc(L(r,'retry'))}</button></div>`;
   else if(e.status==='ok' && e.sent===false) extra = `<div class="mini-err">⚠️ ${esc(L(r,'notSent'))} <button data-act="retry" data-id="${esc(e.id)}" style="font-weight:800;text-decoration:underline">${esc(L(r,'retry'))}</button></div>`;
@@ -1595,9 +1797,13 @@ function entryHTML(e, isLatest){
       <button data-act="speak" data-id="${esc(e.id)}">${esc(L(r,'listenAgain'))}</button>
       <button data-act="copy" data-id="${esc(e.id)}">${esc(L(r,'copy'))}</button>
     </div>` : '';
-  return `<article class="entry from-${e.from} ${isLatest?'latest':''}" data-id="${esc(e.id)}">
-    <div class="meta"><span class="badge ${e.from}">${esc(who)} · ${esc(srcName)}</span><span>${fmtTime(e.ts)}</span></div>
-    <div class="orig">${esc(e.text)}</div>
+  const tools = `<span class="entry-tools">
+      <button type="button" data-act="save" data-id="${esc(e.id)}" class="${saved?'on':''}" title="${esc(saveLbl)}" aria-label="${esc(saveLbl)}" aria-pressed="${saved?'true':'false'}">${saved?'⭐':'☆'}</button>
+      <button type="button" data-act="del" data-id="${esc(e.id)}" title="${esc(L(r,'entryDelete'))}" aria-label="${esc(L(r,'entryDelete'))}">✕</button>
+    </span>`;
+  return `<article class="entry from-${side} ${saved?'saved':''} ${isLatest?'latest':''}" data-id="${esc(e.id)}">
+    <div class="meta"><span class="badge ${side}">${esc(who)} · ${esc(srcName)}</span><span>${fmtTime(e.ts)}</span><span class="spacer"></span>${tools}</div>
+    <div class="orig" dir="auto">${esc(e.text)}</div>
     ${body}
     ${extra}
     ${actions}
@@ -1645,43 +1851,79 @@ function renderChat(scrollToBottom){
       if(act==='speak'){ unlockTTS(); enqueueSpeech(e.trans, transLangOf(e.from), state.mode==='companion' ? compRouteForSpeaker(e.from) : 'auto'); }
       else if(act==='copy'){ copyText(e.trans).then(()=>toast(t('copied')), ()=>toast(t('copyFail'), true)); }
       else if(act==='retry'){ retryEntry(e.id); }
+      else if(act==='save'){ toggleSaved(e.id); }
+      else if(act==='del'){ deleteEntry(e.id); }
     };
   });
+  updateHistBar();
   if(scrollToBottom || nearBottom){ requestAnimationFrame(()=>{ chat.scrollTop = state.entries.length===0 ? 0 : chat.scrollHeight; }); }
+}
+function updateHistBar(){
+  const bar = $('histBar'); if(!bar) return;
+  const show = state.mode !== 'photo' && state.entries.length > 0;
+  bar.classList.toggle('hidden', !show);
+  if(!show) return;
+  const kept = state.entries.filter(e=>e.saved===true).length;
+  $('histInfo').textContent = t('histInfo', {N:state.entries.length, M:kept});
+}
+function toggleSaved(id){
+  const e = state.entries.find(x=>x.id===id); if(!e) return;
+  e.saved = !(e.saved===true);
+  saveHistory(); renderChat(false);
+  toast(t(e.saved ? 'entrySaved' : 'entryUnsaved'));
+}
+function deleteEntry(id){
+  const i = state.entries.findIndex(x=>x.id===id); if(i<0) return;
+  state.entries.splice(i, 1);
+  saveHistory(); renderChat(false);
+  toast(t('entryDeleted'));
+}
+function clearUnsavedEntries(){
+  const n = state.entries.filter(e=>e.saved!==true).length;
+  if(!n){ toast(t('nothingToClear')); return; }
+  if(!confirm(t('clearUnsavedConfirm', {N:n}))) return;
+  state.entries = state.entries.filter(e=>e.saved===true);
+  saveHistory(); renderChat(false);
+  toast(t('clearedUnsaved'));
+}
+function clearAllEntries(){
+  if(!confirm(t('clearConfirm'))) return;
+  state.entries = []; state.seenIds.clear(); saveHistory(); renderChat(false); toast(t('cleared'));
 }
 
 function renderBottom(){
   const r = state.role||'ko';
+  const p = state.peerLang||'zh';
   const bar = $('bottomBar');
   if(state.mode==='photo'){ bar.className=''; bar.innerHTML=''; bar.classList.add('hidden'); return; }
   bar.classList.remove('hidden');
   let html='';
   if(state.mode==='companion'){
     bar.className = 'companion';
-    const koOn = comp.active && comp.kind==='ko';
-    const zhOn = comp.active && comp.kind==='zh';
-    html += `<button class="speak-btn companion ko ${koOn?'listening':''}" id="btnCompKo"><span class="sb-main">${esc(L(r,'compKoMain'))}</span><span class="sb-sub">${esc(L(r,'compKoSub'))}</span></button>`;
-    html += `<button class="speak-btn companion zh ${zhOn?'listening':''}" id="btnCompZh"><span class="sb-main">${esc(L(r,'compZhMain'))}</span><span class="sb-sub">${esc(L(r,'compZhSub'))}</span></button>`;
+    const mineOn = comp.active && comp.kind==='mine';
+    const peerOn = comp.active && comp.kind==='peer';
+    html += `<button class="speak-btn companion a ${mineOn?'listening':''}" id="btnCompMine"><span class="sb-main">${esc(t('compMineMain',{F:LANGS[r].flag, L:langName(r)}))}</span><span class="sb-sub">${esc(t('compMineSub',{P:langName(p)}))}</span></button>`;
+    html += `<button class="speak-btn companion b ${peerOn?'listening':''}" id="btnCompPeer"><span class="sb-main">${esc(t('compPeerMain',{F:LANGS[p].flag, L:langName(p)}))}</span><span class="sb-sub">${esc(t('compPeerSub',{P:langName(r)}))}</span></button>`;
   } else if(state.mode==='link'){
     bar.className = 'link';
     const isListening = state.listening === r;
-    html += `<button class="speak-btn ${r} ${isListening?'listening':''}" id="btnSpeakMy"><span class="ico">🎤</span><span>${esc(r==='ko'?L(r,'speakKo'):L(r,'speakZh'))}${isListening?'<br><small style="font-size:14px;font-weight:700">'+esc(L(r,'listeningSub'))+'</small>':''}</span></button>`;
-    html += `<button class="kb-btn" id="btnKb" title="${esc(L(r,'kbBtnTitle'))}">${esc(L(r,'kbBtn'))}</button>`;
+    html += `<button class="speak-btn a ${isListening?'listening':''}" id="btnSpeakMy"><span class="ico">🎤</span><span>${esc(t('speakFmt',{L:langName(r)}))}${isListening?'<br><small style="font-size:14px;font-weight:700">'+esc(t('listeningSub'))+'</small>':''}</span></button>`;
+    html += `<button class="kb-btn" id="btnKb" title="${esc(t('kbBtnTitle'))}">${esc(t('kbBtn'))}</button>`;
   } else {
     bar.className = 'inperson';
-    const koL = state.listening==='ko', zhL = state.listening==='zh';
-    html += `<button class="speak-btn ko ${koL?'listening':''}" id="btnSpeakKo"><span class="ico">🎤</span><span>${esc(L(r,'speakKo'))}</span></button>`;
-    html += `<button class="speak-btn zh ${zhL?'listening':''}" id="btnSpeakZh"><span class="ico">🎤</span><span>${esc(L(r,'speakZh'))}</span></button>`;
-    html += `<button class="kb-btn" id="btnKb" title="${esc(L(r,'kbBtnTitle'))}">${esc(L(r,'kbBtn'))}</button>`;
+    const mineL = state.listening===r, peerL = state.listening===p;
+    html += `<button class="speak-btn a ${mineL?'listening':''}" id="btnSpeakMine"><span class="ico">🎤</span><span>${esc(t('speakFmt',{L:langName(r)}))}</span></button>`;
+    html += `<button class="speak-btn b ${peerL?'listening':''}" id="btnSpeakPeer"><span class="ico">🎤</span><span>${esc(t('speakFmt',{L:langName(p)}))}</span></button>`;
+    html += `<button class="kb-btn" id="btnKb" title="${esc(t('kbBtnTitle'))}">${esc(t('kbBtn'))}</button>`;
   }
   bar.innerHTML = html;
-  const bMy=$('btnSpeakMy'), bKo=$('btnSpeakKo'), bZh=$('btnSpeakZh'), bKb=$('btnKb'), bCKo=$('btnCompKo'), bCZh=$('btnCompZh');
+  const bMy=$('btnSpeakMy'), bMine=$('btnSpeakMine'), bPeer=$('btnSpeakPeer'), bKb=$('btnKb'), bCM=$('btnCompMine'), bCP=$('btnCompPeer');
   if(bMy) bMy.onclick = ()=>{ startListening(r); };
-  if(bKo) bKo.onclick = ()=>{ startListening('ko'); };
-  if(bZh) bZh.onclick = ()=>{ startListening('zh'); };
+  if(bMine) bMine.onclick = ()=>{ startListening(r); };
+  if(bPeer) bPeer.onclick = ()=>{ startListening(p); };
   if(bKb) bKb.onclick = ()=>{ toggleKeyboard(); };
-  if(bCKo) bCKo.onclick = ()=>{ startCompanion('ko'); };
-  if(bCZh) bCZh.onclick = ()=>{ startCompanion('zh'); };
+  if(bCM) bCM.onclick = ()=>{ startCompanion('mine'); };
+  if(bCP) bCP.onclick = ()=>{ startCompanion('peer'); };
 }
 
 function showLive(head, text, sub){
@@ -1703,12 +1945,16 @@ function toggleKeyboard(forceOpen){
 }
 function showKeyboard(dir){ if(dir) state.kbLang = dir; toggleKeyboard(true); }
 function updateKbSeg(){
-  const seg = $('kbSeg');
+  const r = state.role||'ko', p = state.peerLang||'zh';
+  const seg = $('kbSeg'), inner = $('kbSegInner');
+  if(state.kbLang!==r && state.kbLang!==p) state.kbLang = r;
+  const pairKey = r+'|'+p;
+  if(inner.dataset.pair !== pairKey){
+    inner.dataset.pair = pairKey;
+    inner.innerHTML = `<button type="button" data-lang="${r}" class="a">${esc(langName(r))}</button><button type="button" data-lang="${p}" class="b">${esc(langName(p))}</button>`;
+  }
   seg.classList.toggle('hidden', state.mode==='link');
-  [...$('kbSegInner').children].forEach(b=>{
-    b.classList.toggle('on', b.dataset.lang===state.kbLang);
-    b.classList.remove('ko','zh'); b.classList.add(b.dataset.lang);
-  });
+  [...inner.children].forEach(b=>{ b.classList.toggle('on', b.dataset.lang===state.kbLang); });
 }
 
 function renderAll(){
@@ -1723,16 +1969,22 @@ function renderAll(){
   if(isPhoto) hideLive();
   renderCompPanel();
   if(state.mode!=='photo') renderChat(true);
+  updateHistBar();
   renderBottom();
   updateKbSeg();
   syncSettingsUI();
   syncNavToggle();
 }
+function langOptionsHTML(sel){
+  return LANG_ORDER.map(c=>{ const l=LANGS[c]; const nm = l.sub ? (l.name + ' (' + l.sub + ')') : l.name; return `<option value="${c}"${c===sel?' selected':''}>${esc(nm)} · ${esc(l.en)}</option>`; }).join('');
+}
 function syncSettingsUI(){
   $('setAuto').checked = !!state.settings.autoSpeak;
-  [...$('segZh').children].forEach(b=>b.classList.toggle('on', b.dataset.zh===state.settings.zh));
+  $('setAutoSave').checked = state.settings.autoSave !== false;
   [...$('segRate').children].forEach(b=>b.classList.toggle('on', Number(b.dataset.rate)===Number(state.settings.rate)));
-  [...$('segMyLang').children].forEach(b=>b.classList.toggle('on', b.dataset.lang===state.role));
+  const ms = $('selMyLang'), ps = $('selPeerLang');
+  if(ms) ms.innerHTML = langOptionsHTML(state.role);
+  if(ps) ps.innerHTML = langOptionsHTML(state.peerLang);
 }
 
 /* ============================================================
@@ -1741,6 +1993,9 @@ function syncSettingsUI(){
 function setRole(role){
   state.role = role;
   try{ localStorage.setItem(LS.lang, role); }catch(e){}
+  state.settings.peer = state.peerLang;
+  syncLegacyZh();
+  saveSettings();
 }
 function updateUrlRoom(){
   try{
@@ -1783,6 +2038,7 @@ function setMode(mode, opts){
 function chooseLanguage(role){
   unlockTTS();
   setRole(role);
+  state.kbLang = role;
   let room = paramRoom || state.room;
   let initialMode;
   if(room){
@@ -1801,20 +2057,37 @@ function chooseLanguage(role){
   renderAll();
   requestWakeLock();
 }
+function finishChoose(my, peer){
+  if(!isLang(my) || !isLang(peer) || my === peer) return;
+  state.role = my; state.peerLang = peer;
+  state.settings.peer = peer;
+  chooseLanguage(my);
+}
 
 /* ============================================================
    events
 ============================================================ */
-$('pickKo').onclick = ()=> chooseLanguage('ko');
-$('pickZh').onclick = ()=> chooseLanguage('zh');
+$('langGrid').addEventListener('click', (e)=>{
+  const b = e.target.closest('button[data-lang]'); if(!b) return;
+  openChooseStep2(b.dataset.lang);
+});
+$('langGrid2').addEventListener('click', (e)=>{
+  const b = e.target.closest('button[data-lang]'); if(!b || !chosenMine) return;
+  finishChoose(chosenMine, b.dataset.lang);
+});
+$('chBack').addEventListener('click', ()=>{
+  chosenMine = null;
+  $('chStep2').classList.add('hidden'); $('chStep1').classList.remove('hidden');
+  $('chSub').textContent = '사용할 언어를 골라 주세요 · Choose your language';
+});
 $('joinBtn').onclick = ()=>{
   const code = sanitizeRoom($('joinCode').value);
-  if(code.length!==6){ $('joinNote').textContent = I18N.ko.joinInvalid + ' / ' + I18N.zh.joinInvalid; return; }
+  if(code.length!==6){ $('joinNote').textContent = '6자리 초대 코드를 입력해 주세요 · Enter the 6-character code'; return; }
   paramRoom = code;
   state.srvChosen = true; state.srvIdx = 0;
-  $('joinNote').textContent = '방 코드 확인됨 · 언어를 골라 주세요 / 已确认房间代码 · 请选择语言';
+  $('joinNote').textContent = '방 코드 확인됨 · 언어를 골라 주세요 · Room code OK — choose your languages';
   $('chInvited').classList.remove('hidden');
-  $('chInvited').textContent = `초대받은 방에 참여해요 · 방 코드 ${code}  /  受邀房间 · 房间代码 ${code}`;
+  $('chInvited').textContent = `초대받은 방에 참여해요 · 방 코드 ${code}  /  You’re invited · Room code ${code}`;
   $('joinCode').value = '';
 };
 $('joinCode').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); $('joinBtn').click(); } });
@@ -1829,27 +2102,40 @@ $('btnSettings').onclick = ()=>{ syncSettingsUI(); $('settingsOverlay').classLis
 $('setClose').onclick = ()=>{ $('settingsOverlay').classList.add('hidden'); };
 $('settingsOverlay').addEventListener('click', (e)=>{ if(e.target===$('settingsOverlay')) $('settingsOverlay').classList.add('hidden'); });
 $('setAuto').addEventListener('change', ()=>{ state.settings.autoSpeak = $('setAuto').checked; saveSettings(); });
-$('segZh').addEventListener('click', (e)=>{
-  const b = e.target.closest('button'); if(!b) return;
-  state.settings.zh = b.dataset.zh; saveSettings(); syncSettingsUI();
-  toast(b.dataset.zh==='yue' ? '광동어 廣東話 · Cantonese' : '보통화 普通话 · Mandarin');
+$('setAutoSave').addEventListener('change', ()=>{
+  state.settings.autoSave = $('setAutoSave').checked;
+  saveSettings();
+  saveHistory();
 });
+$('hbClearUnsaved').onclick = ()=> clearUnsavedEntries();
+$('hbClearAll').onclick = ()=> clearAllEntries();
 $('segRate').addEventListener('click', (e)=>{
   const b = e.target.closest('button'); if(!b) return;
   state.settings.rate = Number(b.dataset.rate); saveSettings(); syncSettingsUI();
 });
-$('segMyLang').addEventListener('click', (e)=>{
-  const b = e.target.closest('button'); if(!b) return;
-  const newRole = b.dataset.lang; if(newRole === state.role) return;
-  setRole(newRole);
+$('selMyLang').addEventListener('change', ()=>{
+  const v = $('selMyLang').value; if(!isLang(v) || v === state.role) return;
+  const old = state.role;
+  state.role = v;
+  if(state.peerLang === v) state.peerLang = old;
+  state.kbLang = state.role;
+  if(state.mode==='inperson') inpStopAuto();
+  if(comp.active && comp.kind !== 'nav') stopCompanion();
+  setRole(v);
   if(state.mode==='link'){ state.peerSeen=0; state.peerUid=null; updateUrlRoom(); sendHello(); }
-  $('settingsOverlay').classList.add('hidden');
   renderAll();
 });
-$('btnClear').onclick = ()=>{
-  if(!confirm(t('clearConfirm'))) return;
-  state.entries = []; state.seenIds.clear(); saveHistory(); renderChat(false); toast(t('cleared'));
-};
+$('selPeerLang').addEventListener('change', ()=>{
+  const v = $('selPeerLang').value; if(!isLang(v)) return;
+  if(v === state.role){ toast(t('langSame'), true); syncSettingsUI(); return; }
+  if(v === state.peerLang) return;
+  state.peerLang = v; state.settings.peer = v; syncLegacyZh(); saveSettings();
+  if(state.mode==='inperson') inpStopAuto();
+  if(comp.active) stopCompanion();
+  if(state.mode==='link'){ updateUrlRoom(); sendHello(); }
+  renderAll();
+});
+$('btnClear').onclick = ()=>{ clearAllEntries(); };
 $('stripInvite').onclick = ()=>{
   if(!state.room) return;
   $('inviteBody').innerHTML = inviteHTML();
@@ -1899,37 +2185,43 @@ window.addEventListener('pagehide', ()=>{ try{ clearTts(); }catch(e){} });
 /* ============================================================
    boot
 ============================================================ */
+function resolveInitialPair(){
+  const legacyYue = state.settings.zh === 'yue';
+  let role = paramLang || (isLang(localStorage.getItem(LS.lang)) ? localStorage.getItem(LS.lang) : null);
+  if(!role) return null;
+  // 예전 설정: 역할 'zh' + settings.zh='yue' 이 광동어 사용자였음
+  if(legacyYue && role === 'zh') role = 'yue';
+  let peer = isLang(state.settings.peer) ? state.settings.peer : null;
+  if(!peer && legacyYue && role === 'ko') peer = 'yue';
+  // 초대 링크(?room=..&lu=상대언어): 상대는 초대한 사람의 언어로 말함
+  if(paramRoom && paramHostLang && paramHostLang !== role) peer = paramHostLang;
+  if(!peer || peer === role) peer = defaultPeerFor(role);
+  return {role, peer};
+}
+function startInitialMode(){
+  if(paramRoom){ state.mode = 'link'; }
+  else {
+    const savedMode = localStorage.getItem(LS.mode);
+    state.mode = (savedMode && ['companion','inperson','photo','link'].includes(savedMode)) ? savedMode : 'companion';
+    if(state.mode==='link'){ state.room = randomCode(6); state.srvChosen = false; }
+  }
+  updateUrlRoom();
+  $('langScreen').classList.add('hidden');
+  if(state.mode==='link') startLinkRelay();
+  renderAll(); requestWakeLock();
+}
 function boot(){
   loadHistory();
   renderChooser();
-  const savedLang = localStorage.getItem(LS.lang);
   if(paramRoom){
     state.room = paramRoom; state.srvChosen = true;
     state.srvIdx = (paramSrv !== null) ? paramSrv : 0;
   }
-  if(paramLang){
-    state.role = paramLang;
-    const savedMode = localStorage.getItem(LS.mode);
-    if(paramRoom){ state.mode = 'link'; }
-    else { state.mode = (savedMode && ['companion','inperson','photo','link'].includes(savedMode)) ? savedMode : 'companion'; if(state.mode==='link'){ state.room = randomCode(6); state.srvChosen = false; } }
-    updateUrlRoom();
-    $('langScreen').classList.add('hidden');
-    if(state.mode==='link') startLinkRelay();
-    renderAll(); requestWakeLock();
-    return;
-  }
-  if(savedLang==='ko' || savedLang==='zh'){
-    state.role = savedLang;
-    if(paramRoom){ state.mode = 'link'; }
-    else {
-      const savedMode = localStorage.getItem(LS.mode);
-      state.mode = (savedMode && ['companion','inperson','photo','link'].includes(savedMode)) ? savedMode : 'companion';
-      if(state.mode==='link'){ state.room = randomCode(6); state.srvChosen = false; }
-    }
-    updateUrlRoom();
-    $('langScreen').classList.add('hidden');
-    if(state.mode==='link') startLinkRelay();
-    renderAll(); requestWakeLock();
+  const pair = resolveInitialPair();
+  if(pair){
+    state.role = pair.role; state.peerLang = pair.peer; state.kbLang = pair.role;
+    state.settings.peer = pair.peer; syncLegacyZh(); saveSettings();
+    startInitialMode();
     return;
   }
   // first-time visitor: chooser stays visible
